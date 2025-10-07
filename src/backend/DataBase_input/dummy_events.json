@@ -1,0 +1,42 @@
+[
+  {
+    "Naziv": "Test Event 1",
+    "Opis": "Opis test događaja 1.",
+    "Kategorija": "Koncert",
+    "Slike": ["test1.jpg"],
+    "DatumOd": "2025-09-01T00:00:00",
+    "DatumDo": "2025-09-01T00:00:00",
+    "VremePocetka": "20:00",
+    "Lokacije": [
+      {
+        "Grad": "Beograd",
+        "Mapa": "https://openstreetmap.org/testevent1",
+        "Markeri": []
+      }
+    ],
+    "Kapacitet": 1000,
+    "TipoviUlaznica": [
+      { "Tip": "REGULAR", "Cena": 1000, "Kolicina": 900 },
+      { "Tip": "VIP", "Cena": 2000, "Kolicina": 100 }
+    ],
+    "DobavljaciKategorije": ["Oprema", "Hrana"],
+    "Dani": [
+      {
+        "Datum": "2025-09-01T00:00:00",
+        "Naziv": "Dan 1",
+        "VremePocetka": "20:00",
+        "VremeZavrsetka": "23:00",
+        "Opis": "Prvi dan događaja.",
+        "PrijavljeniDobavljaci": ["dummy_supplier_1"]
+      }
+    ],
+    "KupljeneKarte": ["karta1", "karta2"],
+    "Resursi": ["resurs1"],
+    "PromoKodovi": [
+      { "Naziv": "PROMO10", "Aktivnost": true, "DatumDo": "2025-09-10T00:00:00" }
+    ],
+    "Blog": "Test blog poruka...",
+    "SmestajPonuda": "Test smeštaj",
+    "Objavljeno": true
+  }
+]

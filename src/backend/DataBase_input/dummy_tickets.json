@@ -1,0 +1,18 @@
+[
+  {
+    "Tip": "REGULAR",
+    "QrKod": "QR123456",
+    "EventId": { "$oid": "66A7F9C58F1B2C00E1E1E1E1" },
+    "OrganizatorId": { "$oid": "66A7F9C58F1B2C00D1D1D1D1" },
+    "Cena": 1000.0,
+    "PromoKodovi": ["PROMO10"]
+  },
+  {
+    "Tip": "VIP",
+    "QrKod": "QR654321",
+    "EventId": { "$oid": "66A7F9C58F1B2C00E1E1E1E1" },
+    "OrganizatorId": { "$oid": "66A7F9C58F1B2C00D1D1D1D1" },
+    "Cena": 2000.0,
+    "PromoKodovi": []
+  }
+]

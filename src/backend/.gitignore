@@ -1,0 +1,12 @@
+bin/
+obj/
+*.user
+*.suo
+*.exe
+*.dll
+*.pdb
+*.cache
+.vscode/
+.env
+.csproj
+publish/*

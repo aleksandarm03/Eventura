@@ -1,0 +1,843 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  background-repeat: no-repeat;
+  height: 100vh;
+  background-attachment: fixed;
+}
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    animation: fadeIn 0.7s ease forwards;
+    min-height: 100vh;
+    padding: 40px 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-attachment: fixed;
+}
+
+.forma {
+    background: white;
+    padding: 28px;
+    padding-bottom: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e2e8f0;
+    justify-content: flex-start;
+}
+
+/* Kada je registracija aktivna, scroll na celoj stranici */
+.forma.registration-active {
+    max-height: none;
+    overflow-y: visible;
+    min-height: auto;
+    padding-top: 40px;
+    justify-content: flex-start;
+}
+
+/* Login forma - konzistentna pozicija sa registracijom */
+.forma:not(.registration-active) {
+    min-height: 500px;
+    justify-content: flex-start;
+    padding-top: 40px;
+    position: relative;
+}
+
+.forma:not(.registration-active) .logo-header {
+    margin-bottom: 30px;
+}
+
+.forma:not(.registration-active) h2 {
+    margin-bottom: 12px;
+}
+
+.forma:not(.registration-active) p {
+    margin-bottom: 30px;
+}
+
+/* Responsive dizajn za mobilne uređaje */
+@media (max-height: 700px) {
+    .container {
+        padding: 20px 0;
+        align-items: flex-start;
+    }
+    
+    .forma {
+        padding: 20px;
+        padding-bottom: 30px;
+    }
+    
+    .forma:not(.registration-active) {
+        min-height: 450px;
+        padding-top: 20px;
+    }
+    
+    .forma.registration-active {
+        max-height: none;
+        overflow-y: visible;
+        min-height: auto;
+        padding-top: 20px;
+    }
+}
+
+@media (max-height: 600px) {
+    .container {
+        padding: 10px 0;
+        align-items: flex-start;
+    }
+    
+    .forma {
+        padding: 15px;
+        padding-bottom: 20px;
+        max-height: 98vh;
+    }
+    
+    .forma:not(.registration-active) {
+        min-height: 400px;
+        padding-top: 15px;
+    }
+    
+    .forma.registration-active {
+        max-height: none;
+        overflow-y: visible;
+        padding-top: 15px;
+    }
+    
+    .forma h2 {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+    
+    .forma p {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+}
+
+.forma h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #1e293b;
+    text-align: left;
+    margin-left: 0;   
+    padding-left: 0;
+    font-weight: 700;
+}
+
+.forma p {
+    font-size: 15px;
+    margin-bottom: 24px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.opcijaPrijavljivanja {
+    display: flex;
+    margin-bottom: 24px;
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 5px;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.opcijaPrijavljivanja button {
+    flex: 1;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    padding: 14px 20px;
+    background: transparent;
+    cursor: pointer;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.opcijaPrijavljivanja button:not(:last-child) {
+    margin-right: 0;
+}
+
+.opcijaPrijavljivanja button.active {
+    background: white;
+    color: #1e293b;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.opcijaPrijavljivanja button:hover:not(.active) {
+    color: #475569;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.opcijaPrijavljivanja button:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.korisnik {
+    margin-bottom: 20px;
+    padding: 16px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.korisnik .naslovi {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.korisnik label{
+  color: black;
+}
+
+.radio-check {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.radio-check label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 2px solid transparent;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.radio-check input[type="radio"] {
+  cursor: pointer;
+  accent-color: #667eea;
+  transform: scale(1.1);
+}
+
+.radio-check label + label {
+  margin-left: 0;
+}
+
+.radio-check label:hover {
+  color: #374151;
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+.radio-check input[type="radio"]:checked + span {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.Email{
+    font-size: 14px;
+}
+
+.forma input[type="email"],
+.forma input[type="password"],
+.forma input[type="text"],
+.forma button.submit-button {
+  width: 100%;
+  height: 39px;
+  box-sizing: border-box;
+  display: block;
+  margin-bottom: 5px;
+  background-color: #f3f4f6;
+  border: none;
+  border-radius: 5px;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  outline: none;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="text"]:focus {
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  transform: translateY(-1px);
+}
+
+input{
+  margin-top: 5px;
+  color: black;
+}
+
+.submitButton {
+  width: 100%;
+  padding: 12px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 17px;
+}
+
+.submitButton:hover {
+  background: #4f46e5;
+
+}
+button.submitButton {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  outline: none;
+  font-size: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+button.submitButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+button.submitButton:hover::before {
+  left: 100%;
+}
+
+button.submitButton:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+button.submitButton:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+
+.logo-header {
+  position: relative;
+  width: 250px;   
+  min-height: auto;
+  border-radius: 20px; 
+  background: transparent;
+  margin: 0 auto 30px auto;
+  cursor: pointer;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo-wrapper {
+    position: relative;
+    display: inline-block;
+    transition: all 0.3s ease;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    padding: 4px;
+}
+
+.logo-wrapper:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.logo-wrapper::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border-radius: 20px;
+    border: 4px solid transparent;
+    border-top-color: #667eea;
+    border-right-color: #667eea; 
+    box-sizing: border-box;
+    animation: moveLine 3s linear infinite;
+    pointer-events: none;
+    z-index: 10;
+}
+
+
+@keyframes moveLine{
+  0% {
+    border-top-color: #667eea;
+    border-right-color: #667eea;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+  }
+  25% {
+    border-top-color: transparent;
+    border-right-color: #667eea;
+    border-bottom-color: #667eea;
+    border-left-color: transparent;
+  }
+  50% {
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-bottom-color: #667eea;
+    border-left-color: #667eea;
+  }
+  75% {
+    border-top-color: #667eea;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: #667eea;
+  }
+  100% {
+    border-top-color: #667eea;
+    border-right-color: #667eea;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+  }
+}
+
+.logo-header img.logo-slika {
+  display: block;
+  width: 250px;
+  height: auto;
+  border-radius: 16px;
+  padding: 16px;
+  background-color: white;
+  transition: transform 0.3s ease;
+}
+
+.logo-header:hover img.logo-slika {
+  transform: scale(1.02);
+}
+
+.podnaslov {
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 12px;
+  color: #64748b;
+  font-family: 'Raleway', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.naslovi {
+  font-size: 14px;
+  color: #1e293b;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.zvezdica {
+  color: #ef4444;
+  font-weight: bold;
+  margin-left: 2px;
+}
+
+.sekcijaUnosPodataka {
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.sekcijaUnosPodataka .radio-check {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.sekcijaUnosPodataka input {
+  margin-top: 5px;
+}
+
+/* Phone Input Container Styles */
+.phone-input-container {
+  margin-bottom: 16px;
+}
+
+.phone-input-container :global(.PhoneInput) {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  transition: all 0.3s ease;
+}
+
+.phone-input-container :global(.PhoneInput:focus-within) {
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  transform: translateY(-1px);
+}
+
+.phone-input-container :global(.PhoneInputInput) {
+  border: none;
+  background: transparent;
+  padding: 6px;
+  font-size: 15px;
+  color: #1e293b;
+  outline: none;
+  margin: 0;
+}
+
+.phone-input-container :global(.PhoneInputCountry) {
+  margin-right: 8px;
+  padding: 4px;
+}
+
+
+
+.home-icon:hover {
+  transform: scale(1.1);
+  color: #5a67d8;
+}
+.home-icon {
+  font-size: 24px;
+  color: #667eea;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.home-icon:hover {
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.label-pib {
+  margin-bottom: 8px;
+  color: #374151;
+  font-weight: 600;
+  font-size: 13px;
+  display: block;
+}
+
+.label {
+  color: black;
+}
+
+.radio-check label {
+  color: black;
+}
+
+.login-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+.input-error {
+  border: 2px solid #ef4444 !important;
+  background-color: #fef2f2 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.error-poruka {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+.password-input-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-toggle-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #64748b;
+    transition: all 0.3s ease;
+    padding: 6px;
+    border-radius: 6px;
+}
+
+.password-toggle-icon:hover {
+    color: #374151;
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.password-input-container input {
+    width: 100%;
+    padding-right: 45px; 
+}
+
+.error-message {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #991b1b;
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  text-align: center;
+  border: 1px solid #f87171;
+  animation: fadeIn 0.3s ease-in;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+  font-weight: 500;
+}
+
+.success-message {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  color: #166534;
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  text-align: center;
+  border: 1px solid #4ade80;
+  animation: fadeIn 0.3s ease-in;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.1);
+  font-weight: 500;
+}
+
+.back-icon {
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+}
+
+.back-icon:hover {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.forgot-password-link {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.forgot-password-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 12px 20px;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.forgot-password-btn:hover {
+  color: #5a67d8;
+  background: rgba(102, 126, 234, 0.1);
+  text-decoration: underline;
+}
+/* Loading button styles */
+.submitButton.loading {
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%) !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+  position: relative;
+}
+
+.submitButton.loading::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 50%;
+  left: 50%;
+  margin-left: -10px;
+  margin-top: -10px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.submitButton.loading:hover {
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%) !important;
+  transform: none;
+}
+
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px) scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
+}
+
+/* Modal za preferencije korisnika */
+.preferences-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.preferences-modal {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.preferences-modal h3 {
+    margin: 0 0 1rem 0;
+    color: #333;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.preferences-modal p {
+    margin: 0 0 1.5rem 0;
+    color: #666;
+    text-align: center;
+}
+
+.preferences-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.form-group select,
+.form-group input[type="text"] {
+    padding: 0.75rem;
+    border: 1.5px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group select:focus,
+.form-group input[type="text"]:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.form-group input[type="checkbox"] {
+    margin-right: 0.5rem;
+    transform: scale(1.2);
+}
+
+.preferences-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.preferences-actions .submitButton {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.preferences-actions .submitButton:hover {
+    background: #4338ca;
+}
+
+.preferences-actions .submitButton:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* Responsive design za modal */
+@media (max-width: 768px) {
+    .preferences-modal {
+        width: 95%;
+        padding: 1.5rem;
+    }
+    
+    .preferences-modal h3 {
+        font-size: 1.25rem;
+    }
+}

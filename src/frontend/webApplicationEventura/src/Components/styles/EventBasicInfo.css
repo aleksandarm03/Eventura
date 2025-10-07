@@ -1,0 +1,38 @@
+.event-basic-info-root {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .event-basic-info-field {
+    width: 100%;
+  }
+  
+  .event-basic-info-image-upload {
+    margin-top: 8px;
+  }
+  
+  .event-basic-info-image-name {
+    margin-top: 8px;
+    font-size: 0.95em;
+    color: #555;
+  }
+  
+  .event-basic-info-field .MuiOutlinedInput-root {
+    background-color: #fff;
+    box-shadow: none;
+    border: none;
+  }
+  
+  .event-basic-info-field .MuiOutlinedInput-notchedOutline {
+    border-width: 1px;
+  }
+  
+  .event-basic-info-suppliers {
+    margin-top: 16px;
+  }
+  
+  .event-basic-info-suppliers .MuiChip-root {
+    cursor: pointer;
+  }
+  

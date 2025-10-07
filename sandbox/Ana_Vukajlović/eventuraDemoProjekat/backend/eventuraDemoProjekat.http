@@ -1,0 +1,6 @@
+@eventuraDemoProjekat_HostAddress = http://localhost:5072
+
+GET {{eventuraDemoProjekat_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

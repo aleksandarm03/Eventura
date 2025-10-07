@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Eventura",
+    "slug": "Eventura",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "icon": "./assets/eventura1.png",
+    "scheme": "eventura",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/eventura1.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.eventura.mobile"
+    },
+    "android": {
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "usesCleartextTraffic": true,
+      "networkSecurityConfig": "./network_security_config.xml",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/eventura1.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.eventura.mobile"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-localization",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Dozvolite pristup kameri za skeniranje QR kodova"
+        }
+      ],
+      [
+        "./plugins/cleartext-config"
+      ],
+      "expo-font",
+      "expo-splash-screen",
+      "expo-secure-store",
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "e8767970-59fb-4f73-8d86-790dfd518c9d"
+      },
+      "apiUrl": "http://softeng.pmf.kg.ac.rs:11022"
+    },
+    "owner": "dumanovicvladimir"
+  }
+}

@@ -1,0 +1,1025 @@
+/* Tickets Promo Tab Styles */
+.tickets-promo-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #fafbfc;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Header Section */
+.header-section {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e1e5e9;
+}
+
+.header-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.5rem;
+}
+
+.header-subtitle {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
+/* Content Grid */
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+/* Active Items Section */
+.active-items-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.section-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e1e5e9;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-icon {
+  color: #4f46e5;
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.section-title {
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+/* Items Grid */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.item-card {
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.item-card-content {
+  padding: 1.5rem;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.item-name-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item-name {
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.price-chip {
+  font-weight: 600;
+}
+
+.discount-chip {
+  font-weight: 600;
+}
+
+.status-switch {
+  margin: 0;
+}
+
+.status-switch .MuiFormControlLabel-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+/* Item Stats */
+.item-stats {
+  margin-bottom: 1rem;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.stat-value {
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+/* Item Details */
+.item-details {
+  margin-bottom: 1rem;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.detail-icon {
+  width: 16px !important;
+  height: 16px !important;
+  color: #6b7280;
+}
+
+.detail-text {
+  color: #374151;
+  font-size: 0.875rem;
+}
+
+/* Progress Bar */
+.progress-bar {
+  height: 8px;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.progress-text {
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Create Section */
+.create-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.create-card {
+  height: fit-content;
+}
+
+.create-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.create-description {
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.create-button {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+  color: white !important;
+  border: none !important;
+  padding: 1rem 2rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  text-transform: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.create-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 20px rgba(79, 70, 229, 0.3) !important;
+}
+
+/* Dialog Styles */
+.create-promo-dialog .MuiDialog-paper {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e1e5e9;
+}
+
+.dialog-title {
+  padding: 1.5rem 1.5rem 0 1.5rem;
+}
+
+.dialog-title-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.dialog-title-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #4f46e5;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.dialog-icon {
+  color: #4f46e5;
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.close-button {
+  color: #6b7280 !important;
+  transition: all 0.3s ease !important;
+}
+
+.close-button:hover {
+  color: #dc2626 !important;
+  background-color: rgba(220, 38, 38, 0.1) !important;
+}
+
+.dialog-content {
+  margin-top: 1.5rem;
+  padding: 1rem 1.5rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-top: 0.5rem;
+}
+
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.form-field .MuiOutlinedInput-root {
+  border-radius: 8px;
+}
+
+.form-field .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #d1d5db;
+}
+
+.form-field .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #4f46e5;
+  border-width: 2px;
+}
+
+.form-field .MuiInputLabel-root {
+  color: #6b7280;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.form-field .MuiInputLabel-root.Mui-focused {
+  color: #4f46e5;
+}
+
+.form-field .MuiInputBase-input {
+  color: #374151;
+  font-size: 1rem;
+}
+
+.form-field .MuiInputBase-input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+/* Poboljšanje za legend probleme */
+.form-field .MuiOutlinedInput-notchedOutline {
+  border-color: #d1d5db;
+}
+
+.form-field .MuiOutlinedInput-notchedOutline legend {
+  color: #6b7280;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.form-field .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline legend {
+  color: #4f46e5;
+}
+
+
+/* ------------ Dodati stilovi zbog greske sa datepicker prelaskom label-a u legend ------------ */
+
+.custom-date-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+  
+.custom-date-field .custom-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #6b7280;
+    margin-left: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------------------------- */
+
+
+.dialog-actions {
+  padding: 1rem 1.5rem 1.5rem 1.5rem;
+  gap: 1rem;
+}
+
+.submit-button {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+  color: white !important;
+  border: none !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.submit-button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
+}
+
+.submit-button:disabled {
+  background: #e5e7eb !important;
+  color: #9ca3af !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Item Actions */
+.item-name-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item-name {
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.izmeni-dugme {
+  color: #6b7280 !important;
+  transition: all 0.3s ease !important;
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+}
+
+.izmeni-dugme:hover {
+  color: #4f46e5 !important;
+  transform: scale(1.1) !important;
+}
+
+.izmeni-dugme .MuiSvgIcon-root {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Mode Toggle */
+.mode-toggle {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.toggle-button {
+  flex: 1 !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+}
+
+.toggle-button.Mui-selected {
+  background-color: #4f46e5 !important;
+  color: white !important;
+}
+
+.toggle-button:hover {
+  background-color: rgba(79, 70, 229, 0.1) !important;
+}
+
+/* Snackbar */
+.snackbar-alert {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Dialog improvements */
+.create-dialog .MuiDialog-paper,
+.edit-dialog .MuiDialog-paper {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e1e5e9;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .create-section {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .tickets-promo-container {
+    padding: 1rem;
+  }
+  
+  .header-section {
+    padding: 1.5rem;
+  }
+  
+  .header-title {
+    font-size: 1.5rem;
+  }
+  
+  .items-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .dialog-title {
+    font-size: 1.1rem;
+  }
+  
+  .dialog-actions {
+    flex-direction: column;
+  }
+  
+  .submit-button {
+    width: 100%;
+  }
+
+  .item-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  
+  .mode-toggle {
+    flex-direction: column;
+  }
+  
+  .toggle-button {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .item-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .item-name-section {
+    width: 100%;
+  }
+  
+  .item-name {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .item-actions {
+    align-self: flex-end;
+  }
+} 
+
+/* Full Screen Overlay Styles for Free Events */
+.full-screen-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.95) 0%, rgba(226, 232, 240, 0.95) 100%);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.free-event-content {
+  text-align: center;
+  padding: 3rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  max-width: 500px;
+  width: 90%;
+  animation: slideIn 0.4s ease-out;
+}
+
+.free-event-title {
+  color: #1e40af;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+.free-event-message {
+  color: #64748b;
+  font-size: 1.125rem;
+  margin: 0;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments for full screen overlay */
+@media (max-width: 768px) {
+  .free-event-content {
+    padding: 2rem;
+    max-width: 90%;
+  }
+  
+  .free-event-title {
+    font-size: 1.5rem;
+  }
+  
+  .free-event-message {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .free-event-content {
+    padding: 1.5rem;
+  }
+  
+  .free-event-title {
+    font-size: 1.25rem;
+  }
+  
+  .free-event-message {
+    font-size: 0.875rem;
+  }
+} 
+
+/* Ticket Detail Info */
+.ticket-detail-info {
+  margin: 8px 0;
+  padding: 8px 12px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border-left: 3px solid #e9ecef;
+}
+
+.ticket-detail-text {
+  font-size: 0.75rem !important;
+  color: #6c757d !important;
+  font-style: italic;
+  margin: 0;
+} 
+
+/* Stilovi za expandable sekcije karata */
+.tickets-expandable-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ticket-type-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.ticket-type-card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-color: #d1d5db;
+}
+
+.ticket-type-content {
+  padding: 20px !important;
+}
+
+.ticket-type-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ticket-type-info {
+  flex: 1;
+}
+
+.ticket-type-name {
+  color: #1f2937;
+  margin-bottom: 4px;
+}
+
+.ticket-type-summary {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.ticket-type-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.expand-button {
+  color: #6b7280;
+  transition: color 0.2s ease;
+}
+
+.expand-button:hover {
+  color: #374151;
+}
+
+/* Expandable sadržaj */
+.ticket-details-expanded {
+  padding-top: 16px;
+  border-top: 1px solid #f3f4f6;
+}
+
+/* BUNDLE karta sekcija */
+.ticket-bundle-section {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+}
+
+.ticket-bundle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.ticket-bundle-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticket-bundle-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+/* Dnevne karte sekcija */
+.ticket-daily-section {
+  margin-bottom: 20px;
+}
+
+.daily-tickets-title {
+  margin-bottom: 16px;
+  color: #7c3aed;
+}
+
+.daily-tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.daily-ticket-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.daily-ticket-card:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.daily-ticket-content {
+  padding: 16px !important;
+}
+
+.daily-ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.daily-ticket-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+/* Progress bar stilovi */
+.ticket-progress {
+  height: 6px;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+
+.total-progress {
+  height: 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+/* Ukupne statistike */
+.ticket-type-total-stats {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+}
+
+.total-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.total-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Edit dugmad za karte - identično kao izmeni-dugme */
+.ticket-edit-button {
+  color: #6b7280 !important;
+  transition: all 0.3s ease !important;
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+}
+
+.ticket-edit-button:hover {
+  color: #4f46e5 !important;
+  transform: scale(1.1) !important;
+}
+
+.ticket-edit-button .MuiSvgIcon-root {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Stilovi za "+" dugme za dodavanje dnevne karte */
+.add-ticket-card {
+  border: 2px dashed #d1d5db !important;
+  background: #f9fafb !important;
+}
+
+/* .add-ticket-card:hover {
+  border-color: #4f46e5 !important;
+  background: #f3f4f6 !important;
+} */
+
+.add-ticket-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 120px !important;
+  gap: 12px !important;
+}
+
+.add-daily-ticket-button {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 16px !important;
+  border: 2px dashed #d1d5db !important;
+  background: transparent !important;
+  color: #6b7280 !important;
+  transition: all 0.3s ease !important;
+}
+
+.add-daily-ticket-button:hover {
+  border-color: #4f46e5 !important;
+  color: #4f46e5 !important;
+  background: #f3f4f6 !important;
+}
+
+.add-ticket-text {
+  font-weight: 500 !important;
+  text-align: center !important;
+}
+
+.add-ticket-date {
+  color: #9ca3af !important;
+  text-align: center !important;
+}
+
+/* Stilovi za jednodnevne događaje */
+.ticket-single-section {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+}
+
+.ticket-single-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticket-single-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.ticket-single-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Stilovi za kartice tipova koji nemaju ulaznice */
+.add-ticket-type-card {
+  border: 2px dashed #d1d5db !important;
+  background: #f9fafb !important;
+}
+
+.add-ticket-type-card:hover {
+  border-color: #4f46e5 !important;
+  background: #f3f4f6 !important;
+}
+
+.add-ticket-type-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 120px !important;
+  gap: 16px !important;
+  text-align: center !important;
+}
+
+.add-ticket-type-header {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.add-ticket-type-title {
+  font-weight: 600 !important;
+  color: #6b7280 !important;
+}
+
+.add-ticket-type-subtitle {
+  color: #9ca3af !important;
+  font-size: 0.875rem !important;
+}
+
+.add-ticket-type-actions {
+  display: flex !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+}
+
+.add-bundle-button,
+.add-daily-button {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 16px !important;
+  border: 2px dashed #d1d5db !important;
+  background: transparent !important;
+  color: #6b7280 !important;
+  transition: all 0.3s ease !important;
+  font-size: 0.875rem !important;
+}
+
+.add-bundle-button:hover {
+  border-color: #4f46e5 !important;
+  color: #4f46e5 !important;
+  background: #f3f4f6 !important;
+}
+
+.add-daily-button:hover {
+  border-color: #7c3aed !important;
+  color: #7c3aed !important;
+  background: #f3f4f6 !important;
+}
+
+/* Uklanjam stare stilove za ukupne statistike */
+.ticket-type-total-stats,
+.total-stats-grid,
+.total-stat-item,
+.total-progress {
+  display: none;
+}
+
+/* Responsive dizajn */
+@media (max-width: 768px) {
+  .ticket-type-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .ticket-type-actions {
+    align-self: flex-end;
+  }
+  
+  .daily-tickets-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .ticket-bundle-stats,
+  .total-stats-grid {
+    grid-template-columns: 1fr;
+  }
+} 

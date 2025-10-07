@@ -1,0 +1,63 @@
+# Node modules
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Expo
+.expo/
+.expo-shared/
+
+# Metro bundler cache
+metro-cache/
+react-native-packager-cache-*/
+
+# iOS
+ios/Pods/
+ios/Podfile.lock
+ios/build/
+ios/DerivedData/
+
+# Android
+android/.gradle/
+android/app/build/
+android/build/
+
+# Bundle output
+*.jsbundle
+*.pack
+*.map
+
+# Watchman
+.watchmanconfig
+
+# IDEs
+.vscode/
+.idea/
+
+# MacOS
+.DS_Store
+
+# Environment files
+.env
+.env.*.local
+
+# Misc
+*.swp
+*.swo
+*.iml
+
+# Git
+.git/
+
+# Test coverage
+coverage/
+
+# Typescript cache
+*.tsbuildinfo
+
+# Temporary files
+tmp/
+temp/

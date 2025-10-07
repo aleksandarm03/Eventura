@@ -1,0 +1,134 @@
+/* Legend.css */
+
+.legend {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 800;
+  background-color: white;
+  color: #333;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  max-width: 250px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.legend-title {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+}
+
+.legend-item.clickable {
+  cursor: pointer;
+}
+
+.legend-item.clickable:hover {
+  background-color: #f5f5f5;
+}
+
+.legend-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-right: 10px;
+  min-width: 20px;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #333;
+}
+
+.legend-label {
+  font-weight: 500;
+}
+
+.legend-details {
+  font-size: 0.8em;
+  color: #666;
+}
+
+/* Modal styles */
+.legend-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 800;
+}
+
+.legend-modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 5px;
+  max-width: 80%;
+  max-height: 80%;
+  overflow-y: auto;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.legend-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.legend-modal-header * {
+  color: #333;
+}
+
+.legend-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+  padding: 0 10px;
+}
+
+.legend-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-modal-item {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.legend-modal-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid #333;
+  margin-right: 8px;
+}
+
+.legend-modal-color-label {
+  font-size: 0.8em;
+  color: #666;
+  margin-left: 5px;
+}

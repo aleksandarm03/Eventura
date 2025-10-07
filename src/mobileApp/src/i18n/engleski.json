@@ -1,0 +1,1253 @@
+{
+  "forgot_password": {
+    "title": "Forgot Password",
+    "instructions": "Enter your email address and we will send you instructions to reset your password.",
+    "email_label": "Email Address",
+    "send_instructions": "Send Instructions",
+    "back_to_login": "Back to Login",
+    "errors": {
+      "email_required": "Please enter your email address.",
+      "send_failed": "Error sending email. Please try again."
+    },
+    "success": {
+      "email_sent": "Email with password reset instructions has been sent to your email address. Please check your inbox and click the link in the email."
+    }
+  },
+  "leaflet-map": {
+    "pins-on-map": "Pins on a map",
+    "locations": "Locations",
+    "zones": "Zones",
+    "no-pins": "No pins on a map",
+    "map-loading": "Loading map..."
+  },
+  "citiesScreen": {
+    "title": "In which cities or regions do you most often attend events?",
+    "cities": {
+      "beograd": "Belgrade",
+      "noviSad": "Novi Sad",
+      "nis": "Niš",
+      "kragujevac": "Kragujevac",
+      "subotica": "Subotica",
+      "zrenjanin": "Zrenjanin",
+      "pancevo": "Pančevo",
+      "cacak": "Čačak",
+      "kraljevo": "Kraljevo",
+      "noviPazar": "Novi Pazar",
+      "other": "Other"
+    },
+    "customCityPlaceholder": "Enter city name...",
+    "saving": "Saving...",
+    "next": "Next"
+  },
+  "interestsScreen": {
+    "title": "What types of events interest you most?",
+    "categories": {
+      "concert": "Concert",
+      "festival": "Festival",
+      "sports": "Sports event",
+      "educational": "Educational event",
+      "business": "Business event",
+      "exhibition": "Exhibition and artistic performance",
+      "gaming": "Gaming and e-sport event"
+    },
+    "skip": "Skip",
+    "saving": "Saving...",
+    "next": "Next"
+  },
+  "frequencyScreen": {
+    "title": "How often do you attend events?",
+    "options": {
+      "multipleTimesMonthly": "Multiple times monthly",
+      "onceMonthly": "Once monthly",
+      "everyFewMonths": "Every few months",
+      "rarely": "Rarely"
+    },
+    "saving": "Saving...",
+    "next": "Next"
+  },
+  "companionScreen": {
+    "title": "Who do you most often attend events with?",
+    "options": {
+      "alone": "Alone",
+      "withPartner": "With partner",
+      "withFriends": "With friends",
+      "withFamily": "With family"
+    },
+    "saving": "Saving...",
+    "next": "Next"
+  },
+  "maxPriceScreen": {
+    "title": "What's the maximum you would pay for a ticket?",
+    "subtitle": "This will help us show you events that match your budget",
+    "placeholder": "e.g. 5000",
+    "currency": "RSD",
+    "hint": "Leave empty if no limit",
+    "skip": "Skip",
+    "saving": "Saving...",
+    "finish": "Finish"
+  },
+  "register": {
+    "loading": "Registration in progress..."
+  },
+  "settings": {
+    "title": "Settings",
+    "categories": {
+      "user": {
+        "title": "User",
+        "items": {
+          "userPreferences": "User Preferences",
+          "language": "Language",
+          "theme": "Theme"
+        }
+      },
+      "security": {
+        "title": "Security",
+        "items": {
+          "change-email": "Change Email",
+          "deactivateAccount": "Deactivate Account",
+          "change-email-screen": {
+            "title": "Change Email Address",
+            "new-email": "New Email Address",
+            "back": "Back",
+            "send": "Send",
+            "whats-next": "What's next?",
+            "warning-message-title": "Important",
+            "warning-message-1": "The new email address will be active only after you confirm the change by clicking the link that will be sent to",
+            "warning-message-2": "new email address",
+            "warning-message-3": "and enter the code that will be sent to your current email address",
+            "1-step-1": "Check",
+            "1-step-2": "new email address",
+            "1-step-3": "and click the confirmation link",
+            "2-step": "Enter the code that will be sent to your current email address",
+            "3-step": "Your email address will be successfully changed",
+            "alerts": {
+              "error": "Error",
+              "enter-new-email": "Enter new email address",
+              "enter-valid-email": "Enter valid email address",
+              "confirmation-sent": "Confirmation email sent",
+              "used-email": "Email address already in use",
+              "auth-error": "Authentication error",
+              "bad-request-try-later": "Bad request, try again later"
+            }
+          }
+        }
+      },
+      "app": {
+        "title": "App",
+        "items": {
+          "aboutApp": "About App",
+          "help": "Help",
+          "privacyPolicy": "Privacy Policy"
+        }
+      }
+    },
+    "theme": {
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+"changePassword": {
+  "title": "Change password",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "confirmPassword": "Confirm new password",
+  "differentFromOld": "The new password must be different from the current one.",
+  "requirements": {
+    "minLength": "Minimum 8 characters",
+    "uppercase": "At least one uppercase letter",
+    "number": "At least one number",
+    "match": "Passwords must match",
+    "different": "The new password must be different from the current one."
+  },
+  "passwordStrength": {
+    "label": "Password strength",
+    "notStrongEnough": "Not strong enough",
+    "weak": "Weak",
+    "good": "Good",
+    "excellent": "Excellent"
+  },
+  "confirmTitle": "Password change confirmation",
+  "confirmMessage": "Are you sure you want to change your password?",
+  "yes": "Yes",
+  "no": "No",
+  "success": "Password has been changed.",
+  "error": "Error changing password.",
+  "connectionError": "Failed to connect to the server.",
+  "noToken": "Unable to find authentication token.",
+  "tokenError": "Invalid or expired token.",
+  "noUserId": "Unable to get user ID from token.",
+  "ok": "OK",
+  "logoutMessage": "Please sign in again.",
+  "changePassword": "Change password",
+  "cancel": "Cancel",
+  "loading": "Changing..."
+},
+ "editProfile": {
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "phone": "Phone Number",
+    "edit": "Edit",
+    "save": "Save",
+    "changePhoto": "Change Photo",
+    "changePassword": "Change Password",
+    "back": "Back"
+  },
+  "mobileEditProfile": {
+    "enter-valid-phone": "Enter valid phone number",
+    "international": "international",
+    "serbian": "serbian",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "phone": "Phone Number",
+    "city": "City",
+    "gender": "Gender",
+    "birthDate": "Birth Date",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "requiredField": "Required field",
+    "invalidDate": "Invalid date",
+    "error": "Error",
+    "imageUploadError": "Error uploading image",
+    "changeProfileImage": "Change Profile Image",
+    "changePassword": "Change Password",
+    "removeProfileImage": "Remove Profile Image",
+    "removeImageConfirm": "Are you sure you want to remove your profile image?",
+    "selectBirthDate": "Select Birth Date",
+    "confirm": "Confirm",
+    "selectGender": "Select Gender",
+    "genderOptions": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Other"
+    }
+  },
+  "login": {
+    "email": "Email",
+    "password": "Password",
+    "loginButton": "Sign In",
+    "registerButton": "Create New Account",
+    "errorEmptyFields": "Please enter email and password.",
+    "invalidCredentials": "Wrong email or password",
+    "guestLoginButton": "Sign in as Guest",
+    "loginForMoreOptions": "Sign in for more options",
+    "login": "Sign In",
+    "register": "Register",
+    "forgot-password": "Forgot password?"
+  },
+  "ticket-type-modal": {
+    "select-type": "Select ticket type",
+    "no-available-tickets": "There are no available ticket types",
+    "quantity": "Quantity",
+    "cancel": "Cancel",
+    "add-to-cart": "Add to cart",
+    "available": "Available",
+    "option": "option",
+    "options": "options",
+    "whole-event": "For whole event",
+    "day": "Day"
+  },
+  "events": {
+    "success": "Success",
+    "ticket-added-to-cart": "Ticket succesfully added to cart",
+    "error": "Error",
+    "error-adding-to-cart": "Error while adding to cart",
+    "from": "From",
+    "price-question": "Price on request",
+    "free": "Free",
+    "search": "Search events...",
+    "upcoming": "Upcoming Events",
+    "buyTicket": "Buy Ticket",
+    "filterFor": "Showing for",
+    "showAll": "Show all",
+    "noEvents": "No events",
+    "recommended": "Recommended",
+    "noRecommendedEvents": "No recommended events",
+    "loginForRecommendations": "Sign in to see personalized recommendations",
+    "allEvents": "All Events",
+    "favorites": "Favorites",
+    "noFavorites": "No saved favorites",
+    "loginForFavorites": "Sign in to save events to favorites",
+    "noFavoritesMessage": "You don't have any favorites yet. Add them by tapping the heart on the top-right of an event card.",
+    "active-events": "Only active (published) events are displayed",
+    "loadingFavorites": "Loading favorites...",
+    "info": "Information",
+    "past": "Past events",
+    "festival": {
+      "title": "Summer Music Festival",
+      "date": "July 15, 2025",
+      "time": "7:00 PM",
+      "location": "Kalemegdan",
+      "price": "1500 RSD"
+    },
+    "seminar": {
+      "title": "Business Seminar",
+      "date": "July 20, 2025",
+      "time": "10:00 AM",
+      "location": "Hotel Metropol",
+      "price": "800 RSD"
+    },
+    "priceFilter": {
+      "title": "Filter by ticket price",
+      "min": "Min",
+      "max": "Max",
+      "placeholder": "Enter maximum price (RSD)",
+      "usePreference": "Use my preference"
+    }
+  },
+  "menu": {
+    "scanner": "Ticket Scanner"
+  },
+  "register": {
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "password": "Password",
+    "create": "Create New Account",
+    "confirmPassword": "Confirm Password",
+    "passwordMismatch": "Passwords do not match",
+    "error": {
+      "requiredFields": "All fields are required.",
+      "passwordMismatch": "Passwords do not match.",
+      "invalidEmail": "Please enter a valid email address.",
+      "weakPassword": "Password must be at least 8 characters, include one uppercase letter and one number.",
+      "emailExists": "An account with this email already exists.",
+      "generic": "An error occurred during registration.",
+      "connection": "Failed to connect to the server."
+    },
+    "successTitle": "Registration Successful",
+    "successMessageMobile": "You can now sign in.",
+    "successMessageWeb": "Registration successful. You will be redirected to the login page.",
+    "ok": "OK"
+  },
+  "user": {
+    "profile": "Profile",
+    "editProfile": "Edit Profile",
+    "ticket-scanner": "Ticket scanner",
+    "notifications": "Notifications",
+    "paymentMethod": "Payment Method",
+    "ticketHistory": "Ticket History",
+    "transactions": "Transactions",
+    "settings": "Settings",
+    "name": "Ana Marković",
+    "email": "ana.markovic@email.com",
+    "logout": "Logout",
+    "logoutTitle": "Logout",
+    "logoutConfirm": "Are you sure you want to logout?",
+    "cancel": "Cancel",
+    "yes": "Yes"
+  },
+  "wallet": {
+    "availableBalance": "Available balance",
+    "addFunds": "Add funds",
+    "promoCode": "Promo code",
+    "enterPromoCode": "Enter promo code",
+    "apply": "Apply",
+    "promoSuccess": "✔ Promo code 'LETO2025' applied",
+    "promoDiscount": "20% discount",
+    "promoError": "✖ Invalid promo code",
+    "promoErrorSub": "Please try again",
+    "transactionHistory": "Transaction History",
+    "transaction1Title": "Jazz Night",
+    "transaction1Date": "May 23, 2025",
+    "transaction1Amount": "-1200 RSD",
+    "transaction2Title": "Add Funds",
+    "transaction2Date": "May 20, 2025",
+    "transaction2Amount": "+5000 RSD"
+  },
+  "calendar": {
+    "title": "Upcoming Events",
+    "selectedDate": "There are no events for the selected date!",
+    "loadingText": "Loading...",
+    "alert": "Error loading events."
+  },
+  "ticketView": {
+    "ticket_number": "Ticket Number: #{{code}}",
+    "location": "Dom omladine Beograda",
+    "address": "MTS Hall, Dečanska 14",
+    "date_time": "Friday, 06.06.2025, 8:00 PM",
+    "unique_ticket": "Unique ticket",
+    "price": "Ticket Price: {{price}} RSD",
+    "pdv_note": "VAT 10% included in the ticket price",
+    "organizer": "ORGANIZER: EVENTURA, PIB 187185808"
+  },
+  "footer": {
+    "events": "Events",
+    "tickets": "Tickets",
+    "payment": "Payment",
+    "cart": "Cart"
+  },
+  "splashScreen": {
+    "title": "Your gateway to unforgettable events",
+    "signIn": "Sign In",
+    "register": "Register",
+    "guest": "Join as a guest",
+    "july": "JULY",
+    "checkingAuth": "Loading..."
+  },
+  "ticketScreen": {
+    "myTickets": "My Tickets",
+    "eventTitle": "Jazz Night",
+    "date": "16. February 2025",
+    "showTicket": "Show Ticket",
+    "new": "New",
+    "notification": "Notifications",
+    "notificationTitle": "Jazz Night - Change of date",
+    "notificationSubtext": "Event moved by 30 minutes"
+  },
+  "addCash": {
+    "title": "Add Cash",
+    "cardNumber": "Card Number",
+    "input": "Enter card number",
+    "amount": "eg 1000 RSD",
+    "expiry": "Expiry",
+    "cvv": "CCV",
+    "pay": "PAY",
+    "cancel": "Cancel",
+    "success": "Payment successful!"
+  },
+  "payCard": {
+    "value": "Amount to Pay",
+    "cardNumber": "Card Number",
+    "valid": "Expiration date",
+    "cvvNum": "CVV number",
+    "pay": "PAY",
+    "back": "Cancel",
+    "enterCard": "Enter card number"
+  },
+  "transactions": {
+    "title": "Transactions",
+    "loading": "Loading transactions..."
+  },
+  "guest": {
+    "close": "Close",
+    "login": "Login",
+    "text1": "You are logged in as a guest", 
+    "text2": "Please log in"
+  },
+"notifications": {
+  "title": "Notifications",
+  "noNotifications": "You have no notifications",
+  "noUnread": "You have no unread notifications",
+  "noRead": "You have no read notifications",
+  "notificationDefaultTitle": "Notification",
+  "error": "Error",
+  "unknownUserId": "Unknown user ID format",
+  "fetchError": "Failed to load notifications.",
+  "deleteFailed": "Failed to delete notification.",
+  "confirmation": "Confirmation",
+  "deleteConfirmation": "Are you sure you want to delete this notification?",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "loginRequired": "You must be logged in to view notifications.",
+  "login": "Login",
+  "close": "Close",
+  "serverError": "Server error: {status}",
+  "invalidDataFormat": "Data is not an array",
+  "updateError": "Error updating notification:",
+  "deleteError": "Error while deleting",
+  "unread": "Unread",
+  "read": "Read",
+  "markAsRead": "Mark as read",
+  "markAsUnread": "Mark as unread",
+  "signalR": {
+    "ticketConfirmation": {
+      "title": "Purchase Confirmation",
+      "message": "You have successfully purchased {quantity} {ticketText} for event '{eventTitle}'"
+    },
+    "eventReminder": {
+      "title": "Event Reminder",
+      "message": "Event '{eventTitle}' starts in 1 hour"
+    },
+    "eventUpdate": {
+      "title": "Event Update",
+      "message": "Event '{eventTitle}': {updateMessage}"
+    },
+    "success": {
+      "title": "Success",
+      "message": "Operation completed successfully"
+    },
+    "error": {
+      "title": "Error",
+      "message": "An error occurred"
+    },
+    "warning": {
+      "title": "Warning",
+      "message": "Please pay attention"
+    },
+    "info": {
+      "title": "Information",
+      "message": "New information"
+    },
+    "ticketText": {
+      "single": "ticket",
+      "multiple": "tickets"
+    }
+  }
+},
+
+  "transactions": {
+    "title": "Transactions",
+    "currentBalance": "Current Balance",
+    "noTransactions": "You have no transactions",
+    "noTransactionsSubtitle": "Your transactions will appear here",
+    "transactionHistory": "Transaction History",
+    "transaction": "Transaction",
+    "unknownDate": "Unknown date",
+    "amount": "RSD",
+    "status": {
+      "success": "Success",
+      "pending": "Pending",
+      "failed": "Failed"
+    },
+    "error": {
+      "title": "Error",
+      "fetchError": "Unable to load transactions.",
+      "fetchErrorLog": "Error loading transactions:"
+    }
+  },
+"aboutApp": {
+  "copied": "Copied",
+  "copied-2": "Email",
+  "copied-3": "is succesfully copied",
+  "copy-error": "Error",
+  "copy-error-2": "Cannot copy email",
+  "title": "About App",
+  "whatIs": {
+    "title": "What is Eventura?",
+    "description": "Eventura is a comprehensive event management platform that connects organizers, suppliers, and attendees. Our mission is to facilitate the creation, organization, and participation in events through innovative digital solutions."
+  },
+  "roles": {
+    "title": "System Roles",
+    "organizers": {
+      "title": "Organizers",
+      "items": [
+        "Create and manage events",
+        "Manage ticket sales",
+        "Communicate with attendees",
+        "Analyze event statistics"
+      ]
+    },
+    "suppliers": {
+      "title": "Suppliers",
+      "items": [
+        "Provide services for events",
+        "Manage their offerings",
+        "Communicate with organizers",
+        "Track their business activities"
+      ]
+    },
+    "attendees": {
+      "title": "Attendees",
+      "items": [
+        "Search and purchase tickets",
+        "Track their events",
+        "Communicate with organizers",
+        "Leave ratings and comments"
+      ]
+    }
+  },
+  "features": {
+    "title": "Features",
+    "mobile": {
+      "title": "Mobile Application",
+      "items": [
+        "Real-time event browsing",
+        "Ticket purchasing",
+        "Profile management",
+        "Push notifications",
+        "Offline access to basic features"
+      ]
+    },
+    "web": {
+      "title": "Web Application",
+      "items": [
+        "Advanced event management",
+        "Analytics and reports",
+        "User management",
+        "Integration with other systems"
+      ]
+    }
+  },
+  "mission": {
+    "title": "Our Mission",
+    "description": "We want to transform the way events are organized and experienced, providing a comprehensive platform that facilitates communication between all participants in the event organization process."
+  },
+  "team": {
+    "title": "Our Team",
+    "description": "Eventura is the result of the work of a dedicated team of programmers who combined their expertise to create an innovative event management platform."
+  },
+  "version": "App version: 1.0.0"
+},
+"themeSettings": {
+  "title": "Theme Selection",
+  "sectionTitle": "Choose application theme",
+  "sectionSubtitle": "Theme will be applied to all application screens",
+  "options": {
+    "light": {
+      "title": "Light theme",
+      "subtitle": "Light background with dark text"
+    },
+    "dark": {
+      "title": "Dark theme",
+      "subtitle": "Dark background with light text"
+    }
+  }
+},
+"languageSettings": {
+  "title": "Language Selection",
+  "sectionTitle": "Choose application language",
+  "sectionSubtitle": "Language will be applied to all application screens",
+  "options": {
+    "serbian": {
+      "title": "Serbian",
+      "subtitle": "Serbian language"
+    },
+    "english": {
+      "title": "English",
+      "subtitle": "English language"
+    }
+  }
+},
+"privacyPolicy": {
+  "title": "Privacy Policy",
+  "companyName": "Eventura d.o.o.",
+  "lastUpdated": "Last updated: August 7, 2025.",
+  "introduction": "This privacy policy describes how Eventura d.o.o. collects, uses, and protects personal data of its users in accordance with the Law on Personal Data Protection of the Republic of Serbia (ZZPL) and the General Data Protection Regulation (GDPR) where applicable.",
+  "sections": {
+    "dataCollection": {
+      "title": "1. Data We Collect",
+      "description": "We may collect the following data:",
+      "items": [
+        "First and last name",
+        "Email address",
+        "Phone number",
+        "Residential address (if needed)",
+        "Payment data (if you purchase tickets/services)",
+        "IP address and technical device data",
+        "Information about events you attend or organize through our platform"
+      ]
+    },
+    "collectionMethod": {
+      "title": "2. How We Collect Data",
+      "description": "We collect data:",
+      "items": [
+        "When registering on our platform or signing up for an event",
+        "When you contact us via email or contact form",
+        "When you make a payment or reservation"
+      ]
+    },
+    "dataUsage": {
+      "title": "3. How We Use Your Data",
+      "description": "We use your data for the following purposes:",
+      "items": [
+        "Creating and managing user accounts",
+        "Sending notifications and information about events",
+        "Fulfilling contractual obligations (e.g., ticket sales)",
+        "Analytics and improving our services",
+        "Legal and security purposes"
+      ]
+    },
+    "dataSharing": {
+      "title": "4. Sharing Data with Third Parties",
+      "description": "We do not share your data with third parties except in the following cases:",
+      "items": [
+        "When legally required",
+        "When collaborating with trusted partners (e.g., payment processors, email services), but exclusively for service provision purposes"
+      ]
+    },
+    "dataSecurity": {
+      "title": "5. Data Security",
+      "content": "We implement appropriate technical and organizational measures to protect your data from unauthorized access, loss, misuse, or destruction."
+    },
+    "userRights": {
+      "title": "6. Your Rights",
+      "description": "As a user, you have the following rights:",
+      "items": [
+        "Right to access your data",
+        "Right to correct inaccurate data",
+        "Right to delete your account",
+        "Right to restrict processing",
+        "Right to data portability",
+        "Right to object"
+      ],
+      "contactInfo": "You can submit a request via email:"
+    },
+    "policyChanges": {
+      "title": "7. Privacy Policy Changes",
+      "content": "We reserve the right to periodically update this privacy policy. Users will be promptly notified of all changes through our website or email."
+    },
+    "contact": {
+      "title": "8. Contact",
+      "description": "For all questions or requests regarding data protection, contact us at:",
+      "email": "Email:",
+      "address": "Address:"
+    }
+  },
+  "contactInfo": {
+    "email": "eventura.kg@gmail.com",
+    "address": "Radoja Domanovića 12"
+  },
+  "copyAlert": {
+    "title": "Copied",
+    "message": "has been copied to clipboard."
+  }
+},
+"payment": {
+  "title": "Payment",
+  "cardNumber": "Card number",
+  "expiryDate": "Expiry date",
+  "cvv": "CVV",
+  "cardholderName": "Cardholder name",
+  "pay": "Pay",
+  "cancel": "Cancel",
+  "amount": "Amount",
+  "processing": "Processing payment...",
+  "success": "Payment successful!",
+  "error": "Payment error",
+  "invalidCard": "Invalid card number",
+  "invalidExpiry": "Invalid expiry date",
+  "invalidCvv": "Invalid CVV"
+},
+"userPreferences": {
+  "title": "User Preferences",
+  "headerTitle": "My Preferences",
+  "loading": "Loading your preferences...",
+  "saving": "Saving...",
+  "error": {
+    "loadError": "Unable to load preferences",
+    "saveError": "Unable to save preferences"
+  },
+  "sections": {
+    "eventTypes": {
+      "title": "Event Types",
+      "items": {
+        "concert": "Concert",
+        "festival": "Festival",
+        "sports": "Sports Event",
+        "educational": "Educational Event",
+        "business": "Business Event",
+        "exhibition": "Exhibition and Art Performance",
+        "gaming": "Gaming and E-sports Event"
+      }
+    },
+    "eventLocations": {
+      "title": "Event Locations",
+      "other": "Other"
+    },
+    "visitFrequency": {
+      "title": "Event Attendance",
+      "subsectionTitle": "Visit Frequency",
+      "options": {
+        "never": "I never go",
+        "rarely": "Rarely (a few times a year)",
+        "occasionally": "Occasionally (every few months)",
+        "often": "Often (every month)",
+        "everyFewMonths": "Every few months"
+      },
+      "selectOption": "Select option"
+    },
+    "companions": {
+      "title": "Event Companions",
+      "subsectionTitle": "Who you go with",
+      "options": {
+        "alone": "Alone",
+        "friends": "With friends",
+        "family": "With family",
+        "partner": "With partner",
+        "colleagues": "With colleagues"
+      },
+      "selectOption": "Select option"
+    },
+    "maxPrice": {
+      "title": "Maximum Price",
+      "subsectionTitle": "Ticket budget",
+      "clickToEnter": "Click to enter amount"
+    }
+  },
+  "modals": {
+    "addCity": {
+      "title": "Add City",
+      "placeholder": "Enter city name",
+      "cancel": "Cancel",
+      "add": "Add"
+    },
+    "addPrice": {
+      "title": "Enter maximum price",
+      "placeholder": "Enter amount in RSD",
+      "cancel": "Cancel",
+      "save": "Save"
+    }
+  }
+},
+"settings": {
+  "title": "Settings",
+  "categories": {
+    "user": {
+      "title": "User",
+      "items": {
+        "userPreferences": "User Preferences",
+        "language": "Language",
+        "theme": "Theme"
+      }
+    },
+    "security": {
+      "title": "Security & Privacy",
+      "items": {
+        "change-email": "Change email address",
+        "change-email-screen": {
+          "title": "Change email address",
+          "warning-message-title": "Important",
+          "warning-message-1": "After you confirm the email change, we will send you an alert to yours",
+          "warning-message-2": "current email address",
+          "warning-message-3": "with a link to return to the old address if you did not initiate this change",
+          "new-email": "New email address",
+          "back": "Back",
+          "send": "Send request",
+          "whats-next": "What's next",
+          "1-step-1": "Check yours",
+          "1-step-2": "current email address",
+          "1-step-3": "for the confirmation link",
+          "2-step": "Click the link in the email to confirm the change",
+          "3-step": "After confirmation, you will receive an alert to the old address with the option to return",
+          "alerts": {
+            "error": "Error",
+            "enter-new-email": "Please enter new email address",
+            "enter-valid-email": "Please enter new valid address",
+            "confirmation-sent": "We have sent a confirmation to your CURRENT email address. Check your inbox and click the link to confirm the change",
+            "error-sending-request": "Error sending email change request",
+            "valid/used-email": "email is valid/used",
+            "new-email-required": "New email is required",
+            "used-email": "The email address is already in use by another user. Please enter a different email address",
+            "cannot-find-user": "Unable to find user from token",
+            "auth-error": "Authentication problem. Please log in again",
+            "bad-request": "Bad request",
+            "bad-request-try-later": "Bad request to change email. Please check if the email is valid or try again later",
+            "no-token": "No authentication token"
+          }
+        },
+        "deactivateAccount": "Deactivate Account"
+      }
+    },
+    "app": {
+      "title": "Application",
+      "items": {
+        "aboutApp": "About App",
+        "help": "Help",
+        "privacyPolicy": "Privacy Policy"
+      }
+    }
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  }
+},
+  "help": {
+    "title": "Help",
+    "introTitle": "How can we help you?",
+    "introSubtitle": "Here are answers to the most frequently asked questions",
+    "faq": {
+      "buyTicket": {
+        "question": "How to buy a ticket?",
+        "answer": "To buy a ticket, first log into your account, find an event that interests you, select the ticket type and follow the payment steps. You can pay if you have sufficient funds in your wallet balance."
+      },
+      "addMoney": {
+        "question": "How to add money to wallet?",
+        "answer": "To add money to your wallet, go to the \"Payment\" section in your profile, enter the required data and the amount of money you will deposit and click on the \"TOP-UP BALANCE\" button."
+      },
+      "changePassword": {
+        "question": "How to change password?",
+        "answer": "To change your password, go to the \"Edit Profile\" button and at the bottom of the page click the \"Change Password\" button."
+      },
+      "cancelTicket": {
+        "question": "How to cancel a ticket?",
+        "answer": "To cancel a ticket, go to \"My Tickets\" in the footer, find the ticket you want to cancel and click \"Cancel\". Cancellation is possible up to 24h before the event starts."
+      },
+      "findEvents": {
+        "question": "How to find events in my city?",
+        "answer": "In settings, set preferences for cities you want to visit more often and in the \"Recommended\" section on the \"Events\" page, you will see exclusively events that are in that specific city."
+      },
+      "registerOrganizer": {
+        "question": "How to register as an organizer?",
+        "answer": "To register as an organizer, when creating an account, select \"Event Organizer\" as the user type. After registration, fill in additional information about your organization."
+      }
+    },
+    "contact": {
+      "title": "More questions?",
+      "subtitle": "For more questions and clarifications, contact us via email",
+               "email": "eventura.kg@gmail.com",
+      "emailSubject": "Question for support"
+    }
+  },
+  "common": {
+    "cancel": "Cancel",
+    "ok": "OK",
+    "error": "Error",
+    "email": "Email",
+    "name": "Name",
+    "goBack": "Go Back"
+  },
+  "errors": {
+    "invalidEvent": "Error: Invalid event data"
+  },
+"balanceChart": {
+  "title": "Balance change over time",
+  "noData": "No data for chart",
+  "legend": {
+    "positive": "Positive",
+    "negative": "Negative"
+  }
+},
+"tickets": {
+  "error-text": "Error",
+  "reserved": "Reserved",
+  "at": "at",
+  "event": "event",
+  "reservation-date-not-exist": "Booking date is not available",
+  "resource-download": "Download is not available for reserved resources",
+  "resource-share": "Sharing is not available for reserved resources",
+  "Karte": "Tickets",
+  "Resursi": "Resources",
+  "active": "Active",
+  "no-reserved-resources": "No resources reserved",
+  "no-resources-in-category": "There are no resources in this category",
+  "will-show-resources": "Resources will be displayed here as they become available",
+  "unknown-resource": "Unknown resource",
+  "free": "Free",
+  "title": "My Tickets & Resources",
+  "loading": "Loading tickets...",
+  "error": {
+    "fetchError": "Unable to load tickets.",
+    "fetchErrorLog": "Error loading tickets:"
+  },
+  "filters": {
+    "all": "All",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "active": "Active"
+  },
+  "ticket": "ticket",
+  "tickets": "tickets",
+  "empty": {
+    "noTickets": "You don't have any purchased tickets",
+    "noTicketsInCategory": "No tickets in this category",
+    "subtitle": "Your purchased tickets will appear here",
+    "subtitleCategory": "Tickets will appear here when available"
+  },
+  "ticketCard": {
+    "unknownEvent": "Unknown event",
+    "unknownLocation": "Location not specified",
+    "qrCode": "QR:",
+    "share": "Share",
+    "download": "Download",
+    "viewTicket": "View ticket",
+    "usage": "Usage",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "status": {
+    "upcoming": "Upcoming",
+    "past": "Completed",
+    "active": "Active"
+  },
+  "downloadModal": {
+    "title": "Download ticket",
+    "permissionError": "Permission to access gallery is required.",
+    "downloadError": "Unable to download ticket.",
+    "success": "Successfully saved!",
+    "successMessage": "Ticket has been saved to gallery as",
+    "saveToGallery": "Save to gallery"
+  },
+  "shareModal": {
+    "title": "Share ticket",
+    "previewTitle": "Ticket preview:",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter",
+    "email": "Email",
+    "sms": "SMS",
+    "copyLink": "Copy link",
+    "shareImage": "Share image",
+    "instagramMessage": "To share on Instagram, first save the image to gallery, then share it through the Instagram app.",
+    "saveImage": "Save image",
+    "cancel": "Cancel",
+    "success": "Success",
+    "linkCopied": "Text copied to clipboard!",
+    "error": "Error",
+    "whatsappNotInstalled": "WhatsApp is not installed on this device.",
+    "cannotOpenWhatsApp": "Cannot open WhatsApp.",
+    "cannotOpenFacebook": "Cannot open Facebook.",
+    "cannotOpenTwitter": "Cannot open Twitter.",
+    "cannotOpenEmail": "Cannot open email app.",
+    "cannotOpenSMS": "Cannot open SMS app.",
+    "cannotCopyClipboard": "Cannot copy to clipboard.",
+    "cannotGenerateImage": "Cannot generate image.",
+    "sharingNotAvailable": "Sharing is not available on this device.",
+    "cannotShareImage": "Cannot share image."
+  }
+},
+"payment": {
+  "title": "Balance Top-up",
+  "accessDenied": "Access Denied",
+  "accessDeniedMessage": "You must be logged in to use this feature.",
+  "login": "Login",
+  "register": "Register",
+  "currentBalance": "Current Balance",
+  "cardNumber": "Card Number",
+  "cardNumberPlaceholder": "1234 5678 9012 3456",
+  "expiryDate": "Expiry Date",
+  "expiryPlaceholder": "MM/YY",
+  "cvv": "CVV",
+  "cvvPlaceholder": "123",
+  "amount": "Top-up Amount (RSD)",
+  "amountPlaceholder": "Enter amount",
+  "topUpBalance": "Top-up Balance",
+  "validation": {
+    "cardNumber": "Enter a valid card number",
+    "expiry": "Format MM/YY",
+    "cvv": "CVV is 3 digits",
+    "amount": "Enter amount (> 0)"
+  },
+  "error": {
+    "topUpError": "Top-up error. Please try again."
+  },
+  "success": {
+    "title": "Balance topped up successfully!"
+  }
+},
+  "cart": {
+      "ticket-card": {
+        "ticket": "ticket",
+        "tickets": "tickets",
+        "resource": "resource",
+        "resources": "resources",
+        "bundle-ticket":  "Bundle ticket - for the entire event",
+        "day": "Day",
+        "regular-ticket": "Regular ticket",
+        "promo-code": "Promo code",
+        "reserve-resources": "Reserve resources",
+        "reserved-resources": "Reserved resources",
+        "Resource": "Resource",
+        "free": "Free",
+        "free-event": "Free event",
+        "no-reserved-resources": "No resources reserved.",
+        "info-message-for-reserving-resources": "All selected resources are already in the cart or you have not selected any new resources",
+        "success": "Success",
+        "resources-are-added-to-cart": "resources added to cart",
+        "error": "Error",
+        "error-adding-resources-to-cart": "Error adding resource to cart. Try again",
+        "error-removing-resources-from-cart": "Error removing resource from basket. Try again",
+        "original-price": "Original price",
+        "rest-after-payment": "Balance after payment",
+        "available-resources": "Available resources",
+        "loading-resources": "Loading resources",
+        "choose-resources-for-reservation": "Select resources to reserve",
+        "already-in-cart": "Already in the cart",
+        "available": "Available",
+        "add-selected-resources-to-cart": "Add selected resources to cart",
+        "no-new-resources-to-add": "There are no new resources to add",
+        "no-available-resources-to-reserve": "There are currently no resources available to reserve",
+        "promo-alert-1": "Promo code cannot be applied to more than",
+        "promo-alert-2": "tickets. Currently",
+        "promo-alert-3": "you're trying",
+        "promo-alert-4": "Error validating promo code",
+        "fetching-cart": "Error fetching cart. Try again",
+        "error-removing-ticket": "Error removing ticket from cart. Try again",
+        "enter-promo-code": "Enter promo code",
+        "cannot-find-ticket": "Ticket not found",
+        "error-auth-ticket": "Ticket identification error",
+        "error-changing-quantity": "Error while changing the amount of tickets",
+        "error-no-tickets-available": "There are no more tickets available for this ticket type",
+        "error-decreasing-quantity": "Error reducing the amount of tickets",
+        "error-resource-1": "Resource",
+        "error-resource-2": "is no longer available for booking",
+        "error-resource-3": "Error checking resource availability. Please try again"
+      },
+      "title": "Cart",
+      "empty": "Your cart is empty.",
+      "loading": "Loading...",
+      "swipeActions": {
+        "delete": "Delete",
+        "promoCode": "Promo code",
+        "promoPlaceholder": "Enter promo code",
+        "apply": "Apply"
+      },
+      "similarEvents": {
+        "title": "You might be interested in",
+        "subtitle": "Similar events based on your cart",
+        "loading": "Loading recommended events...",
+        "priceFrom": "From",
+        "addToCart": "Add to cart",
+        "noTitle": "No title",
+        "noCategory": "No category",
+        "noEvents": "No similar events",
+        "noPrice": "Price on request"
+      },
+      "checkout": {
+        "discount": "Discount:",
+        "total": "Total:",
+        "continueToPayment": "Continue to payment",
+        "paying": "Paying..."
+      },
+      "promo": {
+        "successMessage": "Promo code successfully applied!",
+        "eventNotFound": "Event not found.",
+        "codeNotFound": "Promo code not found.",
+        "codeInactive": "Promo code is not active.",
+        "codeExpired": "Promo code has expired.",
+        "codeMaxUsage": "Promo code has been used maximum number of times.",
+        "ticketTypeNotFound": "Ticket type not found.",
+        "cannotApplyToFreeTickets": "Promo code cannot be applied to free tickets.",
+        "codeAlreadyApplied": "Promo code has already been applied to maximum number of tickets.",
+        "cannotApplyToManyTickets": "Cannot apply promo code to this many tickets."
+      },
+      "payment": {
+        "confirmPayment": "Confirm Payment",
+        "insufficientBalance": "Insufficient balance",
+        "currentBalance": "Current balance:",
+        "requiredForPayment": "Required for payment:",
+        "addBalance": "Add balance",
+        "confirm": "Confirm",
+        "cancel": "Cancel",
+        "paymentError": "Payment failed.",
+        "paymentErrorLog": "Payment error."
+      },
+      "success": {
+        "title": "Payment successful!",
+        "subtitle": "Your tickets have been successfully purchased",
+        "ticketsCreated": "Created",
+        "tickets": "tickets",
+        "details": {
+          "transactionConfirmed": "✓ Transaction confirmed",
+          "ticketsAdded": "✓ Tickets added to your profile",
+          "balanceUpdated": "✓ Balance updated",
+          "cartCleared": "✓ Cart cleared"
+        },
+        "close": "Close"
+      },
+      "ticket": {
+        "pricePerUnit": "RSD / unit",
+        "total": "RSD",
+        "event": "Event"
+      }
+    },
+    "eventDetails": {
+      "satellite": "Satellite",
+      "map-icon": "Map",
+      "sign-in-resources-reservation": "You must be logged in to book resources",
+      "sign-in-resources-to-cart": "You must be logged in to add resources to your cart",
+      "already-in-cart": "This resource is already in your cart",
+      "succesfull-reservation-v1": "Successful reservation",
+      "succesfull-reservation-v2": "Resource",
+      "succesfull-reservation-v3": "has been successfully booked!",
+      "reservation-resource-error": "An error occurred while reserving a resource",
+      "succesfully-added": "Succesfully added",
+      "succesfully-added-v2": "has been successfully added to cart!",
+      "succesfully-added-v3": "resources has been successfully added to the cart!",
+      "adding-resource-error": "An error occurred while adding resources to the cart.",
+      "please-select-resources-for-cart": "Please select resources to add to cart",
+      "resources-already-in-cart": "All selected resources are already in the cart",
+      "succesfully-removed": "Succesfully removed",
+      "succesfully-removed-v2": "Resources",
+      "succesfully-removed-v3": "has been successfully removed from the cart!",
+      "cart-removing-error": "An error occurred while removing a resource from the cart",
+      "date": "Date",
+      "time": "Time",
+      "location": "Location",
+      "price": "Price",
+      "error-text": "Error",
+      "invalid-coordinates": "Invalid location coordinates",
+      "try-opening-maps-manually": "I can't open maps. Try opening map manually.",
+      "close": "Close",
+      "show-on-map": "Show on map",
+      "open-in-maps": "Open in maps",
+      "ticket-types": "Ticket types",
+      "resources": "Resources",
+      "quantity": "Quantity",
+      "free-event": "Free event",
+      "free-event-text": "This event is free of charge. Tickets are not for sale, but you can add resources to your cart if they are available.",
+      "available-resources": "Resources available to add to cart",
+      "available": "Available",
+      "resources-in-cart": "Resources in cart",
+      "in-cart": "In cart",
+      "add-resources-to-cart": "Add resources to cart",
+      "no-available-resources": "No available resources",
+      "no-available-resources-text": "There are currently no resources available to add to cart for this event",
+      "succesfully-added-ticket-to-cart": "Ticket has been added to your cart.",
+      "adding-ticket-to-cart-error": "Error adding to cart.",
+      "dostupni-resursi": "Available resources",
+      "loading-resources": "Resource loading",
+      "select-resources-to-add-to-cart": "select resources to add to cart",
+      "already-in-cart-short": "Already in the cart",
+      "map": "Maps",
+      "add-selected-resources-to-cart": "Add selected resources to cart",
+      "no-new-resources-to-add": "There are no new resources to add",
+      "no-new-available-resources-to-add": "There are currently no resources available to add to cart",
+      "error": {
+        "noEventData": "Error: No event data available."
+      },
+      "info": {
+        "date": "Date:",
+        "time": "Time:",
+        "location": "Location:",
+        "available": "Available:",
+        "soldOut": "Sold Out",
+        "noTickets": "No tickets available for this event.",
+        "eventDays": "Event Days:",
+        "day": "Day",
+        "description": "Description:"
+      },
+      "tickets": {
+        "title": "Ticket Types:",
+        "rsd": "RSD"
+      },
+      "buyTicket": "Buy Ticket",
+      "guestTooltip": "Sign in to buy a ticket",
+      "noImages": "No images for this event",
+      "similarEvents": {
+        "title": "Similar Events",
+        "loading": "Loading similar events..."
+      },
+      "cart": {
+        "success": "Ticket successfully added to cart!",
+        "error": "Error adding to cart"
+      },
+      "guest": {
+        "title": "You are logged in as a guest",
+        "subtitle": "Please sign in",
+        "close": "Close",
+        "login": "Sign me in"
+      }
+    },
+    "deactivateAccount": {
+      "title": "Deactivate Account",
+      "confirmTitle": "Confirm Deactivation",
+      "confirmMessage": "Are you sure you want to request account deactivation? An email with a deactivation link will be sent to your email address.",
+      "requestDeactivation": "Request Deactivation",
+      "successTitle": "Request Sent",
+      "successMessage": "Account deactivation email has been sent to your email address. Check your inbox and click the deactivation link.",
+      "errorMessage": "Error sending deactivation request. Please try again.",
+      "noToken": "Unable to find authentication token",
+      "warningTitle": "Warning",
+      "warningText": "This action is permanent and cannot be undone. After deactivation, all your data will be deleted.",
+      "infoTitle": "How deactivation works:",
+      "emailStep": "An email with a deactivation link will be sent to your email address",
+      "linkStep": "Click the link in the email to confirm deactivation",
+      "deleteStep": "Your account will be permanently deleted",
+      "accountInfo": "Account Information"
+    }
+,
+"rateUs": {
+  "title": "Rate the app"
+},
+"thankYouModal": {
+  "title": "Thank You!",
+  "message": "You have successfully completed the questionnaire. Now you can explore events that match your interests.",
+  "continueButton": "Continue"
+}
+}

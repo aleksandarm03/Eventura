@@ -1,0 +1,196 @@
+.event-tickets-root {
+  margin-bottom: 24px;
+}
+
+.ticket-card {
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  margin-bottom: 16px;
+}
+
+.ticket-card.bundle-ticket {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border: 1px solid #e9ecef;
+}
+
+.ticket-card.day-ticket {
+  background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+  border: 1px solid #e3f2fd;
+}
+
+.ticket-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.ticket-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.bundle-label {
+  color: #666;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.day-tickets-section {
+  margin-top: 24px;
+}
+
+.day-tickets-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.day-tickets-grid .ticket-card {
+  width: 100%;
+}
+
+.day-tickets-section .MuiGrid-container {
+  margin-top: 16px;
+}
+
+.day-tickets-section .ticket-card {
+  height: 100%;
+}
+
+.day-tickets-section .MuiFormControlLabel-root {
+  margin-bottom: 8px;
+}
+
+.day-tickets-section .MuiTextField-root {
+  margin-top: 8px;
+}
+
+/* Tab stilovi */
+.MuiTabs-root {
+  background-color: #f5f5f5;
+}
+
+.MuiTab-root {
+  text-transform: none;
+  font-weight: 600;
+  min-height: 64px;
+}
+
+.MuiTab-root.Mui-selected {
+  background-color: #ffffff;
+  border-radius: 8px 8px 0 0;
+}
+
+.MuiTabs-indicator {
+  height: 4px !important;
+  border-radius: 2px;
+}
+
+/* Boje za tabove */
+.MuiTabs-indicator[style*="background-color: #66bb6a"] {
+  background-color: #66bb6a !important;
+}
+
+.MuiTabs-indicator[style*="background-color: #42a5f5"] {
+  background-color: #42a5f5 !important;
+}
+
+.MuiTabs-indicator[style*="background-color: #ffd700"] {
+  background-color: #ffd700 !important;
+}
+
+.MuiTabs-indicator[style*="background-color: #9c27b0"] {
+  background-color: #9c27b0 !important;
+}
+
+/* Checkbox sekcija */
+.MuiBox-root[class*="same-price-section"] {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+}
+
+.MuiFormControlLabel-root {
+  margin-bottom: 8px;
+}
+
+.MuiFormControlLabel-root .MuiCheckbox-root {
+  color: #1976d2;
+}
+
+.MuiFormControlLabel-root .MuiCheckbox-root.Mui-checked {
+  color: #1976d2;
+}
+
+/* Custom ticket type stilovi */
+.custom-ticket-name-input {
+  margin-bottom: 24px !important;
+}
+
+.custom-ticket-name-input .MuiInputBase-root {
+  border-radius: 12px;
+}
+
+.custom-ticket-name-input .MuiOutlinedInput-root {
+  background-color: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.custom-ticket-name-input .MuiOutlinedInput-root:hover {
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.custom-ticket-name-input .MuiOutlinedInput-root.Mui-focused {
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(156, 39, 176, 0.2);
+}
+
+/* Responsive dizajn */
+@media (max-width: 768px) {
+  .day-tickets-section .MuiGrid-item {
+    margin-bottom: 16px;
+  }
+  
+  .ticket-card {
+    margin-bottom: 12px;
+  }
+  
+  .MuiTab-root {
+    min-height: 56px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Animacije */
+.ticket-card {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Error stilovi */
+.MuiAlert-root {
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+/* Switch stilovi */
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked {
+  color: #1976d2;
+}
+
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: #1976d2;
+}
+  

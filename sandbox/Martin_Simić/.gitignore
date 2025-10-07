@@ -1,0 +1,65 @@
+# Ignore bin and obj folders
+**/bin/
+**/obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+*.dll
+*.exe
+*.app
+*.out
+
+# VS Code settings
+.vscode/
+.history/
+
+# Visual Studio folder
+.vs/
+
+# ASP.NET temporary files
+**/App_Data/
+**/Properties/PublishProfiles/
+
+# Dotnet environment files
+*.dbmdl
+*.pdb
+
+# node_modules za React frontend
+/demofront/node_modules/
+/demofront/build/
+
+# Environment config
+*.env
+.env.*
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Paket menadžeri
+package-lock.json
+yarn.lock
+
+# Rider/JetBrains
+.idea/
+*.sln.iml
+
+# Dependency cache
+/.nuget/
+
+# Others
+*.tgz
+*.swp
+*.bak
+*.tmp

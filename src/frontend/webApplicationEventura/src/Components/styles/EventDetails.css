@@ -1,0 +1,23 @@
+.event-details-root {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .event-details-field {
+    width: 100%;
+  } 
+  
+  .event-details-field input[type="date"],
+  .event-details-field input[type="time"] {
+    color-scheme: light;
+    background: #fff;
+    color: #222;
+  }
+  
+  .event-details-field input[type="date"]::-webkit-calendar-picker-indicator,
+  .event-details-field input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.5) sepia(1) saturate(5) hue-rotate(200deg);
+    cursor: pointer;
+  }
+  

@@ -1,0 +1,224 @@
+.create-event-form-container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(60,60,130,0.08);
+  padding: 32px 24px 24px 24px;
+}
+
+.back-arrow-btn {
+    background: none;
+    border: none;
+    color: #6366f1;
+    cursor: pointer;
+    margin-bottom: 10px;
+    margin-right: 8px;
+    transition: color 0.2s;
+    position: relative;
+    top: 0;
+    left: 0;
+}
+  
+.back-arrow-btn:hover {
+    color: #2d3a4a;
+}
+
+.create-event-form-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 0.5em;
+}
+ 
+.create-event-form-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #2d3a4a;
+    text-align: left;
+} 
+
+.create-event-form-container h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5em;
+  color: #2d3a4a;
+  text-align: center;
+}
+
+.create-event-form-container h3 {
+  font-size: 1.1rem;
+  color: #64748b;
+  margin-bottom: 2em;
+  text-align: center;
+}
+
+.create-event-form label {
+  display: block;
+  margin-bottom: 1.2em;
+  color: #2d3a4a;
+  font-weight: 500;
+}
+
+.create-event-form input,
+.create-event-form select,
+.create-event-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: #fff;
+  color: #222;
+  box-sizing: border-box;
+  transition: border 0.2s;
+  resize: vertical;
+}
+
+.create-event-form input:focus,
+.create-event-form select:focus,
+.create-event-form textarea:focus {
+  border-color: #6366f1;
+  outline: none;
+}
+
+.date-time-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 1.2em;
+}
+
+.date-time-row label {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.suppliers-fieldset {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 1.5em;
+  background: #f1f5f9;
+}
+
+.suppliers-fieldset legend {
+  font-size: 1rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.suppliers-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.suppliers-checkboxes label {
+  display: flex;
+  align-items: center;
+  background: #e0e7ff;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-weight: 500;
+  color: #4f46e5;
+  border: 1.5px solid #e0e7ff;
+  cursor: pointer;
+  transition: background 0.2s, border 0.2s, color 0.2s;
+  user-select: none;
+  font-size: 1rem;
+}
+
+.suppliers-checkboxes input[type="checkbox"] {
+  accent-color: #6366f1;
+  margin-right: 8px;
+  width: 18px;
+  height: 18px;
+}
+
+.suppliers-checkboxes input[type="checkbox"]:checked + span,
+.suppliers-checkboxes label:has(input[type="checkbox"]:checked) {
+  background: #fff;
+  color: #6366f1;
+  border: 1.5px solid #6366f1;
+}
+
+.ticket-info-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 1.2em;
+}
+
+.ticket-info-row label {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.promo-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 1.5em;
+}
+
+.promo-row label {
+  margin-bottom: 0;
+}
+
+.promo-row label:first-child {
+  flex: 8;
+}
+
+.promo-row label:last-child {
+  flex: 2;
+}
+
+.promo-row input[type="text"] {
+  width: 100%;
+}
+
+.promo-row input[type="number"] {
+  width: 100%;
+  min-width: 0;
+}
+
+.save-event-btn {
+  width: 100%;
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s;
+}
+
+.save-event-btn:hover {
+  background: #4f46e5;
+}
+
+@media (max-width: 600px) {
+  .create-event-event-form-container {
+    padding: 16px 4px;
+  }
+  .date-time-row, .ticket-info-row, .promo-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+/* 1. Date/time input controls: make calendar/time picker buttons visible */
+.create-event-form input[type="date"],
+.create-event-form input[type="time"] {
+  color-scheme: light;
+  background: #fff;
+  color: #222;
+}
+
+.create-event-form input[type="date"]::-webkit-calendar-picker-indicator,
+.create-event-form input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5) sepia(1) saturate(5) hue-rotate(200deg);
+  cursor: pointer;
+}

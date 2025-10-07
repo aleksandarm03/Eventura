@@ -1,0 +1,23 @@
+## Backend 
+bin/
+obj/
+appsettings.Development.json
+*.user
+*.suo
+*.cache
+*.vs/
+.vscode/
+
+## Node.js/frontend 
+node_modules/
+package-lock.json
+npm-debug.log
+
+## OS generisani fajlovi ##
+.DS_Store
+Thumbs.db
+
+## IDE specifično ##
+.idea/
+*.swp
+*.swo

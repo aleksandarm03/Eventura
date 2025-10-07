@@ -1,0 +1,835 @@
+.edit-event-container {
+    padding: 2.5rem 1.5rem 3rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: #22223b;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    /* Osiguraj da se stilovi ne mešaju sa drugim komponentama */
+    isolation: isolate;
+    /* Reset za grid layout */
+    display: block;
+    position: relative;
+}
+
+/* Header stilovi */
+.edit-event-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem 0;
+}
+
+.back-button {
+  color: #4f46e5 !important;
+  background-color: #f3f4f6 !important;
+  border-radius: 50% !important;
+  width: 48px !important;
+  height: 48px !important;
+  transition: all 0.2s ease !important;
+}
+
+.back-button:hover {
+  background-color: #e5e7eb !important;
+  transform: scale(1.05) !important;
+}
+
+.event-title {
+  flex: 1;
+  color: #1f2937 !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+
+/* Dugme za objavljivanje */
+.publish-button {
+  margin-left: auto !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  padding: 8px 16px !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+  min-width: 100px !important;
+}
+
+.publish-button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.publish-button:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.publish-icon {
+  font-size: 1.5rem !important;
+}
+
+.event-info-card {
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 16px;
+    background-color: #fff;
+    box-shadow: 0 4px 24px 0 rgba(79, 70, 229, 0.08);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-icon {
+    margin-right: 0.75rem;
+    color: #4f46e5;
+    font-size: 1.25rem;
+}
+
+.status-chip {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Status badge stilovi - isti kao na dashboard-u */
+.status-badge {
+    padding: 0.32rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    box-shadow: 0 1px 4px rgba(99, 102, 241, 0.08);
+}
+
+.status-draft, .nacrt {
+    background: #f4e5cc;
+    color: #004085;
+}
+
+.status-upcoming {
+    background: #e3f2fd;
+    color: #0277bd;
+}
+
+.status-active, .aktivan {
+    background: #4CAF50;
+    color: #fff;
+}
+
+.status-finished {
+    background: #e0e0e0;
+    color: #616161;
+}
+
+/* Statistike - isti stil kao na dashboard-u */
+.stats-container {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    flex: 1;
+    background: #fff;
+    padding: 2rem 1.5rem;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+    min-width: 200px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.12);
+}
+
+.stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.stat-icon {
+    margin-right: 0.5rem;
+    color: #6366f1;
+    font-size: 1.25rem;
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0.7rem 0 0.2rem 0;
+    color: #22223b;
+}
+
+.stat-description {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.progress-bar {
+    margin: 1rem 0;
+    height: 8px;
+    border-radius: 4px;
+}
+
+/* Navbar */
+.navbar-container {
+    margin-bottom: 2rem;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+}
+
+.navbar-tabs {
+    background-color: #fff;
+}
+
+.navbar-tabs :global(.MuiTabs-root) {
+    display: flex;
+    justify-content: center;
+}
+
+.navbar-tabs :global(.MuiTabs-flexContainer) {
+    justify-content: center;
+}
+
+.navbar-tabs :global(.MuiTab-root) {
+    min-height: 64px;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    margin: 0 4px;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    max-width: none;
+    min-width: 120px;
+    padding: 12px 16px;
+}
+
+.navbar-tabs :global(.MuiTab-root:hover) {
+    color: #4f46e5;
+    background-color: rgba(79, 70, 229, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+}
+
+.navbar-tabs :global(.MuiTab-root.Mui-selected) {
+    color: #4f46e5;
+    background-color: rgba(79, 70, 229, 0.1);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+}
+
+/* Uklanjanje focus outline-a */
+.navbar-tabs :global(.MuiTab-root:focus),
+.navbar-tabs :global(.MuiTab-root:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.navbar-tabs :global(.MuiTab-root:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.navbar-tabs :global(.MuiTabs-indicator) {
+    background-color: #4f46e5;
+    height: 3px;
+    transition: all 0.3s ease;
+}
+
+.navbar-tabs :global(.MuiTabs-scrollButtons) {
+    display: none !important;
+}
+
+/* Novi sadržaj dizajn */
+.edit-event-content-section {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.edit-event-main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.content-block {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.content-block:hover {
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.12);
+    transform: translateY(-2px);
+}
+
+.block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 1.5rem 0 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.block-title {
+    font-weight: 700;
+    color: #22223b;
+    margin: 0;
+}
+
+.block-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.block-content {
+    padding: 1.5rem;
+}
+
+.description-with-images {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.description-text-container {
+    flex: 1;
+}
+
+.description-text {
+    line-height: 1.7;
+    color: #4a5568;
+    font-size: 1rem;
+}
+
+.images-section {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 1.5rem;
+}
+
+.images-title,
+.map-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #22223b;
+    margin: 0 0 1rem 0;
+    text-align: center;
+    line-height: 1.4;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+.map-section {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 1.5rem;
+}
+
+.map-placeholder {
+    padding: 2rem 1rem;
+    text-align: center;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 2px dashed #e2e8f0;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.details-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.detail-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.detail-icon {
+    color: #4f46e5;
+    font-size: 1.25rem;
+}
+
+.suppliers-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.supplier-chip {
+    background: rgba(79, 70, 229, 0.1);
+    border-color: rgba(79, 70, 229, 0.3);
+    color: #4f46e5;
+}
+
+.tickets-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ticket-type {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid #e2e8f0;
+}
+
+.ticket-type:hover {
+    transform: scale(1.02);
+    transition: 0.2s ease;
+    box-shadow: 0 4px 16px rgba(79, 70, 229, 0.1);
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.ticket-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.ticket-progress {
+    height: 6px;
+    border-radius: 3px;
+}
+
+/* Sidebar */
+.edit-event-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.edit-event-sidebar-block {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+    overflow: hidden;
+}
+
+.images-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    min-height: 250px;
+}
+
+.image-item {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    min-height: 120px;
+}
+
+.event-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.no-images-placeholder {
+    padding: 3rem 1rem;
+    text-align: center;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 2px dashed #e2e8f0;
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.placeholder-icon {
+    color: #cbd5e0;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+
+
+/* Stari stilovi za kompatibilnost */
+.content-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+    background-color: #fff;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+    margin-bottom: 1.5rem;
+}
+
+.content-divider {
+    margin-bottom: 1rem;
+}
+
+.detail-chip {
+    margin-top: 0.5rem;
+}
+
+.suppliers-container {
+    margin-top: 0.5rem;
+}
+
+.supplier-chip {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.event-image {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.no-images-placeholder {
+    height: 200px;
+    background-color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px dashed #ddd;
+}
+
+
+
+/* Responsive dizajn */
+@media (max-width: 1200px) {
+    .edit-event-content-section {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .edit-event-sidebar {
+        order: -1;
+    }
+}
+
+@media (max-width: 900px) {
+    .edit-event-container {
+        padding: 1.2rem;
+    }
+    
+    .stats-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .stat-card {
+        min-width: auto;
+    }
+    
+    .event-info-card {
+        padding: 1rem;
+    }
+    
+    .content-card {
+        padding: 1rem;
+    }
+    
+    .navbar-tabs :global(.MuiTab-root) {
+        min-height: 56px;
+        font-size: 0.875rem;
+        min-width: 120px;
+    }
+
+    .edit-event-content-section {
+        gap: 1rem;
+    }
+    
+    .edit-event-main-content {
+        gap: 1.5rem;
+    }
+    
+    .description-with-images {
+        gap: 1.5rem;
+    }
+    
+    .images-section {
+        padding-top: 1rem;
+    }
+    
+    .map-section {
+        padding-top: 1rem;
+    }
+    
+    .map-placeholder {
+        min-height: 150px;
+        padding: 1.5rem 1rem;
+    }
+    
+    .no-images-placeholder {
+        min-height: 200px;
+        padding: 2rem 1rem;
+    }
+    
+    .images-grid {
+        min-height: 200px;
+        gap: 0.5rem;
+    }
+    
+    .image-item {
+        min-height: 100px;
+    }
+    
+    .block-header {
+        padding: 1rem 1rem 0 1rem;
+    }
+    
+    .block-content {
+        padding: 1rem;
+    }
+    
+    .details-grid {
+        gap: 1.5rem;
+    }
+    
+    .tickets-grid {
+        gap: 0.75rem;
+    }
+    
+    .ticket-type {
+        padding: 0.75rem;
+    }
+}
+
+/* Mobile responsive for navbar */
+@media (max-width: 768px) {
+    .navbar-container {
+        margin-bottom: 1rem;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    
+    .navbar-tabs :global(.MuiTabs-root) {
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE and Edge */
+        scroll-behavior: smooth;
+    }
+    
+    .navbar-tabs :global(.MuiTabs-root)::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+    
+    .navbar-tabs :global(.MuiTabs-flexContainer) {
+        justify-content: flex-start;
+        min-width: max-content;
+        padding: 0 8px;
+        gap: 4px;
+    }
+    
+    .navbar-tabs :global(.MuiTab-root) {
+        min-height: 56px;
+        min-width: 140px;
+        max-width: 160px;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 8px 12px;
+        font-size: 0.875rem;
+        white-space: nowrap;
+        border-radius: 8px;
+    }
+    
+    .navbar-tabs :global(.MuiTab-root .MuiTab-iconWrapper) {
+        margin-right: 6px;
+    }
+    
+    .navbar-tabs :global(.MuiTab-root .MuiTab-iconWrapper svg) {
+        width: 18px;
+        height: 18px;
+    }
+    
+    /* Omogućavamo scroll dugmad */
+    .navbar-tabs :global(.MuiTabs-scrollButtons) {
+        display: flex !important;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(4px);
+    }
+    
+    .navbar-tabs :global(.MuiTabs-scrollButtons .MuiSvgIcon-root) {
+        color: #4f46e5;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-tabs :global(.MuiTab-root) {
+        min-width: 120px;
+        max-width: 140px;
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+    
+    .navbar-tabs :global(.MuiTab-root .MuiTab-iconWrapper) {
+        margin-right: 4px;
+    }
+    
+    .navbar-tabs :global(.MuiTab-root .MuiTab-iconWrapper svg) {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .navbar-tabs :global(.MuiTabs-flexContainer) {
+        padding: 0 4px;
+        gap: 2px;
+    }
+    
+    .navbar-tabs :global(.MuiTabs-scrollButtons) {
+        width: 32px;
+        min-width: 32px;
+    }
+    
+    .navbar-tabs :global(.MuiTabs-scrollButtons .MuiSvgIcon-root) {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .edit-event-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .event-title {
+        font-size: 1.5rem;
+    }
+    
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .info-icon {
+        margin-right: 0;
+    }
+    
+    /* Dodatni stilovi za navbar na malim ekranima */
+    .navbar-container {
+        margin-bottom: 0.5rem;
+    }
+    
+    .navbar-tabs :global(.MuiTab-root) {
+        min-width: 100px;
+        max-width: 120px;
+        font-size: 0.75rem;
+        padding: 4px 8px;
+    }
+    
+    .navbar-tabs :global(.MuiTab-root .MuiTab-iconWrapper svg) {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .navbar-tabs :global(.MuiTab-root .MuiTab-iconWrapper) {
+        margin-right: 2px;
+    }
+}
+
+@media (max-width: 400px) {
+    .navbar-tabs :global(.MuiTab-root) {
+        min-width: 90px;
+        max-width: 100px;
+        font-size: 0.7rem;
+        padding: 3px 6px;
+    }
+    
+    .navbar-tabs :global(.MuiTab-root .MuiTab-iconWrapper svg) {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .navbar-tabs :global(.MuiTabs-flexContainer) {
+        padding: 0 2px;
+    }
+} 
+
+/* Blur wrapper i overlay za Tickets/Promo tab kod besplatnih događaja */
+.blur-wrapper {
+	position: relative;
+}
+
+.overlay-blur {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(255, 255, 255, 0.65);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 5;
+	border-radius: 12px;
+}
+
+.overlay-content {
+	text-align: center;
+	max-width: 560px;
+	padding: 24px;
+	background: rgba(255, 255, 255, 0.85);
+	border: 1px solid rgba(99, 102, 241, 0.15);
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+	border-radius: 12px;
+}
+
+.overlay-icon {
+	color: #6b7280;
+	font-size: 56px !important;
+	margin-bottom: 8px;
+}
+
+.overlay-title {
+	font-weight: 700 !important;
+	margin-bottom: 8px !important;
+	color: #111827 !important;
+}
+
+.overlay-text {
+	color: #374151 !important;
+}
+
+.overlay-hint {
+	color: #4f46e5 !important;
+	margin-top: 8px !important;
+	font-weight: 600 !important;
+} 

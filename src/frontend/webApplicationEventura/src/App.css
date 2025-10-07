@@ -1,0 +1,72 @@
+@import url("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css");
+
+/* Resetujte neke osnovne stvari */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100vh;
+  background-attachment: fixed;
+}
+
+/* Fix za dropdown koji se seče */
+.event-card,
+.events-list,
+.content-section,
+.dashboard-container,
+body,
+html {
+  overflow: visible !important;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Stilovi za navbar (dodajte ove ako već nemate u Navbar.css) */
+.navbar {
+  width: 100%;
+  background-color: #333;
+  color: white;
+  padding: 1rem;
+}
+
+/* Ostatak vaših postojećih stilova */
+#root {
+  max-width: none; /* Uklonili smo ograničenje širine */
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    
+    <!-- Preconnect za eksterne domene -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Preload kritičnih resursa -->
+    <link rel="preload" href="/src/main.jsx" as="script" type="module">
+    
+    <!-- DNS prefetch za API pozive -->
+    <link rel="dns-prefetch" href="//192.168.1.11">
+    
+    <!-- Meta tagovi za performanse -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1976d2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Eventura">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/logoEventura.png" />
+    <link rel="apple-touch-icon" href="/images/logo-192.png">
+    
+    <!-- Optimizovani font loading -->
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Kritični CSS -->
+    
+    
+    <title>Eventura</title>
+    
+    <!-- Inline kritični CSS za above-the-fold sadržaj -->
+    <style>
+      /* Loading spinner stilovi */
+      .loading-spinner {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-size: 1.2rem;
+        color: #666;
+        font-family: 'Raleway', sans-serif;
+      }
+      
+      /* Optimizacija za font rendering */
+      body {
+        font-display: swap;
+        text-rendering: optimizeSpeed;
+      }
+      
+      /* Image placeholder stilovi */
+      .image-placeholder {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f5f5f5;
+        color: #666;
+        min-height: 200px;
+      }
+      
+      .image-error {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffebee;
+        color: #c62828;
+        min-height: 200px;
+        border: 1px solid #ffcdd2;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Fallback loading spinner -->
+      <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- Script tag sa defer za bolje performanse -->
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- Performance monitoring -->
+    <script>
+      // Merenje Core Web Vitals
+      if ('PerformanceObserver' in window) {
+        const observer = new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if (entry.entryType === 'navigation') {
+              console.log('Page Load Time:', entry.loadEventEnd - entry.loadEventStart);
+            }
+          }
+        });
+        observer.observe({ entryTypes: ['navigation'] });
+      }
+      
+      // Service Worker update handling
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          console.log('Service Worker updated, reloading page...');
+          window.location.reload();
+        });
+      }
+    </script>
+  </body>
+</html>

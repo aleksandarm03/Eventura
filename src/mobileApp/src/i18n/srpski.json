@@ -1,0 +1,1254 @@
+{
+  "forgot_password": {
+    "title": "Oporavak lozinke",
+    "instructions": "Unesite vašu email adresu da bismo vam poslali instrukcije za oporavak lozinke.",
+    "email_label": "Email adresa",
+    "send_instructions": "Pošalji instrukcije",
+    "back_to_login": "Nazad na prijavu",
+    "errors": {
+      "email_required": "Molimo unesite email adresu.",
+      "send_failed": "Greška pri slanju email-a. Molimo pokušajte ponovo."
+    },
+    "success": {
+      "email_sent": "Email sa instrukcijama za oporavak lozinke je poslat na vašu email adresu. Molimo proverite svoj inbox i kliknite na link u email-u."
+    }
+  },
+  "leaflet-map": {
+    "pins-on-map": "Markeri na mapi",
+    "locations": "Lokacije",
+    "zones": "Granice",
+    "no-pins": "Nema markera na mapi",
+    "map-loading": "Učitavanje mape..."
+  },
+  "citiesScreen": {
+    "title": "U kojim gradovima ili regijama najčešće posećuješ događaje?",
+    "cities": {
+      "beograd": "Beograd",
+      "noviSad": "Novi Sad",
+      "nis": "Niš",
+      "kragujevac": "Kragujevac",
+      "subotica": "Subotica",
+      "zrenjanin": "Zrenjanin",
+      "pancevo": "Pančevo",
+      "cacak": "Čačak",
+      "kraljevo": "Kraljevo",
+      "noviPazar": "Novi Pazar",
+      "other": "Drugo"
+    },
+    "customCityPlaceholder": "Unesi naziv grada...",
+    "saving": "Čuvanje...",
+    "next": "Dalje"
+  },
+  "interestsScreen": {
+    "title": "Koje vrste događaja te najviše interesuju?",
+    "categories": {
+      "concert": "Koncert",
+      "festival": "Festival",
+      "sports": "Sportski događaj",
+      "educational": "Edukativni događaj",
+      "business": "Poslovni događaj",
+      "exhibition": "Izložba i umetnički performans",
+      "gaming": "Gejming i e-sport događaj"
+    },
+    "skip": "Preskoči",
+    "saving": "Čuvanje...",
+    "next": "Dalje"
+  },
+  "frequencyScreen": {
+    "title": "Koliko često ideš na događaje?",
+    "options": {
+      "multipleTimesMonthly": "Više puta mesečno",
+      "onceMonthly": "Jednom mesečno",
+      "everyFewMonths": "Svakih par meseci",
+      "rarely": "Retko"
+    },
+    "saving": "Čuvanje...",
+    "next": "Dalje"
+  },
+  "companionScreen": {
+    "title": "Sa kim najčešće ideš na događaje?",
+    "options": {
+      "alone": "Sam/a",
+      "withPartner": "Sa partnerom/partnerkom",
+      "withFriends": "S prijateljima",
+      "withFamily": "S porodicom"
+    },
+    "saving": "Čuvanje...",
+    "next": "Dalje"
+  },
+  "maxPriceScreen": {
+    "title": "Koliko maksimalno bi platio za kartu?",
+    "subtitle": "Ovo će nam pomoći da ti prikažemo događaje koji odgovaraju tvom budžetu",
+    "placeholder": "npr. 5000",
+    "currency": "RSD",
+    "hint": "Ostavite prazno ako nema ograničenja",
+    "skip": "Preskoči",
+    "saving": "Čuvanje...",
+    "finish": "Završi"
+  },
+  "register": {
+    "loading": "Registracija u toku..."
+  },
+  "settings": {
+    "title": "Podešavanja",
+    "categories": {
+      "user": {
+        "title": "Korisnik",
+        "items": {
+          "userPreferences": "Korisničke preferencije",
+          "language": "Jezik",
+          "theme": "Tema"
+        }
+      },
+      "security": {
+        "title": "Bezbednost",
+        "items": {
+          "change-email": "Promeni email",
+          "deactivateAccount": "Deaktiviraj nalog",
+          "change-email-screen": {
+            "title": "Promena email adrese",
+            "new-email": "Nova email adresa",
+            "back": "Nazad",
+            "send": "Pošalji",
+            "whats-next": "Šta je sledeće?",
+            "warning-message-title": "Važno",
+            "warning-message-1": "Nova email adresa će biti aktivna tek nakon što potvrdite promenu klikom na link koji će biti poslat na",
+            "warning-message-2": "novu email adresu",
+            "warning-message-3": "i unesete kod koji će biti poslat na trenutnu email adresu",
+            "1-step-1": "Proverite",
+            "1-step-2": "novu email adresu",
+            "1-step-3": "i kliknite na link za potvrdu",
+            "2-step": "Unesite kod koji će biti poslat na trenutnu email adresu",
+            "3-step": "Vaša email adresa će biti uspešno promenjena",
+            "alerts": {
+              "error": "Greška",
+              "enter-new-email": "Unesite novu email adresu",
+              "enter-valid-email": "Unesite ispravnu email adresu",
+              "confirmation-sent": "Email za potvrdu je poslat",
+              "used-email": "Email adresa se već koristi",
+              "auth-error": "Greška pri autentifikaciji",
+              "bad-request-try-later": "Loš zahtev, pokušajte kasnije"
+            }
+          }
+        }
+      },
+      "app": {
+        "title": "Aplikacija",
+        "items": {
+          "aboutApp": "O aplikaciji",
+          "help": "Pomoć",
+          "privacyPolicy": "Politika privatnosti"
+        }
+      }
+    },
+    "theme": {
+      "light": "Svetla",
+      "dark": "Tamna"
+    }
+  },
+"changePassword": {
+  "title": "Promena lozinke",
+  "currentPassword": "Trenutna lozinka",
+  "newPassword": "Nova lozinka",
+  "confirmPassword": "Potvrdi novu lozinku",
+  "differentFromOld": "Nova lozinka mora biti različita od trenutne.",
+  "requirements": {
+    "minLength": "Minimum 8 karaktera",
+    "uppercase": "Minimum jedno veliko slovo",
+    "number": "Minimum jedan broj",
+    "match": "Lozinke moraju da se poklapaju",
+    "different": "Nova lozinka mora biti različita od trenutne."
+  },
+  "passwordStrength": {
+    "label": "Jačina lozinke",
+    "notStrongEnough": "Nedovoljno jaka",
+    "weak": "Slaba",
+    "good": "Dobra",
+    "excellent": "Odlična"
+  },
+  "confirmTitle": "Potvrda promene lozinke",
+  "confirmMessage": "Da li ste sigurni da želite da promenite lozinku?",
+  "yes": "Da",
+  "no": "Ne",
+  "success": "Lozinka je uspešno promenjena.",
+  "error": "Greška pri promeni lozinke.",
+  "connectionError": "Nije moguće uspostaviti vezu sa serverom.",
+  "noToken": "Ne može da se pronađe autentifikacioni token.",
+  "tokenError": "Neispravan ili istekao token.",
+  "noUserId": "Ne može da se preuzme ID korisnika iz tokena.",
+  "ok": "U redu",
+  "logoutMessage": "Prijavite se ponovo.",
+  "changePassword": "Promeni lozinku",
+  "cancel": "Odustani",
+  "loading": "Menjam..."
+},
+  "editProfile": {
+    "firstName": "Ime",
+    "lastName": "Prezime",
+    "email": "Email",
+    "phone": "Broj telefona",
+    "edit": "Izmeni",
+    "save": "Sačuvaj",
+    "changePhoto": "Promeni fotografiju",
+    "changePassword": "Promeni lozinku",
+    "back": "Nazad"
+  },
+  "mobileEditProfile": {
+    "enter-valid-phone": "Unesite validan broj telefona u formatu",
+    "international": "međunarodni",
+    "serbian": "srpski",
+    "firstName": "Ime",
+    "lastName": "Prezime",
+    "email": "Email",
+    "phone": "Broj telefona",
+    "city": "Grad",
+    "gender": "Pol",
+    "birthDate": "Datum rođenja",
+    "edit": "Izmeni",
+    "save": "Sačuvaj",
+    "cancel": "Otkaži",
+    "loading": "Učitavanje...",
+    "requiredField": "Obavezno polje",
+    "invalidDate": "Neispravan datum",
+    "error": "Greška",
+    "imageUploadError": "Greška pri učitavanju slike",
+    "changeProfileImage": "Promeni sliku profila",
+    "changePassword": "Promeni lozinku",
+    "removeProfileImage": "Ukloni sliku profila",
+    "removeImageConfirm": "Da li ste sigurni da želite da uklonite sliku profila?",
+    "selectBirthDate": "Izaberi datum rođenja",
+    "confirm": "Potvrdi",
+    "selectGender": "Izaberi pol",
+    "genderOptions": {
+      "male": "Muško",
+      "female": "Žensko",
+      "other": "Drugo"
+    }
+  },
+   "login": {
+    "email": "Email",
+    "password": "Lozinka",
+    "loginButton": "Prijavite se",
+    "registerButton": "Kreiraj nov nalog",
+    "errorEmptyFields": "Molimo unesite email i lozinku.",
+    "invalidCredentials": "Pogrešan email ili lozinka",
+    "guestLoginButton": "Prijavi me kao gost",
+    "loginForMoreOptions": "Prijavite se za više opcija",
+    "login": "Prijava",
+    "register": "Registracija",
+    "forgot-password": "Zaboravljena lozinka?"
+  },
+  "ticket-type-modal": {
+    "select-type": "Izaberi tip karte",
+    "no-available-tickets": "Nema dostupnih tipova ulaznica",
+    "quantity": "Količina",
+    "cancel": "Otkaži",
+    "add-to-cart": "Dodaj u korpu",
+    "available": "Dostupno",
+    "option": "opcija",
+    "options": "opcije",
+    "whole-event": "Za ceo događaj",
+    "day": "Dan"
+  },
+  "events": {
+    "success": "Uspešno",
+    "ticket-added-to-cart": "Karta je dodata u korpu",
+    "error": "Greška",
+    "error-adding-to-cart": "Greška pri dodavanju u korpu",
+    "from": "OD",
+    "price-question": "Cena na upit",
+    "free": "Besplatno",
+    "search": "Pretraži događaje...",
+    "upcoming": "Predstojeći događaji",
+    "buyTicket": "Kupi kartu",
+    "filterFor": "Prikaz za",
+    "showAll": "Prikaži sve",
+    "noEvents": "Nema događaja",
+    "recommended": "Preporučujemo",
+    "noRecommendedEvents": "Nema preporučenih događaja",
+    "loginForRecommendations": "Prijavite se da vidite personalizovane preporuke",
+    "allEvents": "Svi događaji",
+    "favorites": "Favoriti",
+    "noFavorites": "Nema sačuvanih favorita",
+    "loginForFavorites": "Prijavite se da sačuvate događaje u favorite",
+    "noFavoritesMessage": "Još uvek nemate favorite. Dodajte ih dodirom na srce u gornjem desnom uglu kartice.",
+    "active-events": "Prikazuju se samo aktivni(objavljeni) događaji",
+    "loadingFavorites": "Učitavanje omiljenih događaja...",
+    "info": "Informacije",
+    "past": "Prethodni događaji",
+    "festival": {
+      "title": "Letnji festival muzike",
+      "date": "15. jul 2025",
+      "time": "19:00",
+      "location": "Kalemegdan",
+      "price": "1500 RSD"
+    },
+    "seminar": {
+      "title": "Poslovni seminar",
+      "date": "20. jul 2025",
+      "time": "10:00",
+      "location": "Hotel Metropol",
+      "price": "800 RSD"
+    },
+    "priceFilter": {
+      "title": "Filtriraj po ceni karte",
+      "min": "Min",
+      "max": "Maks",
+      "placeholder": "Unesi maksimalnu cenu (RSD)",
+      "usePreference": "Koristi moju preferenciju"
+    }
+  },
+  "menu": {
+    "scanner": "Skener karata"
+  },
+  "register": {
+    "firstName": "Ime",
+    "lastName": "Prezime",
+    "email": "Email",
+    "password": "Lozinka",
+    "create": "Kreiraj nov nalog",
+    "confirmPassword": "Potvrdi lozinku",
+    "passwordMismatch": "Lozinke se ne poklapaju"
+  },
+  "error": {
+    "requiredFields": "Sva polja su obavezna.",
+    "passwordMismatch": "Lozinke se ne poklapaju.",
+    "invalidEmail": "Unesite ispravnu email adresu.",
+    "weakPassword": "Lozinka mora imati bar 8 karaktera, jedno veliko slovo i jedan broj.",
+    "emailExists": "Nalog sa ovom email adresom već postoji.",
+    "generic": "Došlo je do greške pri registraciji.",
+    "connection": "Greška pri povezivanju sa serverom.",
+    "successTitle": "Uspešna registracija",
+    "successMessageMobile": "Možete se sada prijaviti.",
+    "successMessageWeb": "Uspešna registracija. Bićete prebačeni na login stranu.",
+    "ok": "U redu"
+  },
+  "user": {
+    "profile": "Profil",
+    "editProfile": "Uredi profil",
+    "notifications": "Obaveštenja",
+    "ticket-scanner": "Skener karata",
+    "paymentMethod": "Način plaćanja",
+    "ticketHistory": "Istorija karata",
+    "transactions": "Transakcije",
+    "settings": "Podešavanja",
+    "name": "Ana Marković",
+    "email": "ana.markovic@email.com",
+    "logout": "Odjavi se",
+    "logoutTitle": "Odjava",
+    "logoutConfirm": "Da li ste sigurni da želite da se odjavite?",
+    "cancel": "Otkaži",
+    "yes": "Da"
+  },
+  "wallet": {
+    "availableBalance": "Dostupno stanje",
+    "addFunds": "Dodaj sredstva",
+    "promoCode": "Promo kod",
+    "enterPromoCode": "Unesite promo kod",
+    "apply": "Primeni",
+    "promoSuccess": "✔ Promo kod 'LETO2025' primenjen",
+    "promoDiscount": "20% popusta",
+    "promoError": "✖ Pogrešan promo kod",
+    "promoErrorSub": "Pokušajte ponovo",
+    "transactionHistory": "Istorija transakcija",
+    "transaction1Title": "Jazz veče",
+    "transaction1Date": "23. maj 2025",
+    "transaction1Amount": "-1200 RSD",
+    "transaction2Title": "Dodavanje sredstava",
+    "transaction2Date": "20. maj 2025",
+    "transaction2Amount": "+5000 RSD"
+  },
+  "calendar": {
+    "title": "Predstojeći događaji",
+    "selectedDate": "Nema događaja za izabrani datum!",
+    "loadingText": "Učitavanje...",
+    "alert": "Greška prilikom učitavanja događaja."
+  },
+  "ticketView": {
+    "ticket_number": "Broj ulaznice: #{{code}}",
+    "location": "Dom omladine Beograda",
+    "address": "MTS dvorana, Dečanska 14",
+    "date_time": "Petak, 06.06.2025, 20:00",
+    "unique_ticket": "Jedinstvena ulaznica",
+    "price": "Cena ulaznice: {{price}} RSD",
+    "pdv_note": "PDV 10% uračunat u cenu ulaznice",
+    "organizer": "ORGANIZATOR: EVENTURA, PIB 187185808"
+  },
+  "footer": {
+    "events": "Događaji",
+    "tickets": "Karte",
+    "payment": "Plaćanje",
+    "notifications": "Obaveštenja",
+    "cart": "Korpa"
+  },
+  "splashScreen": {
+    "title": "Vaš put do nezaboravnih događaja",
+    "signIn": "Prijavi se",
+    "register": "Registruj se",
+    "guest": "Prijavi se kao gost",
+    "july": "JUL",
+    "checkingAuth": "Učitavanje..."
+  },
+  "ticketScreen": {
+    "myTickets": "Moje karte",
+    "eventTitle": "Jazz veče",
+    "date": "16. Februar 2025",
+    "showTicket": "Prikaži kartu",
+    "new": "Novo",
+    "notification": "Obaveštenja",
+    "notificationTitle": "Jazz veče - Promena termina",
+    "notificationSubtext": "Događaj je pomeren za 30 minuta"
+  },
+  "addCash": {
+    "title": "Iznos za uplatu",
+    "cardNumber": "Broj kartice",
+    "input": "Upišite broj kartice",
+    "amount": "npr. 1000 RSD",
+    "expiry": "Važi do",
+    "cvv": "Kontrolni broj",
+    "pay": "UPLATI",
+    "cancel": "Odustani",
+    "success": "Uplata uspešna!"
+  },
+  "payCard": {
+    "value": "Iznos za plaćanje",
+    "cardNumber": "Broj kartice",
+    "valid": "Važi do",
+    "cvvNum": "Kontrolni broj",
+    "pay": "UPLATI",
+    "back": "Odustani",
+    "enterCard": "Unesi broj kartice"
+  },
+  "transactions": {
+    "title": "Transakcije",
+    "loading": "Učitavanje transakcija..."
+  },
+  "guest": {
+    "close": "Zatvori",
+    "login": "Prijavi me",
+    "text1": "Prijavljeni ste kao gost", 
+    "text2": "Molim vas prijavite se"
+  },
+"notifications": {
+  "title": "Obaveštenja",
+  "noNotifications": "Nemate notifikacija",
+  "noUnread": "Nemate nepročitanih notifikacija",
+  "noRead": "Nemate pročitanih notifikacija",
+  "notificationDefaultTitle": "Obaveštenje",
+  "error": "Greška",
+  "unknownUserId": "Nepoznat format korisničkog ID",
+  "fetchError": "Nije moguće učitati notifikacije.",
+  "deleteFailed": "Brisanje notifikacije nije uspelo.",
+  "confirmation": "Potvrda",
+  "deleteConfirmation": "Da li ste sigurni da želite da obrišete ovu notifikaciju?",
+  "cancel": "Otkaži",
+  "delete": "Obriši",
+  "loginRequired": "Morate se prijaviti da biste videli notifikacije.",
+  "login": "Prijavi se",
+  "close": "Zatvori",
+  "serverError": "Greška servera: {status}",
+  "invalidDataFormat": "Podaci nisu niz",
+  "updateError": "Greška pri ažuriranju notifikacije:",
+  "deleteError": "Greška prilikom brisanja",
+  "unread": "Nepročitane",
+  "read": "Pročitane",
+  "markAsRead": "Označi kao pročitano",
+  "markAsUnread": "Označi kao nepročitano",
+  "signalR": {
+    "ticketConfirmation": {
+      "title": "Potvrda o kupovini",
+      "message": "Uspešno ste kupili {quantity} {ticketText} za događaj '{eventTitle}'"
+    },
+    "eventReminder": {
+      "title": "Podsetnik za događaj",
+      "message": "Događaj '{eventTitle}' počinje za 1 sat"
+    },
+    "eventUpdate": {
+      "title": "Ažuriranje događaja",
+      "message": "Događaj '{eventTitle}': {updateMessage}"
+    },
+    "success": {
+      "title": "Uspešno",
+      "message": "Operacija je uspešno završena"
+    },
+    "error": {
+      "title": "Greška",
+      "message": "Došlo je do greške"
+    },
+    "warning": {
+      "title": "Upozorenje",
+      "message": "Molimo obratite pažnju"
+    },
+    "info": {
+      "title": "Informacija",
+      "message": "Nova informacija"
+    },
+    "ticketText": {
+      "single": "kartu",
+      "multiple": "karte"
+    }
+  }
+},
+
+  "transactions": {
+    "title": "Transakcije",
+    "currentBalance": "Trenutno stanje",
+    "noTransactions": "Nemate transakcija",
+    "noTransactionsSubtitle": "Vaše transakcije će se ovde prikazati",
+    "transactionHistory": "Istorija transakcija",
+    "transaction": "Transakcija",
+    "unknownDate": "Nepoznat datum",
+    "amount": "RSD",
+    "status": {
+      "success": "Uspešno",
+      "pending": "Na čekanju",
+      "failed": "Neuspešno"
+    },
+    "error": {
+      "title": "Greška",
+      "fetchError": "Nije moguće učitati transakcije.",
+      "fetchErrorLog": "Greška pri učitavanju transakcija:"
+    }
+  },
+"aboutApp": {
+  "copied": "Kopirano",
+  "copied-2": "Email",
+  "copied-3": "je uspešno kopiran",
+  "copy-error": "Greška",
+  "copy-error-2": "Nije moguće kopirati email",
+  "title": "O aplikaciji",
+  "whatIs": {
+    "title": "Šta je Eventura?",
+    "description": "Eventura je sveobuhvatna platforma za upravljanje događajima koja povezuje organizatore, dobavljače i učesnike. Naša misija je da olakšamo kreiranje, organizaciju i učestvovanje u događajima kroz inovativne digitalne rešenja."
+  },
+  "roles": {
+    "title": "Uloge u sistemu",
+    "organizers": {
+      "title": "Organizatori",
+      "items": [
+        "Kreiraju i upravljaju događajima",
+        "Upravljaju prodajom karata",
+        "Komuniciraju sa učesnicima",
+        "Analiziraju statistike događaja"
+      ]
+    },
+    "suppliers": {
+      "title": "Dobavljači",
+      "items": [
+        "Pružaju usluge za događaje",
+        "Upravljaju svojim ponudama",
+        "Komuniciraju sa organizatorima",
+        "Prate svoje poslovne aktivnosti"
+      ]
+    },
+    "attendees": {
+      "title": "Učesnici",
+      "items": [
+        "Pretražuju i kupuju karte",
+        "Prate svoje događaje",
+        "Komuniciraju sa organizatorima",
+        "Ostavljaju ocene i komentare"
+      ]
+    }
+  },
+  "features": {
+    "title": "Funkcionalnosti",
+    "mobile": {
+      "title": "Mobilna aplikacija",
+      "items": [
+        "Pregled događaja u realnom vremenu",
+        "Kupovina karata",
+        "Upravljanje profilom",
+        "Push notifikacije",
+        "Offline pristup osnovnim funkcionalnostima"
+      ]
+    },
+    "web": {
+      "title": "Web aplikacija",
+      "items": [
+        "Napredno upravljanje događajima",
+        "Analitika i izveštaji",
+        "Upravljanje korisnicima",
+        "Integracija sa drugim sistemima"
+      ]
+    }
+  },
+  "mission": {
+    "title": "Naša misija",
+    "description": "Želimo da transformišemo način na koji se organizuju i doživljavaju događaji, pružajući sveobuhvatnu platformu koja olakšava komunikaciju između svih učesnika u procesu organizacije događaja."
+  },
+  "team": {
+    "title": "Naš tim",
+    "description": "Eventura je rezultat rada posvećenog tima programera koji su kombinovali svoje ekspertize da kreiraju inovativnu platformu za upravljanje događajima."
+  },
+  "version": "Verzija aplikacije: 1.0.0"
+},
+  "themeSettings": {
+    "title": "Izbor teme",
+    "sectionTitle": "Odaberite temu aplikacije",
+    "sectionSubtitle": "Tema će se primeniti na sve ekrane aplikacije",
+    "options": {
+      "light": {
+        "title": "Svetla tema",
+        "subtitle": "Svetla pozadina sa tamnim tekstom"
+      },
+      "dark": {
+        "title": "Tamna tema",
+        "subtitle": "Tamna pozadina sa svetlim tekstom"
+      }
+    }
+  },
+"languageSettings": {
+  "title": "Izbor jezika",
+  "sectionTitle": "Odaberite jezik aplikacije",
+  "sectionSubtitle": "Jezik će se primeniti na sve ekrane aplikacije",
+  "options": {
+    "serbian": {
+      "title": "Srpski",
+      "subtitle": "Srpski jezik"
+    },
+    "english": {
+      "title": "Engleski",
+      "subtitle": "English language"
+    }
+  }
+},
+"privacyPolicy": {
+  "title": "Politika privatnosti",
+  "companyName": "Eventura d.o.o.",
+  "lastUpdated": "Datum poslednje izmene: 07.08.2025.",
+  "introduction": "Ova politika privatnosti opisuje način na koji Eventura d.o.o. prikuplja, koristi i štiti lične podatke svojih korisnika u skladu sa Zakonom o zaštiti podataka o ličnosti Republike Srbije (ZZPL) i Opštom uredbom o zaštiti podataka (GDPR) gde je primenljivo.",
+  "sections": {
+    "dataCollection": {
+      "title": "1. Podaci koje prikupljamo",
+      "description": "Možemo prikupljati sledeće podatke:",
+      "items": [
+        "Ime i prezime",
+        "Email adresa",
+        "Broj telefona",
+        "Adresa stanovanja (po potrebi)",
+        "Podaci o plaćanju (ukoliko kupujete karte/usluge)",
+        "IP adresa i tehnički podaci o uređaju",
+        "Informacije o događajima koje posećujete ili organizujete preko naše platforme"
+      ]
+    },
+    "collectionMethod": {
+      "title": "2. Način prikupljanja podataka",
+      "description": "Podatke prikupljamo:",
+      "items": [
+        "Prilikom registracije na našoj platformi ili prijave na događaj",
+        "Kada nas kontaktirate putem emaila ili kontakt forme",
+        "Kada izvršite uplatu ili rezervaciju"
+      ]
+    },
+    "dataUsage": {
+      "title": "3. Kako koristimo vaše podatke",
+      "description": "Vaše podatke koristimo u sledeće svrhe:",
+      "items": [
+        "Kreiranje i upravljanje korisničkim nalozima",
+        "Slanje obaveštenja i informacija o događajima",
+        "Izvršenje ugovornih obaveza (npr. prodaja karata)",
+        "Analitika i poboljšanje naših usluga",
+        "Pravne i bezbednosne svrhe"
+      ]
+    },
+    "dataSharing": {
+      "title": "4. Deljenje podataka sa trećim licima",
+      "description": "Vaše podatke ne delimo sa trećim licima osim u sledećim slučajevima:",
+      "items": [
+        "Kada je to zakonski obavezno",
+        "Kada sarađujemo sa pouzdanim partnerima (npr. platne procesore, e-mail servisi), ali isključivo za potrebe pružanja usluge"
+      ]
+    },
+    "dataSecurity": {
+      "title": "5. Bezbednost podataka",
+      "content": "Primenujemo odgovarajuće tehničke i organizacione mere kako bismo zaštitili vaše podatke od neovlašćenog pristupa, gubitka, zloupotrebe ili uništenja."
+    },
+    "userRights": {
+      "title": "6. Vaša prava",
+      "description": "Kao korisnik imate sledeća prava:",
+      "items": [
+        "Pravo na pristup svojim podacima",
+        "Pravo na ispravku netačnih podataka",
+        "Pravo na brisanje naloga",
+        "Pravo na ograničenje obrade",
+        "Pravo na prenosivost podataka",
+        "Pravo na prigovor"
+      ],
+      "contactInfo": "Zahtev možete uputiti putem emaila:"
+    },
+    "policyChanges": {
+      "title": "7. Izmene politike privatnosti",
+      "content": "Zadržavamo pravo da povremeno ažuriramo ovu politiku privatnosti. O svim izmenama korisnici će biti blagovremeno obavešteni putem našeg sajta ili emaila."
+    },
+    "contact": {
+      "title": "8. Kontakt",
+      "description": "Za sva pitanja ili zahteve u vezi sa zaštitom podataka kontaktirajte nas na:",
+      "email": "Email:",
+      "address": "Adresa:"
+    }
+  },
+  "contactInfo": {
+    "email": "eventura.kg@gmail.com",
+    "address": "Radoja Domanovića 12"
+  },
+  "copyAlert": {
+    "title": "Kopirano",
+    "message": "je kopiran u clipboard."
+  }
+},
+"payment": {
+  "title": "Plaćanje",
+  "cardNumber": "Broj kartice",
+  "expiryDate": "Datum isteka",
+  "cvv": "CVV",
+  "cardholderName": "Ime vlasnika kartice",
+  "pay": "Plati",
+  "cancel": "Otkaži",
+  "amount": "Iznos",
+  "processing": "Obrađivanje plaćanja...",
+  "success": "Plaćanje uspešno!",
+  "error": "Greška pri plaćanju",
+  "invalidCard": "Neispravan broj kartice",
+  "invalidExpiry": "Neispravan datum isteka",
+  "invalidCvv": "Neispravan CVV"
+},
+"userPreferences": {
+  "title": "Korisničke preferencije",
+  "headerTitle": "Moje preferencije",
+  "loading": "Učitavanje vaših preferencija...",
+  "saving": "Čuvanje...",
+  "error": {
+    "loadError": "Nije moguće učitati preferencije",
+    "saveError": "Nije moguće sačuvati preferencije"
+  },
+  "sections": {
+    "eventTypes": {
+      "title": "Vrste događaja",
+      "items": {
+        "concert": "Koncert",
+        "festival": "Festival",
+        "sports": "Sportski događaj",
+        "educational": "Edukativni događaj",
+        "business": "Poslovni događaj",
+        "exhibition": "Izložba i umetnički performans",
+        "gaming": "Gejming i e-sport događaj"
+      }
+    },
+    "eventLocations": {
+      "title": "Mesta događaja",
+      "other": "Drugo"
+    },
+    "visitFrequency": {
+      "title": "Poseta događajima",
+      "subsectionTitle": "Frekvencija poseta",
+      "options": {
+        "never": "Nikad ne idem",
+        "rarely": "Retko (par puta godišnje)",
+        "occasionally": "Povremeno (svakih par meseci)",
+        "often": "Često (svaki mesec)",
+        "everyFewMonths": "Svakih par meseci"
+      },
+      "selectOption": "Izaberi opciju"
+    },
+    "companions": {
+      "title": "Partner na događaju",
+      "subsectionTitle": "Sa kim idete",
+      "options": {
+        "alone": "Sami",
+        "friends": "S prijateljima",
+        "family": "S porodicom",
+        "partner": "S partnerom",
+        "colleagues": "Sa kolegama"
+      },
+      "selectOption": "Izaberi opciju"
+    },
+    "maxPrice": {
+      "title": "Maksimalna cena",
+      "subsectionTitle": "Budžet za karte",
+      "clickToEnter": "Kliknite da unesete cifru"
+    }
+  },
+  "modals": {
+    "addCity": {
+      "title": "Dodaj grad",
+      "placeholder": "Unesite naziv grada",
+      "cancel": "Otkaži",
+      "add": "Dodaj"
+    },
+    "addPrice": {
+      "title": "Unesite maksimalnu cenu",
+      "placeholder": "Unesite cifru u RSD",
+      "cancel": "Otkaži",
+      "save": "Sačuvaj"
+    }
+  }
+},
+"settings": {
+  "title": "Podešavanja",
+  "categories": {
+    "user": {
+      "title": "Korisnik",
+      "items": {
+        "userPreferences": "Korisničke preferencije",
+        "language": "Jezik",
+        "theme": "Tema"
+      }
+    },
+    "security": {
+      "title": "Bezbednost i privatnost",
+      "items": {
+        "change-email": "Promena email adrese",
+        "change-email-screen": {
+          "title": "Promena email adrese",
+          "warning-message-title": "Važno obaveštenje",
+          "warning-message-1": "Nakon što potvrdite promenu email-a, poslaćemo vam upozorenje na vašu",
+          "warning-message-2": "trenutnu email adresu",
+          "warning-message-3": "sa linkom za vraćanje na staru adresu ukoliko niste vi inicirali ovu promenu",
+          "new-email": "Nova email adresa",
+          "back": "Nazad",
+          "send": "Pošalji zahtev",
+          "whats-next": "Šta sledi",
+          "1-step-1": "Proverite Vašu",
+          "1-step-2": "trenutnu email adresu",
+          "1-step-3": "za link potvrde",
+          "2-step": "Kliknite na link u email-u da potvrdite promenu",
+          "3-step": "Nakon potvrde, dobićete upozorenje na staru adresu sa opcijom za vraćanje",
+          "alerts": {
+            "error": "Greška",
+            "enter-new-email": "Molimo unesite novu email adresu",
+            "enter-valid-email": "Molimo unesite validnu email adresu",
+            "confirmation-sent": "Poslali smo potvrdu na vašu TRENUTNU email adresu. Proverite inbox i kliknite na link za potvrdu promene",
+            "error-sending-request": "Greška pri slanju zahteva za promenu email-a",
+            "valid/used-email": "email je validan/zauzet",
+            "new-email-required": "Novi email je obavezan",
+            "used-email": "Email adresa je već u upotrebi od strane drugog korisnika. Molimo unesite drugu email adresu",
+            "cannot-find-user": "Nije moguće pronaći korisnika iz tokena",
+            "auth-error": "Problem sa autentifikacijom. Molimo se prijavite ponovo",
+            "bad-request": "Neuspešan zahtev",
+            "bad-request-try-later": "Neuspešan zahtev za promenu email-a. Proverite da li je email validan ili pokušajte kasnije",
+            "no-token": "Nema tokena za autentifikaciju"
+          }
+        },
+        "deactivateAccount": "Deaktiviraj nalog"
+      }
+    },
+    "app": {
+      "title": "Aplikacija",
+      "items": {
+        "aboutApp": "O aplikaciji",
+        "help": "Pomoć",
+        "privacyPolicy": "Politika privatnosti"
+      }
+    }
+  },
+  "theme": {
+    "light": "Svetla",
+    "dark": "Tamna"
+  }
+},
+  "help": {
+    "title": "Pomoć",
+    "introTitle": "Kako vam možemo pomoći?",
+    "introSubtitle": "Evo odgovora na najčešće postavljena pitanja",
+    "faq": {
+      "buyTicket": {
+        "question": "Kako kupiti kartu?",
+        "answer": "Da biste kupili kartu, prvo se prijavite na svoj nalog, pronađite događaj koji vas zanima, izaberite tip karte i pratićete korake za plaćanje. Možete platiti ukoliko na stanju vašeg novčanika imate dovoljno sredstava."
+      },
+      "addMoney": {
+        "question": "Kako dodati novac na novčanik?",
+        "answer": "Da dodate novac na novčanik, idite na sekciju \"Plaćanje\" u vašem profilu, unesite određene podatke i sumu novca koju ćete uplatiti i kliknite na dugme \"DOPUNI BALANS\"."
+      },
+      "changePassword": {
+        "question": "Kako promeniti lozinku?",
+        "answer": "Da promenite lozinku, idite na \"Uredi profil\" dugme i na dnu stranice kliknite dugme \"Promeni lozinku\"."
+      },
+      "cancelTicket": {
+        "question": "Kako otkazati kartu?",
+        "answer": "Da otkažete kartu, idite na \"Moje karte\" u footer-u, pronađite kartu koju želite da otkažete i kliknite na \"Otkaži\". Otkazivanje je moguće do 24h pre početka događaja."
+      },
+      "findEvents": {
+        "question": "Kako pronaći događaje u mom gradu?",
+        "answer": "U podešavanjima podesite preferencije za gradove koje želite da posećujete češće i u \"Preporučujemo\" delu na stranici \"Događaji\" će vam se prikazivati isključivo događaji koji su u tom određenom gradu."
+      },
+      "registerOrganizer": {
+        "question": "Kako se registrovati kao organizator?",
+        "answer": "Da se registrujete kao organizator, prilikom kreiranja naloga izaberite \"Organizator događaja\" kao tip korisnika. Nakon registracije, popunite dodatne informacije o vašoj organizaciji."
+      }
+    },
+    "contact": {
+      "title": "Još pitanja?",
+      "subtitle": "Za više pitanja i nejasnoća obratite nam se putem email adrese",
+               "email": "eventura.kg@gmail.com",
+      "emailSubject": "Pitanje za podršku"
+    }
+  },
+  "common": {
+    "cancel": "Otkaži",
+    "ok": "U redu",
+    "error": "Greška",
+    "email": "Email",
+    "name": "Ime",
+    "goBack": "Nazad"
+  },
+  "errors": {
+    "invalidEvent": "Greška: Neispravni podaci o događaju"
+  },
+"balanceChart": {
+  "title": "Promena stanja kroz vreme",
+  "noData": "Nema podataka za grafikon",
+  "legend": {
+    "positive": "Pozitivne",
+    "negative": "Negativne"
+  }
+},
+"tickets": {
+  "error-text": "Greška",
+  "reserved": "Rezervisano",
+  "at": "u",
+  "event": "Događaj",
+  "reservation-date-not-exist": "Datum rezervacije nije dostupan",
+  "title": "Moje karte & Resursi",
+  "resource-download": "Download nije dostupan za rezervisane resurse",
+  "resource-share": "Deljenje nije dostupno za rezervisane resurse",
+  "Karte": "Karte",
+  "Resursi": "Resursi",
+  "active": "Aktivno",
+  "no-reserved-resources": "Nema rezervisanih resursa",
+  "no-resources-in-category": "Nema resursa u ovoj kategoriji",
+  "will-show-resources": "Resursi će se ovde prikazati kada budu dostupni",
+  "unknown-resource": "Nepoznat resurs",
+  "free": "Besplatno",
+  "loading": "Učitavanje karata...",
+  "error": {
+    "fetchError": "Nije moguće učitati karte.",
+    "fetchErrorLog": "Greška pri učitavanju karata:"
+  },
+  "filters": {
+    "all": "Sve",
+    "upcoming": "Predstoji",
+    "past": "Prošli",
+    "active": "Aktivno"
+  },
+  "ticket": "karta",
+  "tickets": "karata",
+  "empty": {
+    "noTickets": "Nemate kupljenih karata",
+    "noTicketsInCategory": "Nema karata u ovoj kategoriji",
+    "subtitle": "Vaše kupljene karte će se ovde prikazati",
+    "subtitleCategory": "Karte će se ovde prikazati kada budu dostupne"
+  },
+  "ticketCard": {
+    "unknownEvent": "Nepoznat event",
+    "unknownLocation": "Lokacija nije određena",
+    "qrCode": "QR:",
+    "share": "Podeli",
+    "download": "Preuzmi",
+    "viewTicket": "Prikaži kartu",
+    "usage": "Iskorišćeno",
+    "yes": "Da",
+    "no": "Ne"
+  },
+  "status": {
+    "upcoming": "Predstoji",
+    "past": "Završen",
+    "active": "Aktivno"
+  },
+  "downloadModal": {
+    "title": "Preuzmi ulaznicu",
+    "permissionError": "Potrebna je dozvola za pristup galeriji.",
+    "downloadError": "Nije moguće preuzeti ulaznicu.",
+    "success": "Uspešno sačuvano!",
+    "successMessage": "Ulaznica je sačuvana u galeriji kao",
+    "saveToGallery": "Sačuvaj u galeriji"
+  },
+  "shareModal": {
+    "title": "Podeli ulaznicu",
+    "previewTitle": "Pregled ulaznice:",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter",
+    "email": "Email",
+    "sms": "SMS",
+    "copyLink": "Kopiraj link",
+    "shareImage": "Deli sliku",
+    "instagramMessage": "Da biste podelili na Instagram, prvo sačuvajte sliku u galeriju, a zatim je podelite kroz Instagram aplikaciju.",
+    "saveImage": "Sačuvaj sliku",
+    "cancel": "Otkaži",
+    "success": "Uspešno",
+    "linkCopied": "Tekst je kopiran u clipboard!",
+    "error": "Greška",
+    "whatsappNotInstalled": "WhatsApp nije instaliran na ovom uređaju.",
+    "cannotOpenWhatsApp": "Ne mogu da otvorim WhatsApp.",
+    "cannotOpenFacebook": "Ne mogu da otvorim Facebook.",
+    "cannotOpenTwitter": "Ne mogu da otvorim Twitter.",
+    "cannotOpenEmail": "Ne mogu da otvorim email aplikaciju.",
+    "cannotOpenSMS": "Ne mogu da otvorim SMS aplikaciju.",
+    "cannotCopyClipboard": "Ne mogu da kopiram u clipboard.",
+    "cannotGenerateImage": "Ne mogu da generišem sliku.",
+    "sharingNotAvailable": "Deljenje nije dostupno na ovom uređaju.",
+    "cannotShareImage": "Ne mogu da podelim sliku."
+  }
+},
+  "payment": {
+    "title": "Dopuna balansa",
+    "accessDenied": "Pristup nije dozvoljen",
+    "accessDeniedMessage": "Morate biti prijavljeni da biste koristili ovu funkciju.",
+    "login": "Prijava",
+    "register": "Registracija",
+    "currentBalance": "Trenutni balans",
+    "cardNumber": "Broj kartice",
+    "cardNumberPlaceholder": "1234 5678 9012 3456",
+    "expiryDate": "Datum isteka",
+    "expiryPlaceholder": "MM/YY",
+    "cvv": "CVV",
+    "cvvPlaceholder": "123",
+    "amount": "Iznos za dopunu (RSD)",
+    "amountPlaceholder": "Unesite iznos",
+    "topUpBalance": "Dopuni balans",
+    "validation": {
+      "cardNumber": "Unesite ispravan broj kartice",
+      "expiry": "Format MM/YY",
+      "cvv": "CVV je 3 cifre",
+      "amount": "Unesite iznos (> 0)"
+    },
+    "error": {
+      "topUpError": "Greška pri dopuni. Pokušajte ponovo."
+    },
+    "success": {
+      "title": "Uspešno ste dopunili balans!"
+    }
+  },
+    "cart": {
+      "ticket-card": {
+        "ticket": "karta",
+        "tickets": "karte",
+        "resource": "resurs",
+        "resources": "resursa",
+        "bundle-ticket":  "Bundle karta - za ceo događaj",
+        "day": "Dan",
+        "regular-ticket": "Regular ulaznica",
+        "promo-code": "Promo kod",
+        "reserve-resources": "Rezerviši resurse",
+        "reserved-resources": "Rezervisani resursi",
+        "Resource": "Resurs",
+        "free": "Besplatno",
+        "free-event": "Besplatan događaj",
+        "no-reserved-resources": "Nema rezervisanih resursa",
+        "info-message-for-reserving-resources": "Svi izabrani resursi su već u korpi ili niste izabrali nijedan novi resurs",
+        "success": "Uspešno",
+        "resources-are-added-to-cart": "resursa je dodato u korpu",
+        "error": "Greška",
+        "error-adding-resources-to-cart": "Greška pri dodavanju resursa u korpu. Pokušajte ponovo",
+        "error-removing-resources-from-cart": "Greška pri uklanjanju resursa iz korpe. Pokušajte ponovo",
+        "original-price": "Originalna cena",
+        "rest-after-payment": "Ostatak nakon plaćanja",
+        "available-resources": "Dostupni resursi",
+        "loading-resources": "Učitavanje resursa",
+        "choose-resources-for-reservation": "Izaberite resurse za rezervaciju",
+        "already-in-cart": "Već u korpi",
+        "available": "Dostupno",
+        "add-selected-resources-to-cart": "Dodaj izabrane resurse u korpu",
+        "no-new-resources-to-add": "Nema novih resursa za dodavanje",
+        "no-available-resources-to-reserve": "Trenutno nema dostupnih resursa za rezervaciju",
+        "promo-alert-1": "Promo kod se ne može primeniti na više od",
+        "promo-alert-2": "karata. Trenutno",
+        "promo-alert-3": "pokušavaš",
+        "promo-alert-4": "Greška pri validaciji promo koda",
+        "fetching-cart": "Greška pri dohvatanju korpe. Pokušajte ponovo",
+        "error-removing-ticket": "Greška pri uklanjanju karte iz korpe. Pokušajte ponovo",
+        "enter-promo-code": "Unesite promo kod",
+        "cannot-find-ticket": "Ulaznica nije pronađena",
+        "error-auth-ticket": "Greška pri identifikaciji ulaznice",
+        "error-changing-quantity": "Greška pri menjanju količine karata",
+        "error-no-tickets-available": "Nema više dostupnih karata za ovaj tip ulaznice",
+        "error-decreasing-quantity": "Greška pri smanjenju količine karata",
+        "error-resource-1": "Resurs",
+        "error-resource-2": "nije više dostupan za rezervaciju",
+        "error-resource-3": "Greška pri proveri dostupnosti resursa. Pokuštajte ponovo"
+      },
+      "title": "Korpa",
+      "empty": "Vaša korpa je prazna.",
+      "loading": "Učitavanje...",
+      "swipeActions": {
+        "delete": "Obriši",
+        "promoCode": "Promo kod",
+        "promoPlaceholder": "Unesi promo kod",
+        "apply": "Primeni"
+      },
+      "similarEvents": {
+        "title": "Možda vas zanima",
+        "subtitle": "Slični događaji na osnovu vaše korpe",
+        "loading": "Učitavanje preporučenih događaja...",
+        "priceFrom": "Od",
+        "addToCart": "Dodaj u korpu",
+        "noTitle": "Bez naslova",
+        "noCategory": "Bez kategorije",
+        "noEvents": "Nema sličnih događaja",
+        "noPrice": "Cena na upit"
+      },
+      "checkout": {
+        "discount": "Popust:",
+        "total": "Ukupno:",
+        "continueToPayment": "Nastavi na plaćanje",
+        "paying": "Plaćanje..."
+      },
+      "promo": {
+        "successMessage": "Promo kod je uspešno primenjen!",
+        "eventNotFound": "Događaj nije pronađen.",
+        "codeNotFound": "Promo kod nije pronađen.",
+        "codeInactive": "Promo kod nije aktivan.",
+        "codeExpired": "Promo kod je istekao.",
+        "codeMaxUsage": "Promo kod je iskorišćen maksimalan broj puta.",
+        "ticketTypeNotFound": "Tip ulaznice nije pronađen.",
+        "cannotApplyToFreeTickets": "Promo kod se ne može primeniti na besplatne karte.",
+        "codeAlreadyApplied": "Promo kod je već primenjen na maksimalan broj karata.",
+        "cannotApplyToManyTickets": "Nije moguće primeniti promo kod na ovoliko karata."
+      },
+      "payment": {
+        "confirmPayment": "Potvrdi plaćanje",
+        "insufficientBalance": "Nemate dovoljno sredstava na balansu",
+        "currentBalance": "Trenutni balans:",
+        "requiredForPayment": "Potrebno za plaćanje:",
+        "addBalance": "Dodaj balans",
+        "confirm": "Potvrdi",
+        "cancel": "Odustani",
+        "paymentError": "Plaćanje nije uspelo.",
+        "paymentErrorLog": "Greška pri plaćanju."
+      },
+      "success": {
+        "title": "Plaćanje uspešno!",
+        "subtitle": "Vaše karte su uspešno kupljene",
+        "ticketsCreated": "Kreirano",
+        "tickets": "karata",
+        "details": {
+          "transactionConfirmed": "✓ Transakcija potvrđena",
+          "ticketsAdded": "✓ Karte dodane u vaš profil",
+          "balanceUpdated": "✓ Balans ažuriran",
+          "cartCleared": "✓ Korpa očišćena"
+        },
+        "close": "Zatvori"
+      },
+      "ticket": {
+        "pricePerUnit": "RSD / kom",
+        "total": "RSD",
+        "event": "Event"
+      }
+    },
+    "eventDetails": {
+      "satellite": "Satelit",
+      "map-icon": "Mapa",
+      "sign-in-resources-reservation": "Morate biti prijavljeni da biste rezervisali resurse",
+      "sign-in-resources-to-cart": "Morate biti prijavljeni da biste dodali resurse u korpu",
+      "already-in-cart": "Ovaj resurs je već u korpi",
+      "succesfull-reservation-v1": "Uspešna rezervacija",
+      "succesfull-reservation-v2": "Resurs",
+      "succesfull-reservation-v3": "je uspešno rezervisan!",
+      "reservation-resource-error": "Došlo je do greške pri rezervaciji resursa",
+      "succesfully-added": "Uspešno dodavanje",
+      "succesfully-added-v2": "je uspešno dodat u korpu!",
+      "succesfully-added-v3": "resursa je uspešno dodato u korpu!",
+      "adding-resource-error": "Došlo je do greške pri dodavanju resursa u korpu.",
+      "please-select-resources-for-cart": "Molimo izaberite resurse za dodavanje u korpu",
+      "resources-already-in-cart": "Svi izabrani resursi su već u korpi",
+      "succesfully-removed": "Uspešno uklonjeno",
+      "succesfully-removed-v2": "Resurs",
+      "succesfully-removed-v3": "je uspešno uklonjen iz korpe!",
+      "cart-removing-error": "Došlo je do greške pri uklanjanju resursa iz korpe.",
+      "date": "Datum",
+      "time": "Vreme",
+      "location": "Lokacija",
+      "price": "Cena",
+      "error-text": "Greška",
+      "invalid-coordinates": "Nevalidne koordinate za lokaciju",
+      "try-opening-maps-manually": "Ne mogu da otvorim mape. Pokušajte da otvorite mape ručno.",
+      "close": "Zatvori",
+      "show-on-map": "Prikaži na mapi",
+      "open-in-maps": "Otvori u mapama",
+      "ticket-types": "Tipovi ulaznica",
+      "resources": "Resursi",
+      "quantity": "Količina",
+      "free-event": "Besplatan događaj",
+      "free-event-text": "Ovaj događaj je besplatan tipa. Ulaznice se ne prodaju, ali možete dodati resurse u korpu ako su dostupni.",
+      "available-resources": "Dostupni resursi za dodavanje u korpu",
+      "available": "Dostupno",
+      "resources-in-cart": "Resursi u korpi",
+      "in-cart": "U korpi",
+      "add-resources-to-cart": "Dodaj resurse u korpu",
+      "no-available-resources": "Nema dostupnih resursa",
+      "no-available-resources-text": "Trenutno nema dostupnih resursa za dodavanje u korpu za ovaj događaj",
+      "succesfully-added-ticket-to-cart": "Karta je dodata u korpu",
+      "adding-ticket-to-cart-error": "Greška pri dodavanju u korpu.",
+      "dostupni-resursi": "Dostupni resursi",
+      "loading-resources": "Učitavanje resursa",
+      "select-resources-to-add-to-cart": "izaberite resurse za dodavanje u korpu",
+      "already-in-cart-short": "Več u korpi",
+      "map": "Mapa",
+      "add-selected-resources-to-cart": "Dodaj izabrane resurse u korpu",
+      "no-new-resources-to-add": "Nema novih resursa za dodavanje",
+      "no-new-available-resources-to-add": "Trenutno nema dostupnih resursa za dodavanje u korpu",
+      "error": {
+        "noEventData": "Greška: Nema podataka o događaju."
+      },
+      "info": {
+        "date": "Datum:",
+        "time": "Vreme:",
+        "location": "Lokacija:",
+        "available": "Dostupno:",
+        "soldOut": "Rasprodato",
+        "noTickets": "Nema dostupnih ulaznica za ovaj događaj.",
+        "eventDays": "Dani događaja:",
+        "day": "Dan",
+        "description": "Opis:"
+      },
+      "tickets": {
+        "title": "Tipovi ulaznica:",
+        "rsd": "RSD"
+      },
+      "buyTicket": "Kupi kartu",
+      "guestTooltip": "Prijavite se da biste kupili kartu",
+      "noImages": "Nema slika za ovaj događaj",
+      "similarEvents": {
+        "title": "Slični događaji",
+        "loading": "Učitavanje sličnih događaja..."
+      },
+      "cart": {
+        "success": "Karta je uspešno dodata u korpu!",
+        "error": "Greška pri dodavanju u korpu"
+      },
+      "guest": {
+        "title": "Prijavljeni ste kao gost",
+        "subtitle": "Molim vas prijavite se",
+        "close": "Zatvori",
+        "login": "Prijavi me"
+      }
+    },
+    "deactivateAccount": {
+      "title": "Deaktivacija naloga",
+      "confirmTitle": "Potvrda deaktivacije",
+      "confirmMessage": "Da li ste sigurni da želite da pošaljete zahtev za deaktivaciju naloga? Email sa linkom za deaktivaciju će biti poslat na vašu email adresu.",
+      "requestDeactivation": "Zatraži deaktivaciju",
+      "successTitle": "Zahtev poslat",
+      "successMessage": "Email za deaktivaciju naloga je poslat na vašu email adresu. Proverite vaš inbox i kliknite na link za deaktivaciju.",
+      "errorMessage": "Greška pri slanju zahteva za deaktivaciju. Pokušajte ponovo.",
+      "noToken": "Nije moguće pronaći token za autentifikaciju",
+      "warningTitle": "Upozorenje",
+      "warningText": "Ova akcija je trajna i ne može se poništiti. Nakon deaktivacije, svi vaši podaci će biti obrisani.",
+      "infoTitle": "Kako funkcioniše deaktivacija:",
+      "emailStep": "Email sa linkom za deaktivaciju će biti poslat na vašu email adresu",
+      "linkStep": "Kliknite na link u email-u da potvrdite deaktivaciju",
+      "deleteStep": "Vaš nalog će biti trajno obrisan",
+      "accountInfo": "Informacije o nalogu"
+    }
+,
+"rateUs": {
+  "title": "Oceni aplikaciju"
+},
+"thankYouModal": {
+  "title": "Hvala Vam!",
+  "message": "Uspešno ste popunili upitnik. Sada možete da istražujete događaje koji odgovaraju vašim interesovanjima.",
+  "continueButton": "Nastavi"
+}
+}

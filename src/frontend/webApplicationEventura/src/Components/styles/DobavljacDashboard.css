@@ -1,0 +1,836 @@
+.dashboard-container {
+  padding: 2.5rem 1.5rem 3rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #22223b;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  overflow-x: hidden; /* Sprečava horizontalni scroll */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.left-align {
+  margin-left: 0;
+  margin-right: 0;
+  max-width: none;
+  align-items: flex-start;
+}
+
+/* Responsive stilovi za dashboard kontejner */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 1rem 0.5rem 2rem 0.5rem;
+    overflow-x: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-container {
+    padding: 0.5rem 0.25rem 1rem 0.25rem;
+  }
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 36px;
+  margin-bottom: 32px;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 4px 24px 0 rgba(79, 70, 229, 0.08);
+  width: 100%;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+}
+
+.profile-icon {
+  font-size: 56px;
+  color: #4f46e5;
+  margin-right: 20px;
+}
+
+.profile-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: #22223b;
+}
+
+.profile-role {
+  font-size: 14px;
+  color: #6366f1;
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.edit-button {
+  color: #4f46e5;
+  padding: 8px 18px;
+  border: 1.5px solid #6366f1;
+  border-radius: 8px;
+  background-color: #f5f7ff;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+}
+.edit-button:hover {
+  background-color: #6366f1;
+  color: #fff;
+  border: 1.5px solid #6366f1;
+}
+.edit-button:focus {
+outline: none;
+}
+
+.content-section {
+  margin-top: 30px;
+  width: 100%;
+}
+
+.events-list {
+  flex: 1;
+  background: #fff;
+  padding: 2rem 1.5rem 2.5rem 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+  width: 100%;
+}
+
+.events-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.dogadjaji-naslov {
+  font-size: 22px;
+  margin: 0;
+  font-weight: 700;
+  color: #22223b;
+}
+
+.filter-bar select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background-color: white;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.event-cards-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.event {
+  background: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.06);
+  padding: 1.3rem 1.2rem 1.1rem 1.2rem;
+  transition: box-shadow 0.2s, transform 0.2s;
+  border: none;
+  position: relative;
+}
+.event:hover {
+  box-shadow: 0 6px 24px rgba(79, 70, 229, 0.13);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.event-naziv {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.event-tagovi {
+  margin: 5px 0;
+  display: flex;
+  gap: 5px;
+}
+
+.tag {
+  background: #d0e7f9;
+  color: #003f66;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-right: 5px;
+}
+
+.tag.active {
+  background: #005f73;
+  color: white;
+}
+
+.event-detalji {
+  display: flex;
+  gap: 2.5rem;
+  font-size: 1.05rem;
+  color: #444;
+  font-weight: 500;
+  margin-left: 2px;
+  margin-bottom: 10px;
+}
+
+.event-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.apply {
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.10);
+  transition: background 0.2s, transform 0.2s;
+  outline: none;
+}
+.apply:hover {
+  background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+  transform: translateY(-2px) scale(1.04);
+}
+.apply:focus {
+  outline: none;
+}
+
+.resources-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.moji-resursi {
+  font-size: 22px;
+  margin: 0;
+  font-weight: 700;
+  color: #22223b;
+}
+
+.dodaj-resurs {
+  background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.10);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  outline: none;
+  margin: 0;
+}
+.dodaj-resurs:hover {
+  background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+  transform: translateY(-2px) scale(1.04);
+}
+.dodaj-resurs:focus {
+  outline: none;
+}
+
+.resursi-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 100%;
+}
+
+.resursi {
+  background: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.06);
+  padding: 1.3rem 1.2rem 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s, transform 0.2s;
+  border: none;
+  position: relative;
+}
+.resursi:hover {
+  box-shadow: 0 6px 24px rgba(79, 70, 229, 0.13);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.resurs-naziv {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.resurs-tag {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 0;
+}
+
+.period {
+  margin-left: 10px;
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+}
+
+.status.available {
+  background: #d1f7d6;
+  color: #226622;
+}
+
+.status.reserved {
+  background: #fcdada;
+  color: #b30000;
+}
+
+.izmena {
+  padding: 6px 14px;
+  text-align: right;
+  background: linear-gradient(90deg, #fcd9a1 0%, #f6b87b 100%);
+  color: #7b4a00;
+  border: none;
+  border-radius: 7px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 1px 4px rgba(251, 191, 36, 0.10);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  outline: none;
+  margin-bottom: 5px;
+}
+.izmena:hover {
+  background: linear-gradient(90deg, #f6b87b 0%, #fcd9a1 100%);
+  transform: translateY(-1px) scale(1.03);
+  color: #7b4a00;
+}
+.izmena:focus {
+  outline: none;
+}
+
+.resurs-izmena {
+  text-align: end;
+}
+
+.event-card {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 4px 0 rgba(60,60,60,0.04);
+}
+.event-card:hover {
+  box-shadow: 0 6px 24px rgba(79, 70, 229, 0.13);
+  transform: translateY(-2px) scale(1.02);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.event-card-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.5s forwards;
+}
+
+.event-card {
+  transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+}
+.event-card:hover {
+  box-shadow: 0 4px 16px rgba(108, 58, 215, 0.13);
+  transform: translateY(-4px) scale(1.01);
+  background: #f6f2ff;
+}
+
+/* FILTER DROPDOWN STILOVI */
+.filter-dropdown-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.filter-dropdown {
+  background: #424242;
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 10px 24px 10px 18px;
+  font-size: 1rem;
+  font-weight: 500;
+  min-width: 220px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.filter-dropdown:focus,
+.filter-dropdown:hover {
+  background: #333;
+}
+
+.filter-arrow {
+  position: absolute;
+  right: 18px;
+  pointer-events: none;
+  color: #fff;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+}
+
+/* Ukloni default strelicu na nekim browserima */
+.filter-dropdown::-ms-expand {
+  display: none;
+}
+
+.events-filters-wrapper {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px 24px;
+  box-shadow: 0 2px 16px 0 rgba(60,60,60,0.08);
+}
+
+/* Force mobile layout for smaller screens - Override inline styles */
+@media screen and (max-width: 900px) {
+  .events-filters-wrapper > div {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+  
+  .events-filters-wrapper > div > div:first-child {
+    min-width: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-right: none !important;
+    border-bottom: 2px solid #e5e7eb !important;
+    padding-right: 0 !important;
+    padding-bottom: 20px !important;
+    position: static !important;
+    background: #f9fafb !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+    margin-bottom: 0 !important;
+    align-self: stretch !important;
+    border-image: none !important;
+    border-right-width: 0 !important;
+  }
+  
+  .events-filters-wrapper > div > div:last-child {
+    padding-left: 0 !important;
+    padding-top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #fff !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+    margin-top: 0 !important;
+    flex: none !important;
+  }
+}
+
+/* Additional override for very specific cases */
+@media screen and (max-width: 900px) {
+  .events-filters-wrapper > div[style*="display: flex"] {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  
+  .events-filters-wrapper > div[style*="flex-direction: row"] {
+    flex-direction: column !important;
+  }
+}
+
+/* Responsive stilovi za events-filters-wrapper */
+@media (max-width: 1024px) {
+  .events-filters-wrapper {
+    padding: 24px 20px;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .events-filters-wrapper {
+    padding: 20px 16px;
+    border-radius: 10px;
+  }
+}
+
+/* Mobile First Approach - Force vertical layout */
+@media screen and (max-width: 768px) {
+  .events-filters-wrapper {
+    padding: 16px 12px !important;
+    border-radius: 8px !important;
+    margin: 0 -8px !important;
+    width: calc(100% + 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    box-sizing: border-box !important;
+    display: block !important;
+  }
+  
+  /* Force vertical layout for mobile */
+  .events-filters-wrapper > div {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  /* Filteri sekcija - na vrhu */
+  .events-filters-wrapper > div > div:first-child {
+    order: 1 !important;
+    min-width: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-right: none !important;
+    border-bottom: 2px solid #e5e7eb !important;
+    padding-right: 0 !important;
+    padding-bottom: 20px !important;
+    position: static !important;
+    align-self: stretch !important;
+    border-image: none !important;
+    border-right-width: 0 !important;
+    background: #f9fafb !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+    margin-bottom: 0 !important;
+  }
+  
+  /* Događaji sekcija - ispod filtera */
+  .events-filters-wrapper > div > div:last-child {
+    order: 2 !important;
+    padding-left: 0 !important;
+    padding-top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #fff !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+    margin-top: 0 !important;
+  }
+  
+  /* Input elementi */
+  .events-filters-wrapper input,
+  .events-filters-wrapper select,
+  .events-filters-wrapper .MuiFormControl-root {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  
+  /* Event kartice */
+  .events-filters-wrapper ul {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  .events-filters-wrapper li {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Additional mobile breakpoints */
+@media screen and (max-width: 900px) {
+  .events-filters-wrapper > div {
+    flex-direction: column !important;
+  }
+  
+  .events-filters-wrapper > div > div:first-child {
+    min-width: auto !important;
+    width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid #eee !important;
+    padding-right: 0 !important;
+    padding-bottom: 16px !important;
+    position: static !important;
+  }
+  
+  .events-filters-wrapper > div > div:last-child {
+    padding-left: 0 !important;
+    padding-top: 16px !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .events-filters-wrapper {
+    padding: 12px 8px;
+    border-radius: 6px;
+    margin: 0 -4px;
+    width: calc(100% + 8px);
+    max-width: calc(100vw - 8px);
+  }
+  
+  .events-filters-wrapper > div {
+    gap: 16px !important;
+  }
+  
+  .events-filters-wrapper > div > div:first-child {
+    padding: 12px !important;
+    padding-bottom: 16px !important;
+  }
+  
+  .events-filters-wrapper > div > div:last-child {
+    padding: 12px !important;
+  }
+  
+  /* Dodatni stilovi za male ekrane */
+  .events-filters-wrapper input,
+  .events-filters-wrapper select,
+  .events-filters-wrapper .MuiFormControl-root {
+    font-size: 14px !important;
+    padding: 8px !important;
+  }
+  
+  .events-filters-wrapper button {
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .events-filters-wrapper {
+    padding: 8px 4px;
+    margin: 0 -2px;
+    width: calc(100% + 4px);
+    max-width: calc(100vw - 4px);
+  }
+  
+  .events-filters-wrapper > div {
+    gap: 12px !important;
+  }
+  
+  .events-filters-wrapper > div > div:first-child {
+    padding: 8px !important;
+    padding-bottom: 12px !important;
+  }
+  
+  .events-filters-wrapper > div > div:last-child {
+    padding: 8px !important;
+  }
+  
+  /* Minimalni stilovi za vrlo male ekrane */
+  .events-filters-wrapper input,
+  .events-filters-wrapper select,
+  .events-filters-wrapper .MuiFormControl-root {
+    font-size: 12px !important;
+    padding: 6px !important;
+  }
+  
+  .events-filters-wrapper button {
+    font-size: 11px !important;
+    padding: 4px 8px !important;
+  }
+  
+  .events-filters-wrapper h3 {
+    font-size: 14px !important;
+  }
+  
+  .events-filters-wrapper label {
+    font-size: 12px !important;
+  }
+}
+
+/* --- TAB NAVBAR MODERAN STIL --- */
+.dashboard-navbar {
+  display: flex;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: none;
+  padding: 0;
+  margin: 1.5rem 0 0.5rem 0;
+  min-height: 56px;
+  height: 56px;
+  gap: 0;
+  overflow: hidden;
+  font-family: 'Montserrat', 'Poppins', Arial, sans-serif;
+}
+
+.dashboard-tab {
+  flex: 1 1 0;
+  height: 56px;
+  line-height: 56px;
+  background: #fff;
+  border: none;
+  outline: none !important;
+  color: #888;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0;
+  border-radius: 0;
+  transition: background 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  box-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-sizing: border-box;
+}
+
+.dashboard-tab:focus {
+  outline: none !important;
+  box-shadow: 0 2px 8px rgba(108, 58, 215, 0.18);
+}
+
+.dashboard-tab.tab-active {
+  background: #fff;
+  color: #6c3ad7;
+  font-weight: 700;
+  z-index: 2;
+  position: relative;
+}
+
+.dashboard-tab:first-child.tab-active {
+  box-shadow: 2px 0 8px 0 rgba(80, 60, 180, 0.08); /* samo desni shadow */
+}
+
+.dashboard-tab:nth-child(2).tab-active {
+  box-shadow: 2px 0 8px 0 rgba(80, 60, 180, 0.08), -2px 0 8px 0 rgba(80, 60, 180, 0.08); /* oba */
+}
+
+.dashboard-tab:last-child.tab-active {
+  box-shadow: -2px 0 8px 0 rgba(80, 60, 180, 0.08); /* samo levi shadow */
+}
+
+.dashboard-tab.tab-active::after {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 0;
+  height: 4px;
+  border-radius: 2px 2px 0 0;
+  background: #6c3ad7;
+}
+
+.dashboard-tab:not(.tab-active):hover {
+  background: #f5f5f5;
+  color: #6c3ad7;
+}
+
+/* --- SELECT ELEMENT STILOVI --- */
+/* Osiguraj da su opcije vidljive */
+select option {
+  background-color: #ffffff !important;
+  color: #374151 !important;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+/* Prva opcija (placeholder) */
+select option[value=""] {
+  color: #6b7280 !important;
+  font-style: italic;
+}
+
+/* Hover efekat za opcije */
+select option:hover {
+  background-color: #f3f4f6 !important;
+}
+
+/* Focus stil za select */
+select:focus {
+  border-color: #1a1a1a !important;
+  box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+}
+
+/* Osiguraj da je tekst u select elementu vidljiv */
+select {
+  color: #374151 !important;
+  background-color: #ffffff !important;
+}
+
+/* Stilovi za dropdown arrow */
+select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+
+@media (max-width: 700px) {
+  .dashboard-navbar {
+    flex-direction: column;
+    gap: 0.5rem;
+    height: auto;
+    min-height: 0;
+  }
+  .dashboard-tab {
+    width: 100%;
+    border-radius: 0;
+    border-bottom: none;
+    margin-bottom: 0;
+    height: 48px;
+    line-height: 48px;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-container, .events-list {
+      padding: 1.2rem;
+  }
+  .profile-card, .events-list {
+      max-width: 100%;
+  }
+  .event-detalji {
+      flex-direction: column;
+      gap: 0.5rem;
+  }
+}

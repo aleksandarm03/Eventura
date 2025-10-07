@@ -1,0 +1,955 @@
+.dashboard-container {
+    padding: 2.5rem 1.5rem 3rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: #22223b;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    min-height: 100vh;
+    background-attachment: fixed;
+    position: relative;
+    overflow: hidden;
+}
+
+.left-align {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: none;
+    align-items: flex-start;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 36px;
+    margin-bottom: 32px;
+    border-radius: 16px;
+    background-color: #fff;
+    box-shadow: 0 4px 24px 0 rgba(79, 70, 229, 0.08);
+    width: 100%;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+}
+
+.profile-icon {
+    font-size: 56px;
+    color: #4f46e5;
+    margin-right: 20px;
+}
+
+.profile-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-name {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    color: #22223b;
+}
+
+.profile-role {
+    font-size: 14px;
+    color: #6366f1;
+    margin-top: 2px;
+    font-weight: 500;
+}
+
+.edit-button {
+    color: white;
+    padding: 8px 18px;
+    border: 1.5px solid #6366f1;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+}
+.edit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+.edit-button:focus,
+.edit-button:focus-visible,
+.edit-button:active {
+    outline: none;
+    box-shadow: none;
+}
+
+.stats-container {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    width: 100%;
+}
+
+.stat-card {
+    flex: 1;
+    background: #fff;
+    padding: 2rem 1.5rem;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+    min-width: 180px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: #6366f1;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0.7rem 0 0.2rem 0;
+    color: #22223b;
+}
+
+.stat-change {
+    color: #4CAF50;
+    font-size: 1rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Filteri stilovi */
+.filters-container {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.filters-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filters-header:hover {
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: -1rem -1rem 1rem -1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.filters-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.expand-icon {
+    color: #6b7280;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    transform: rotate(0deg);
+}
+
+.expand-icon:hover {
+    color: #374151;
+}
+
+.filters-content.expanded .expand-icon {
+    transform: rotate(180deg);
+}
+
+.filters-title {
+    color: #22223b;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.reset-filters-button {
+    background: #f3f4f6;
+    color: #6b7280;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reset-filters-button:hover {
+    background: #e5e7eb;
+    color: #374151;
+    border-color: #9ca3af;
+}
+
+.filters-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    align-items: end;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+    opacity: 0;
+}
+
+.filters-content.expanded {
+    max-height: 500px;
+    margin-top: 1rem;
+    opacity: 1;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+    display: flex;
+    align-items: center;
+}
+
+.filter-select,
+.filter-input {
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fff;
+    color: #22223b;
+    transition: all 0.2s ease;
+    height: 56px;
+    box-sizing: border-box;
+}
+
+.filter-select:focus,
+.filter-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.filter-select:hover,
+.filter-input:hover {
+    border-color: #9ca3af;
+}
+
+.filter-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1em;
+    padding-right: 2.5rem;
+}
+
+.filter-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Stilovi za MUI DatePicker */
+.filters-content .MuiTextField-root {
+    width: 100%;
+}
+
+.filters-content .MuiTextField-root .MuiOutlinedInput-root {
+    height: 56px;
+    box-sizing: border-box;
+}
+
+.filters-content .MuiTextField-root .MuiOutlinedInput-input {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+    color: #22223b;
+}
+
+.filters-content .MuiTextField-root .MuiOutlinedInput-notchedOutline {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.filters-content .MuiTextField-root .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: #9ca3af;
+}
+
+.filters-content .MuiTextField-root .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.date-error-message {
+    grid-column: 1 / -1;
+    color: #dc2626;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: center;
+    padding: 0.5rem;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    margin-top: 0.5rem;
+}
+
+/* Responsive dizajn za filtere */
+@media (max-width: 768px) {
+    .filters-content {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .filters-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .filters-header-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+}
+
+
+.content-section {
+    margin-top: 30px;
+    width: 100%;
+}
+
+.events-list {
+    flex: 1;
+    background: #fff;
+    padding: 2rem 1.5rem 2.5rem 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+    width: 100%;
+}
+
+.events-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.events-section {
+    margin-bottom: 2rem;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+}
+
+.no-events-container {
+    background: #fff;
+    padding: 3rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+    text-align: center;
+}
+
+.section-title {
+    color: #22223b;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+}
+
+.no-events-message {
+    color: #666;
+    font-size: 1rem;
+    font-style: italic;
+    text-align: center;
+    padding: 2rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px dashed #ddd;
+}
+
+.add-event-button {
+    background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.10);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    outline: none;
+}
+
+.add-event-button:focus,
+.add-event-button:focus-visible,
+.add-event-button:active {
+    outline: none;
+}
+
+.add-event-button:hover {
+    background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+    transform: translateY(-2px) scale(1.04);
+}
+
+.event-cards-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.event-card {
+    background: #f8fafc;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.06);
+    padding: 1.3rem 1.2rem 1.1rem 1.2rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+    border: none;
+    position: relative;
+}
+
+.event-card:hover {
+    box-shadow: 0 6px 24px rgba(79, 70, 229, 0.13);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.event-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.7rem;
+  }
+  
+  .event-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #22223b;
+    margin: 0;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .event-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+  }
+  
+  .event-details {
+    display: flex;
+    gap: 2.5rem;
+    font-size: 1.05rem;
+    color: #444;
+    font-weight: 500;
+    margin-left: 2px;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+.edit-event-button {
+    background: linear-gradient(90deg, #fcd9a1 0%, #f6b87b 100%);
+    color: #7b4a00;
+    font-weight: 600;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 16px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 4px rgba(251, 191, 36, 0.10);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    outline: none;
+}
+
+.edit-event-button:hover {
+    background: linear-gradient(90deg, #f6b87b 0%, #fcd9a1 100%);
+    transform: translateY(-1px) scale(1.03);
+}
+
+.edit-event-button:focus,
+.edit-event-button:focus-visible,
+.edit-event-button:active {
+    outline: none;
+    box-shadow: none;
+}
+
+.status-badge {
+    padding: 0.32rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    box-shadow: 0 1px 4px rgba(99, 102, 241, 0.08);
+}
+
+.status-draft, .nacrt {
+    background: #f4e5cc;
+    color: #004085;
+}
+
+.status-upcoming {
+    background: #e3f2fd;
+    color: #0277bd;
+}
+
+.status-active, .aktivan {
+    background: #4CAF50;
+    color: #fff;
+}
+
+.status-finished {
+    background: #e0e0e0;
+    color: #616161;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tableti (do 1024px) */
+@media (max-width: 1024px) {
+    .dashboard-container {
+        padding: 1.5rem 1rem 2rem 1rem;
+    }
+    
+    .profile-card {
+        padding: 20px 24px;
+        margin-bottom: 24px;
+    }
+    
+    .profile-name {
+        font-size: 20px;
+    }
+    
+    .profile-role {
+        font-size: 13px;
+    }
+    
+    .stats-container {
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .stat-card {
+        padding: 1.5rem 1rem;
+        min-width: 160px;
+    }
+    
+    .stat-value {
+        font-size: 2rem;
+    }
+    
+    .filters-container {
+        padding: 1.2rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .events-section {
+        padding: 1.2rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .event-card {
+        padding: 1rem 1rem 0.8rem 1rem;
+    }
+    
+    .event-header h3 {
+        font-size: 1.1rem;
+    }
+    
+    .event-details {
+        gap: 1.5rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Manji tableti (do 768px) */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 1rem 0.8rem 1.5rem 0.8rem;
+    }
+    
+    .profile-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 16px 20px;
+        margin-bottom: 20px;
+    }
+    
+    .profile-info {
+        width: 100%;
+    }
+    
+    .profile-icon {
+        font-size: 48px;
+        margin-right: 16px;
+    }
+    
+    .profile-name {
+        font-size: 18px;
+    }
+    
+    .profile-role {
+        font-size: 12px;
+    }
+    
+    .edit-button {
+        align-self: flex-end;
+        padding: 6px 14px;
+        font-size: 14px;
+    }
+    
+    .stats-container {
+        flex-direction: column;
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .stat-card {
+        padding: 1.2rem 1rem;
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .stat-card h3 {
+        font-size: 1rem;
+    }
+    
+    .stat-value {
+        font-size: 1.8rem;
+    }
+    
+    .filters-container {
+        padding: 1rem;
+        margin-bottom: 1.2rem;
+    }
+    
+    .filters-header {
+        margin-bottom: 1rem;
+        padding-bottom: 0.8rem;
+    }
+    
+    .filters-title {
+        font-size: 1.1rem;
+    }
+    
+    .filters-content {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .events-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+    
+    .add-event-button {
+        padding: 8px 18px;
+        font-size: 1rem;
+    }
+    
+    .events-section {
+        padding: 1rem;
+        margin-bottom: 1.2rem;
+    }
+    
+    .section-title {
+        font-size: 1.1rem;
+    }
+    
+    .event-card {
+        padding: 0.8rem 0.8rem 0.6rem 0.8rem;
+    }
+    
+    .event-header {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: flex-start;
+    }
+    
+    .event-header h3 {
+        font-size: 1rem;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+    }
+    
+    .event-header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .event-details {
+        flex-direction: column;
+        gap: 0.4rem;
+        font-size: 0.9rem;
+        margin-top: 0.3rem;
+    }
+    
+    .edit-event-button {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .status-badge {
+        padding: 0.25rem 0.6rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Mobilni telefoni (do 480px) */
+@media (max-width: 480px) {
+    .dashboard-container {
+        padding: 0.8rem 0.5rem 1rem 0.5rem;
+    }
+    
+    .profile-card {
+        padding: 12px 16px;
+        margin-bottom: 16px;
+    }
+    
+    .profile-icon {
+        font-size: 40px;
+        margin-right: 12px;
+    }
+    
+    .profile-name {
+        font-size: 16px;
+    }
+    
+    .profile-role {
+        font-size: 11px;
+    }
+    
+    .edit-button {
+        padding: 5px 12px;
+        font-size: 13px;
+    }
+    
+    .stats-container {
+        gap: 0.6rem;
+        margin-bottom: 1.2rem;
+    }
+    
+    .stat-card {
+        padding: 1rem 0.8rem;
+        width: 100%;
+    }
+    
+    .stat-card h3 {
+        font-size: 0.9rem;
+    }
+    
+    .stat-value {
+        font-size: 1.6rem;
+    }
+    
+    .filters-container {
+        padding: 0.8rem;
+        margin-bottom: 1rem;
+    }
+    
+    .filters-header {
+        margin-bottom: 0.8rem;
+        padding-bottom: 0.6rem;
+    }
+    
+    .filters-title {
+        font-size: 1rem;
+    }
+    
+    .reset-filters-button {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .filter-select,
+    .filter-input {
+        padding: 0.6rem;
+        font-size: 0.85rem;
+        height: 48px;
+    }
+    
+    .events-header {
+        gap: 0.8rem;
+    }
+    
+    .add-event-button {
+        padding: 6px 14px;
+        font-size: 0.9rem;
+    }
+    
+    .events-section {
+        padding: 0.8rem;
+        margin-bottom: 1rem;
+    }
+    
+    .section-title {
+        font-size: 1rem;
+    }
+    
+    .event-card {
+        padding: 0.6rem 0.6rem 0.4rem 0.6rem;
+    }
+    
+    .event-header {
+        gap: 0.6rem;
+    }
+    
+    .event-header h3 {
+        font-size: 0.9rem;
+    }
+    
+    .event-details {
+        gap: 0.3rem;
+        font-size: 0.8rem;
+    }
+    
+    .edit-event-button {
+        padding: 4px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .status-badge {
+        padding: 0.2rem 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    .no-events-container {
+        padding: 2rem 1rem;
+    }
+    
+    .no-events-message {
+        font-size: 0.9rem;
+        padding: 1.5rem;
+    }
+}
+
+/* Mali mobilni telefoni (do 360px) */
+@media (max-width: 360px) {
+    .dashboard-container {
+        padding: 0.6rem 0.3rem 0.8rem 0.3rem;
+    }
+    
+    .profile-card {
+        padding: 10px 12px;
+        margin-bottom: 12px;
+    }
+    
+    .profile-icon {
+        font-size: 36px;
+        margin-right: 10px;
+    }
+    
+    .profile-name {
+        font-size: 15px;
+    }
+    
+    .profile-role {
+        font-size: 10px;
+    }
+    
+    .edit-button {
+        padding: 4px 10px;
+        font-size: 12px;
+    }
+    
+    .stats-container {
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .stat-card {
+        padding: 0.8rem 0.6rem;
+        width: 100%;
+    }
+    
+    .stat-card h3 {
+        font-size: 0.85rem;
+    }
+    
+    .stat-value {
+        font-size: 1.4rem;
+    }
+    
+    .filters-container {
+        padding: 0.6rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .filters-title {
+        font-size: 0.9rem;
+    }
+    
+    .filter-select,
+    .filter-input {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+        height: 44px;
+    }
+    
+    .add-event-button {
+        padding: 5px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .events-section {
+        padding: 0.6rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .section-title {
+        font-size: 0.9rem;
+    }
+    
+    .event-card {
+        padding: 0.5rem 0.5rem 0.3rem 0.5rem;
+    }
+    
+    .event-header h3 {
+        font-size: 0.85rem;
+    }
+    
+    .event-details {
+        font-size: 0.75rem;
+    }
+    
+    .edit-event-button {
+        padding: 3px 8px;
+        font-size: 0.75rem;
+    }
+    
+    .status-badge {
+        padding: 0.15rem 0.4rem;
+        font-size: 0.75rem;
+    }
+}

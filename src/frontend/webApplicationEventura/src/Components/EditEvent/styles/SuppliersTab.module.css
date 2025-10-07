@@ -1,0 +1,1368 @@
+/* Suppliers Tab Styles */
+.suppliersContainer {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #fafbfc;
+  min-height: 100vh;
+}
+
+/* Header Section */
+.headerSection {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e1e5e9;
+}
+
+.headerTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.5rem;
+}
+
+.headerSubtitle {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
+/* Suppliers Content */
+.suppliersContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.dobavljaciGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(600px, 1fr)); /* Povećavamo minimalnu širinu */
+  gap: 2rem; /* Povećavamo gap između kartica */
+  align-items: start;
+}
+
+/* Dodajemo CSS za bolje upravljanje grid layoutom */
+@media (min-width: 1400px) {
+  .dobavljaciGrid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 1400px; /* Povećavamo maksimalnu širinu */
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 1399px) and (min-width: 1000px) {
+  .dobavljaciGrid {
+    grid-template-columns: repeat(auto-fit, minmax(550px, 1fr));
+  }
+}
+
+@media (max-width: 999px) and (min-width: 700px) {
+  .dobavljaciGrid {
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  }
+}
+
+@media (max-width: 699px) {
+  .dobavljaciGrid {
+    grid-template-columns: 1fr; /* Na malim ekranima jedna kolona */
+    gap: 1.5rem;
+  }
+}
+
+/* Supplier Card */
+.supplierCard {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e1e5e9;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  min-width: 500px; /* Dodajemo minimalnu širinu */
+}
+
+.supplierCard:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.supplierCardContent {
+  padding: 1.25rem; /* Smanjujemo padding */
+  display: flex;
+  gap: 1.5rem; /* Smanjujemo gap između sekcija */
+  align-items: flex-start;
+  min-height: 100px; /* Smanjujemo minimalnu visinu */
+}
+
+/* Supplier Info Section */
+.supplierInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* Smanjujemo gap */
+  min-width: 0;
+  margin-right: 1rem; /* Smanjujemo margin */
+}
+
+.supplierHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem; /* Smanjujemo gap */
+  min-width: 0;
+}
+
+.supplierAvatar {
+  width: 55px !important; /* Smanjujemo avatar */
+  height: 55px !important;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.supplierName {
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+  font-size: 1.25rem; /* Smanjujemo font */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  line-height: 1.2;
+  cursor: help;
+  position: relative;
+}
+
+/* Dodajemo CSS klasu supplier-details */
+.supplierDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+/* Dodajemo tooltip stilove */
+.supplierName[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  z-index: 1000;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0.5rem;
+  pointer-events: none;
+}
+
+.supplierName[title]:hover::before {
+  content: '';
+  position: absolute;
+  border: 5px solid transparent;
+  border-bottom-color: rgba(0, 0, 0, 0.9);
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: -0.5rem;
+  pointer-events: none;
+}
+
+/* Horizontal Details Layout */
+.supplierDetailsHorizontal {
+  display: flex;
+  gap: 2rem; /* Smanjujemo gap između detalja */
+  flex-wrap: wrap;
+  min-width: 0;
+  margin-top: 0.25rem; /* Smanjujemo margin */
+}
+
+.detailItemHorizontal {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* Smanjujemo gap */
+  min-width: 200px; /* Smanjujemo minimalnu širinu */
+  flex-shrink: 0;
+}
+
+.detailIcon {
+  width: 16px !important; /* Smanjujemo ikone */
+  height: 16px !important;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.detailContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.detailLabel {
+  font-weight: 600;
+  color: #6b7280;
+  font-size: 0.7rem; /* Smanjujemo font */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 60px; /* Smanjujemo minimalnu širinu za label */
+}
+
+.detailValue {
+  color: #374151;
+  font-weight: 500;
+  font-size: 0.875rem; /* Smanjujemo font */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px; /* Smanjujemo maksimalnu širinu */
+  position: relative;
+}
+
+/* Dodajemo CSS za email da se ne skraćuje */
+.detailValue[title] {
+  cursor: help;
+}
+
+/* Tooltip za email */
+.detailValue[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  z-index: 1000;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0.5rem;
+  pointer-events: none;
+}
+
+.detailValue[title]:hover::before {
+  content: '';
+  position: absolute;
+  border: 5px solid transparent;
+  border-bottom-color: rgba(0, 0, 0, 0.9);
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: -0.5rem;
+  pointer-events: none;
+}
+
+/* Klikabilni broj telefona */
+.phoneNumberClickable {
+  color: #4f46e5 !important;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.phoneNumberClickable:hover {
+  color: #3730a3 !important;
+  text-decoration-thickness: 2px;
+  transform: translateY(-1px);
+}
+
+.phoneNumberClickable:active {
+  transform: translateY(0);
+}
+
+/* Dugme za prikaz resursa */
+.showResourcesButton {
+  background: rgba(79, 70, 229, 0.1) !important;
+  border: 1px solid rgba(79, 70, 229, 0.3) !important;
+  border-radius: 6px !important;
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.875rem !important;
+  color: #4f46e5 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  white-space: nowrap !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  width: 100% !important;
+  max-width: 160px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+}
+
+.showResourcesButton:hover {
+  background: rgba(79, 70, 229, 0.2) !important;
+  border-color: rgba(79, 70, 229, 0.5) !important;
+  transform: translateY(-1px) !important;
+}
+
+.showResourcesButton:active {
+  transform: translateY(0) !important;
+}
+
+/* Supplier Actions Section */
+.supplierActions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 140px;
+  align-items: stretch;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.priceSection {
+  text-align: center;
+  padding: 1rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  min-width: 120px;
+}
+
+.priceLabel {
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.25rem;
+}
+
+.priceValue {
+  color: #10b981;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.actionDivider {
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+.actionButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  align-items: stretch;
+}
+
+.requestResourceButton {
+  background: #4f46e5 !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  white-space: nowrap !important;
+  width: 100% !important;
+  min-width: auto !important;
+}
+
+.requestResourceButton:hover {
+  background: #3730a3 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
+}
+
+.requestResourceButton:active {
+  transform: translateY(0) !important;
+}
+
+.removeButton {
+  background: #ef4444 !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  white-space: nowrap !important;
+  width: 100% !important; /* Dugme zauzima celu širinu */
+  min-width: auto !important;
+}
+
+.removeButton:hover {
+  background: #dc2626 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+}
+
+.removeButton:active {
+  transform: translateY(0) !important;
+}
+
+.removeButton:disabled {
+  background: #9ca3af !important;
+  color: #6b7280 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+  opacity: 0.6 !important;
+}
+
+/* Dugme za dodavanje resursa */
+.addResourceButton {
+  background: #10b981 !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  white-space: nowrap !important;
+  width: 100% !important;
+  min-width: auto !important;
+}
+
+.addResourceButton:hover {
+  background: #059669 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+}
+
+.addResourceButton:active {
+  transform: translateY(0) !important;
+}
+
+.addResourceButton:disabled {
+  background: #9ca3af !important;
+  color: #6b7280 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+  opacity: 0.6 !important;
+}
+
+/* Call Dialog Styles */
+.callDialog .MuiDialog-paper {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e1e5e9;
+}
+
+.callDialogTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #4CAF50;
+  font-weight: 700;
+  font-size: 1.25rem;
+  padding: 1.5rem 1.5rem 0 1.5rem;
+}
+
+.callIcon {
+  color: #4CAF50;
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.callDialog .MuiDialogContent-root {
+  padding: 1rem 1.5rem;
+}
+
+.callDialog .MuiDialogContentText-root {
+  color: #374151;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.callDialogActions {
+  padding: 1rem 1.5rem 1.5rem 1.5rem;
+  gap: 1rem;
+}
+
+.cancelCallButton {
+  color: #6b7280 !important;
+  border-color: #d1d5db !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.cancelCallButton:hover {
+  background-color: #f3f4f6 !important;
+  border-color: #9ca3af !important;
+}
+
+.confirmCallButton {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%) !important;
+  color: white !important;
+  border: none !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.confirmCallButton:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3) !important;
+}
+
+/* Delete Dialog Styles */
+.deleteDialog .MuiDialog-paper {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e1e5e9;
+}
+
+.deleteDialogTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #dc2626;
+  font-weight: 700;
+  font-size: 1.25rem;
+  padding: 1.5rem 1.5rem 0 1.5rem;
+}
+
+.warningIcon {
+  color: #dc2626;
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.deleteDialog .MuiDialogContent-root {
+  padding: 1rem 1.5rem;
+}
+
+.deleteDialog .MuiDialogContentText-root {
+  color: #374151;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.deleteDialogActions {
+  padding: 1rem 1.5rem 1.5rem 1.5rem;
+  gap: 1rem;
+}
+
+.cancelDeleteButton {
+  color: #6b7280 !important;
+  border-color: #d1d5db !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.cancelDeleteButton:hover {
+  background-color: #f3f4f6 !important;
+  border-color: #9ca3af !important;
+}
+
+.confirmDeleteButton {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+  color: white !important;
+  border: none !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.confirmDeleteButton:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3) !important;
+}
+
+/* Empty State */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e1e5e9;
+  text-align: center;
+}
+
+.emptyIcon {
+  width: 64px !important;
+  height: 64px !important;
+  color: #9ca3af;
+  margin-bottom: 1rem;
+}
+
+.emptyTitle {
+  color: #374151;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.emptySubtitle {
+  color: #6b7280;
+  max-width: 400px;
+}
+
+/* Search and Filter Styles */
+.searchFilterContainer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  flex-direction: row;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1.5px solid #bdbdbd;
+  min-width: 200px;
+  font-size: 1em;
+  outline: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  transition: border 0.2s;
+  background: #fafbfc;
+  margin-right: 0;
+  color: #000;
+}
+
+.filterContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 220px;
+}
+
+.filterLabel {
+  font-weight: bold;
+  margin-right: 8px;
+  font-size: 1em;
+  white-space: nowrap;
+}
+
+.filterSelect {
+  padding: 10px 16px;
+  color: #000;
+  border-radius: 8px;
+  border: 1.5px solid #bdbdbd;
+  min-width: 140px;
+  font-size: 1em;
+  background: #fafbfc;
+  outline: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  transition: border 0.2s;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .suppliersContainer {
+    padding: 1.5rem 1rem;
+  }
+  
+  .headerSection {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .headerTitle {
+    font-size: 1.75rem;
+  }
+  
+  .searchFilterContainer {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .searchInput {
+    min-width: 180px;
+    font-size: 0.95em;
+  }
+  
+  .filterContainer {
+    min-width: 200px;
+  }
+  
+  .filterSelect {
+    min-width: 120px;
+    font-size: 0.95em;
+  }
+  
+  .dobavljaciGrid {
+    gap: 1.5rem;
+  }
+  
+  .supplierCard {
+    min-width: 450px;
+  }
+  
+  .supplierCardContent {
+    gap: 1.25rem;
+    padding: 1rem;
+  }
+  
+  .supplierInfo {
+    margin-right: 0.75rem;
+  }
+  
+  .detailItemHorizontal {
+    min-width: 180px;
+  }
+  
+  .supplierActions {
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 900px) {
+  .suppliersContainer {
+    padding: 1.2rem 0.8rem;
+  }
+  
+  .headerSection {
+    padding: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  
+  .headerTitle {
+    font-size: 1.5rem;
+  }
+  
+  .searchFilterContainer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .searchInput {
+    min-width: auto;
+    width: 100%;
+    font-size: 0.9em;
+  }
+  
+  .filterContainer {
+    min-width: auto;
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .filterLabel {
+    font-size: 0.9em;
+  }
+  
+  .filterSelect {
+    min-width: auto;
+    flex: 1;
+    max-width: 200px;
+    font-size: 0.9em;
+  }
+  
+  .dobavljaciGrid {
+    gap: 1.2rem;
+  }
+  
+  .supplierCard {
+    min-width: 350px;
+  }
+  
+  .supplierCardContent {
+    gap: 1rem;
+    padding: 0.8rem;
+  }
+  
+  .supplierInfo {
+    margin-right: 0.5rem;
+  }
+  
+  .detailItemHorizontal {
+    min-width: 160px;
+  }
+  
+  .supplierActions {
+    min-width: 100px;
+  }
+  
+  .priceSection {
+    padding: 0.75rem;
+    min-width: 100px;
+  }
+  
+  .showResourcesButton {
+    max-width: 140px;
+    padding: 0.375rem 0.5rem !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .suppliersContainer {
+    padding: 0.8rem;
+    overflow-x: hidden; /* Sprečava horizontalno skrolovanje */
+  }
+  
+  .headerSection {
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .headerTitle {
+    font-size: 1.4rem;
+  }
+  
+  .searchFilterContainer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  
+  .searchInput {
+    min-width: auto;
+    width: 100%;
+    font-size: 0.85em;
+    padding: 8px 12px;
+  }
+  
+  .filterContainer {
+    min-width: auto;
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  
+  .filterLabel {
+    font-size: 0.85em;
+  }
+  
+  .filterSelect {
+    min-width: auto;
+    flex: 1;
+    max-width: 180px;
+    font-size: 0.85em;
+    padding: 8px 12px;
+  }
+  
+  .dobavljaciGrid {
+    gap: 0.8rem;
+    grid-template-columns: 1fr; /* Jedna kolona na mobile */
+    width: 100%;
+    overflow-x: hidden;
+  }
+  
+  .supplierCard {
+    min-width: auto;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .supplierCardContent {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.6rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .supplierInfo {
+    margin-right: 0;
+    gap: 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .supplierHeader {
+    gap: 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .supplierAvatar {
+    width: 50px !important;
+    height: 50px !important;
+  }
+  
+  .supplierName {
+    font-size: 1.1rem;
+    max-width: calc(100% - 60px); /* Oduzmi širinu avatar-a */
+  }
+  
+  .supplierDetailsHorizontal {
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .detailItemHorizontal {
+    min-width: auto;
+    gap: 0.5rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .detailLabel {
+    min-width: 60px;
+    font-size: 0.7rem;
+  }
+  
+  .detailValue {
+    font-size: 0.8rem;
+    max-width: calc(100% - 80px); /* Oduzmi širinu label-a */
+    word-break: break-word; /* Omogući prelom reči */
+  }
+  
+  .supplierActions {
+    align-items: stretch;
+    min-width: auto;
+    gap: 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .priceSection {
+    text-align: center;
+    padding: 0.75rem;
+    min-width: auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .showResourcesButton {
+    width: 100%;
+    max-width: none;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+    box-sizing: border-box;
+  }
+  
+  .actionButtons {
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 0.5rem;
+  }
+  
+  .removeButton {
+    flex: none;
+    box-sizing: border-box;
+  }
+  
+  .callDialogTitle,
+  .deleteDialogTitle {
+    font-size: 1.1rem;
+  }
+  
+  .callDialog .MuiDialogContentText-root,
+  .deleteDialog .MuiDialogContentText-root {
+    font-size: 0.9rem;
+  }
+  
+  .callDialogActions,
+  .deleteDialogActions {
+    gap: 0.5rem;
+  }
+  
+  .callDialogActions button,
+  .deleteDialogActions button {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+  
+  .priceValue {
+    font-size: 1.1rem;
+  }
+  
+  .requestResourceButton,
+  .removeButton {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    background: #4f46e5 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    white-space: nowrap !important;
+    width: 100% !important;
+    min-width: auto !important;
+    box-sizing: border-box !important;
+  }
+  
+  .removeButton {
+    background: #ef4444 !important;
+  }
+  
+  .addResourceButton {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    background: #10b981 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    white-space: nowrap !important;
+    width: 100% !important;
+    min-width: auto !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .suppliersContainer {
+    padding: 0.6rem;
+    overflow-x: hidden;
+  }
+  
+  .headerSection {
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .headerTitle {
+    font-size: 1.25rem;
+  }
+  
+  .searchFilterContainer {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  
+  .searchInput {
+    font-size: 0.8em;
+    padding: 6px 10px;
+  }
+  
+  .filterContainer {
+    gap: 4px;
+  }
+  
+  .filterLabel {
+    font-size: 0.8em;
+  }
+  
+  .filterSelect {
+    font-size: 0.8em;
+    padding: 6px 10px;
+    max-width: 160px;
+  }
+  
+  .dobavljaciGrid {
+    gap: 0.6rem;
+    grid-template-columns: 1fr;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  
+  .supplierCard {
+    border-radius: 12px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .supplierCardContent {
+    padding: 0.4rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .supplierInfo {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .supplierHeader {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .supplierName {
+    font-size: 1rem;
+    max-width: calc(100% - 50px);
+  }
+  
+  .supplierAvatar {
+    width: 45px !important;
+    height: 45px !important;
+  }
+  
+  .supplierDetailsHorizontal {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .detailItemHorizontal {
+    gap: 0.375rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .detailLabel {
+    font-size: 0.65rem;
+    min-width: 50px;
+  }
+  
+  .detailValue {
+    font-size: 0.75rem;
+    max-width: calc(100% - 70px);
+    word-break: break-word;
+  }
+  
+  .supplierActions {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .priceSection {
+    padding: 0.5rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .priceValue {
+    font-size: 1rem;
+  }
+  
+  .actionButtons {
+    width: 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  
+  .requestResourceButton,
+  .removeButton {
+    padding: 0.375rem 0.5rem !important;
+    font-size: 0.7rem !important;
+    background: #4f46e5 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    white-space: nowrap !important;
+    width: 100% !important;
+    min-width: auto !important;
+    box-sizing: border-box !important;
+  }
+  
+  .removeButton {
+    background: #ef4444 !important;
+  }
+  
+  .addResourceButton {
+    padding: 0.375rem 0.5rem !important;
+    font-size: 0.7rem !important;
+    background: #10b981 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    white-space: nowrap !important;
+    width: 100% !important;
+    min-width: auto !important;
+    box-sizing: border-box !important;
+  }
+  
+  .showResourcesButton {
+    padding: 0.375rem 0.5rem !important;
+    font-size: 0.75rem !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Mali mobilni telefoni (do 360px) */
+@media (max-width: 360px) {
+  .suppliersContainer {
+    padding: 0.5rem;
+  }
+  
+  .headerSection {
+    padding: 0.8rem;
+    margin-bottom: 0.6rem;
+  }
+  
+  .headerTitle {
+    font-size: 1.1rem;
+  }
+  
+  .searchFilterContainer {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  
+  .searchInput {
+    font-size: 0.75em;
+    padding: 5px 8px;
+  }
+  
+  .filterContainer {
+    gap: 3px;
+  }
+  
+  .filterLabel {
+    font-size: 0.75em;
+  }
+  
+  .filterSelect {
+    font-size: 0.75em;
+    padding: 5px 8px;
+    max-width: 140px;
+  }
+  
+  .dobavljaciGrid {
+    gap: 0.6rem;
+  }
+  
+  .supplierCardContent {
+    padding: 0.4rem;
+  }
+  
+  .supplierName {
+    font-size: 0.9rem;
+  }
+  
+  .supplierAvatar {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  
+  .detailItemHorizontal {
+    gap: 0.3rem;
+  }
+  
+  .detailLabel {
+    font-size: 0.6rem;
+    min-width: 45px;
+  }
+  
+  .detailValue {
+    font-size: 0.7rem;
+    max-width: 70px;
+  }
+  
+  .priceSection {
+    padding: 0.4rem;
+  }
+  
+  .priceValue {
+    font-size: 0.9rem;
+  }
+  
+  .requestResourceButton,
+  .removeButton {
+    padding: 0.3rem 0.4rem !important;
+    font-size: 0.65rem !important;
+  }
+  
+  .showResourcesButton {
+    padding: 0.3rem 0.4rem !important;
+    font-size: 0.7rem !important;
+  }
+}
+
+/* Responsive Design - popravljamo za kartice */
+@media (max-width: 1200px) {
+  .supplierCard {
+    min-width: 400px; /* Smanjujemo minimalnu širinu */
+  }
+  
+  .supplierCardContent {
+    gap: 1.25rem;
+  }
+  
+  .supplierInfo {
+    margin-right: 0.75rem;
+  }
+  
+  .detailItemHorizontal {
+    min-width: 180px; /* Smanjujemo minimalnu širinu */
+    gap: 0.5rem;
+  }
+  
+  .supplierActions {
+    min-width: 120px; /* Smanjujemo minimalnu širinu */
+  }
+}
+
+@media (max-width: 900px) {
+  .supplierCard {
+    min-width: 350px; /* Smanjujemo minimalnu širinu */
+  }
+  
+  .supplierCardContent {
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .supplierInfo {
+    margin-right: 0.5rem;
+  }
+  
+  .detailItemHorizontal {
+    min-width: 160px; /* Smanjujemo minimalnu širinu */
+    gap: 0.5rem;
+  }
+  
+  .supplierActions {
+    min-width: 100px; /* Smanjujemo minimalnu širinu */
+  }
+  
+  .priceSection {
+    padding: 0.75rem;
+    min-width: 100px; /* Smanjujemo minimalnu širinu */
+  }
+  
+  .showResourcesButton {
+    max-width: 140px; /* Smanjujemo maksimalnu širinu */
+    padding: 0.375rem 0.5rem !important;
+    font-size: 0.8rem !important;
+    background: rgba(79, 70, 229, 0.1) !important;
+    border: 1px solid rgba(79, 70, 229, 0.3) !important;
+    border-radius: 6px !important;
+    color: #4f46e5 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    white-space: nowrap !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    width: 100% !important;
+    max-width: 140px !important;
+  }
+}

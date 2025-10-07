@@ -1,0 +1,28 @@
+# Build results
+bin/
+obj/
+out/
+*.exe
+*.dll
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code / VS
+.vscode/
+.vs/
+
+# NuGet
+*.nupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+
+# Others
+*.log
+*.db
+*.DS_Store
+*.pdb

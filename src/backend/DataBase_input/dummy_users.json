@@ -1,0 +1,75 @@
+[{
+  "Ime": "Test",
+  "Prezime": "Testovic",
+  "DatumRodjenja": {
+    "$date": {
+      "$numberLong": "-62135596800000"
+    }
+  },
+  "Email": "test@gmail.com",
+  "Lozinka": "$2a$11$SvyDz/TFN034RsmfQ1m.IOre9ka7RF0DS7P52Pd0jg9pI91YMfiNe",
+  "Pol": "T",
+  "Telefon": "",
+  "Grad": "Kragujevac",
+  "Drzava": "RS",
+  "Role": "KORISNIK",
+  "Balans": {
+    "$numberDecimal": "0"
+  },
+  "KupljeneKarte": [],
+  "KreiraniEventovi": [],
+  "PrijavljeniEventovi": [],
+  "Organizacija": null,
+  "Korpa": [],
+  "KreiraniResursi": [],
+  "Odobreno": true,
+  "Slika": null
+},
+{
+  "Ime": "Ivana",
+  "Prezime": "Ivanković",
+  "DatumRodjenja": "1999-05-15T00:00:00Z",
+  "Email": "ivana@mail.com",
+  "Lozinka": "$2a$10$dummyhashforivana1234567890",
+  "Pol": "Žensko",
+  "Telefon": "0652345678",
+  "Grad": "Beograd",
+  "Drzava": "RS",
+  "Role": "ORGANIZATOR",
+  "Balans": 5000,
+  "KupljeneKarte": [],
+  "KreiraniEventovi": [],
+  "PrijavljeniEventovi": [],
+  "Organizacija": {
+    "PIB": "123456789",
+    "Naziv": "Eventura d.o.o.",
+    "Adresa": "Bulevar Kralja Aleksandra 73",
+    "Opis": "Organizator događaja.",
+    "Logo": "logo.png"
+  },
+  "Korpa": [],
+  "KreiraniResursi": [],
+  "Odobreno": true,
+  "Slika": "link_ili_base64"
+},
+{
+  "Ime": "Petar",
+  "Prezime": "Petrović",
+  "DatumRodjenja": "2000-01-01T00:00:00Z",
+  "Email": "petar@mail.com",
+  "Lozinka": "$2a$10$dummyhashforpetar1234567890",
+  "Pol": "Muško",
+  "Telefon": "0601234567",
+  "Grad": "Kragujevac",
+  "Drzava": "RS",
+  "Role": "DOBAVLJAC",
+  "Balans": 1500,
+  "KupljeneKarte": [],
+  "KreiraniEventovi": [],
+  "PrijavljeniEventovi": [],
+  "Organizacija": null,
+  "Korpa": [],
+  "KreiraniResursi": [],
+  "Odobreno": true,
+  "Slika": "link_ili_base64"
+}]

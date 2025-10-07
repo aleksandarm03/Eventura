@@ -1,0 +1,750 @@
+/* Overview Tab Styles */
+.overviewTab {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.editEventMainContent {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contentBlock {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.contentBlock:hover {
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.12);
+    transform: translateY(-2px);
+}
+
+.blockHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 1.5rem 0 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.blockTitle {
+    font-weight: 700;
+    color: #22223b;
+    margin: 0;
+}
+
+.blockActions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.blockContent {
+    padding: 1.5rem;
+}
+
+.descriptionWithImages {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.descriptionTextContainer {
+    flex: 1;
+}
+
+.descriptionText {
+    line-height: 1.7;
+    color: #4a5568;
+    font-size: 1rem;
+}
+
+.eventDescriptionSection {
+    margin-bottom: 2rem;
+}
+
+.eventDescription {
+    line-height: 1.7;
+    color: #4a5568;
+    font-size: 1rem;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    max-width: 100%;
+}
+
+.eventImagesSection {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 1.5rem;
+}
+
+.sectionHeaderOverviewTab {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.sectionSubtitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #22223b;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.imagesSection {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 1.5rem;
+}
+
+/* Stilovi za prelamanje teksta */
+.overviewTab :global(.MuiTypography-root) {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Specifično za opis događaja */
+.eventDescriptionSection :global(.MuiTypography-body1) {
+    max-width: 100%;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    line-height: 1.7;
+}
+
+.imagesTitle,
+.mapTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #22223b;
+    margin: 0 0 1rem 0;
+    text-align: center;
+    line-height: 1.4;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+.mapSection {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 1.5rem;
+}
+
+.mapPlaceholder {
+    padding: 2rem 1rem;
+    text-align: center;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 2px dashed #e2e8f0;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.detailsGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    /* Uklanjamo maksimalnu visinu i scroll - neka se visina prilagodi sadržaju */
+    /* max-height: 500px; */
+    /* overflow-y: auto; */
+}
+
+/* Dodajemo custom scrollbar za details grid */
+/* .detailsGrid::-webkit-scrollbar {
+    width: 4px;
+}
+
+.detailsGrid::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 2px;
+}
+
+.detailsGrid::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 2px;
+}
+
+.detailsGrid::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+} */
+
+.detailItem {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 1rem;
+    /* Dodajemo flex-shrink da se elementi ne protežu */
+    flex-shrink: 0;
+}
+
+.detailLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.detailIcon {
+    color: #4f46e5;
+    font-size: 1.25rem;
+}
+
+.sidebarCardIcon {
+    width: 20px;
+    height: 20px;
+    color: #4f46e5;
+}
+
+.detailChip {
+    background: #4f46e5;
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+}
+
+.suppliersGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    /* Uklanjamo maksimalnu visinu i scroll - neka se visina prilagodi sadržaju */
+    /* max-height: 120px; */
+    /* overflow-y: auto; */
+    /* padding-right: 4px; */ /* Prostor za scrollbar */
+}
+
+/* Dodajemo custom scrollbar za suppliers grid */
+/* .suppliersGrid::-webkit-scrollbar {
+    width: 4px;
+}
+
+.suppliersGrid::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 2px;
+}
+
+.suppliersGrid::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 2px;
+}
+
+.suppliersGrid::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+} */
+
+.supplierChip {
+    background: rgba(79, 70, 229, 0.1);
+    border-color: rgba(79, 70, 229, 0.3);
+    color: #4f46e5;
+    margin: 0.25rem;
+}
+
+.ticketsGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    /* Uklanjamo maksimalnu visinu i scroll - neka se visina prilagodi sadržaju */
+    /* max-height: 300px; */
+    /* overflow-y: auto; */
+}
+
+/* Dodajemo custom scrollbar za tickets grid */
+/* .ticketsGrid::-webkit-scrollbar {
+    width: 4px;
+}
+
+.ticketsGrid::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 2px;
+}
+
+.ticketsGrid::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 2px;
+}
+
+.ticketsGrid::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+} */
+
+.ticketType {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+    /* Dodajemo flex-shrink da se elementi ne protežu */
+    flex-shrink: 0;
+}
+
+.ticketType:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 16px rgba(79, 70, 229, 0.1);
+}
+
+.ticketHeader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    text-align: center;
+}
+
+.ticketStats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+}
+
+.ticketProgress {
+    height: 8px;
+    border-radius: 4px;
+    background-color: #e5e7eb;
+}
+
+/* Free event info styles */
+.freeEventInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+}
+
+.freeEventCard {
+    background: #f0fdf4;
+    border: 2px solid #10B981;
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.freeEventCard:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+}
+
+.freeEventContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+/* Sidebar */
+.editEventSidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    /* Uklanjamo max-height i scroll, ostavljamo samo sticky pozicioniranje */
+    /* max-height: calc(100vh - 200px); */
+    /* overflow-y: auto; */
+    /* Dodajemo sticky pozicioniranje da sidebar ostane na vrhu */
+    position: sticky;
+    top: 2rem;
+    align-self: flex-start;
+}
+
+.editEventSidebarBlock {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.07);
+    overflow: hidden;
+    /* Uklanjamo min-height jer sada imamo scroll */
+    /* min-height: 632px; */
+}
+
+/* Dodajemo custom scrollbar za sidebar */
+/* .editEventSidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.editEventSidebar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.editEventSidebar::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.editEventSidebar::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+} */
+
+.imagesGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    min-height: 250px;
+}
+
+.mainImageContainer {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mainImageContainer:hover {
+    transform: scale(1.02);
+}
+
+.mainEventImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.imageCounter {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 4px 8px;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+}
+
+.imageItem {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    min-height: 120px;
+}
+
+.eventImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.noImagesPlaceholder {
+    padding: 3rem 1rem;
+    text-align: center;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 2px dashed #e2e8f0;
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.placeholderIcon {
+    color: #cbd5e0;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Map content styles */
+.mapContent {
+    padding: 0;
+    overflow: hidden;
+}
+
+.mapContent .editMapContainer {
+    width: 100%;
+    border-radius: 0;
+}
+
+.mapContent .leafletContainer {
+    width: 100% !important;
+    border-radius: 0;
+}
+
+/* Dodajemo mapContainer klasu za bolje pozicioniranje mape */
+.mapContainer {
+    width: 100%;
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 16px 16px; /* Zaobljeni uglovi na dnu */
+}
+
+.mapContainer .editMapContainer {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0;
+}
+
+.mapContainer .leafletContainer {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0;
+}
+
+/* Osiguravamo da se mapa ne pomera */
+.mapContainer .leaflet-control-container {
+    position: absolute;
+    z-index: 1000;
+}
+
+.mapContainer .leaflet-top,
+.mapContainer .leaflet-bottom {
+    z-index: 1000;
+}
+
+/* Dodajemo CSS za Leaflet kontrole da se ne pomere */
+.mapContainer .leaflet-control-zoom {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    z-index: 1001 !important;
+}
+
+.mapContainer .leaflet-control-attribution {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    z-index: 1001 !important;
+}
+
+/* Osiguravamo da se mapa ne pomera kada se klikne */
+.mapContainer .leaflet-pane {
+    position: absolute !important;
+}
+
+.mapContainer .leaflet-overlay-pane {
+    position: absolute !important;
+}
+
+/* Dodajemo CSS za bolje pozicioniranje mape */
+.mapContainer .leaflet-map-pane {
+    position: absolute !important;
+}
+
+.mapContainer .leaflet-tile-pane {
+    position: absolute !important;
+}
+
+.mapContainer .leaflet-marker-pane {
+    position: absolute !important;
+}
+
+/* Osiguravamo da se mapa ne pomera kada se klikne na markere */
+.mapContainer .leaflet-marker-icon {
+    position: absolute !important;
+}
+
+.mapContainer .leaflet-popup {
+    position: absolute !important;
+    z-index: 1002 !important;
+}
+
+/* Uklanjamo fullWidthMap stilove jer nam više nisu potrebni */
+/* .fullWidthMap {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+} */
+
+/* Responsive dizajn */
+@media (max-width: 1200px) {
+    .overviewTab {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .editEventSidebar {
+        order: -1;
+        /* Uklanjamo sticky pozicioniranje na manjim ekranima */
+        position: static;
+        /* max-height: none; */
+        /* overflow-y: visible; */
+    }
+    
+    /* Uklanjamo fullWidthMap reference */
+    /* .fullWidthMap {
+        grid-column: 1;
+        margin-top: 1.5rem;
+    } */
+}
+
+@media (max-width: 900px) {
+    .overviewTab {
+        gap: 1rem;
+    }
+    
+    .editEventMainContent {
+        gap: 1.5rem;
+    }
+    
+    .descriptionWithImages {
+        gap: 1.5rem;
+    }
+    
+    .imagesSection {
+        padding-top: 1rem;
+    }
+    
+    .mapSection {
+        padding-top: 1rem;
+    }
+    
+    .mapPlaceholder {
+        min-height: 150px;
+        padding: 1.5rem 1rem;
+    }
+    
+    .noImagesPlaceholder {
+        min-height: 200px;
+        padding: 2rem 1rem;
+    }
+    
+    .imagesGrid {
+        min-height: 200px;
+        gap: 0.5rem;
+    }
+    
+    .imageItem {
+        min-height: 100px;
+    }
+    
+    .blockHeader {
+        padding: 1rem 1rem 0 1rem;
+    }
+    
+    .blockContent {
+        padding: 1rem;
+    }
+    
+    /* Responsive dizajn za mapu */
+    .mapContainer {
+        height: 300px; /* Manja visina na manjim ekranima */
+    }
+    
+    .detailsGrid {
+        gap: 1.5rem;
+        /* Na manjim ekranima nema potrebe za scroll jer je sidebar u punoj širini */
+        /* max-height: none; */
+        /* overflow-y: visible; */
+    }
+    
+    .ticketsGrid {
+        gap: 0.75rem;
+        /* Na manjim ekranima nema potrebe za scroll */
+        /* max-height: none; */
+        /* overflow-y: visible; */
+    }
+    
+    .suppliersGrid {
+        /* Na manjim ekranima nema potrebe za scroll */
+        /* max-height: none; */
+        /* overflow-y: visible; */
+        /* padding-right: 0; */
+    }
+    
+    .ticketType {
+        padding: 0.75rem;
+    }
+    
+    .mapContent {
+        padding: 0;
+    }
+    
+    .mapContent .editMapContainer {
+        border-radius: 0;
+    }
+    
+    /* Uklanjamo fullWidthMap reference */
+    /* .fullWidthMap {
+        margin-top: 1rem;
+    } */
+    
+    /* Na manjim ekranima prikaži sve kategorije */
+    .showAllCategoriesButton {
+        display: none;
+    }
+} 
+
+/* Ticket Detail Row */
+.ticketDetailRow {
+  margin: 4px 0;
+  padding: 4px 8px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  border-left: 2px solid #dee2e6;
+}
+
+.ticketDetailRow .MuiTypography-root {
+  font-size: 0.75rem !important;
+  color: #6c757d !important;
+  font-style: italic;
+} 
+
+/* Dodajemo indikator kada ima više sadržaja */
+.detailItem.hasMoreContent {
+    position: relative;
+}
+
+.detailItem.hasMoreContent::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: linear-gradient(transparent, #f8fafc);
+    pointer-events: none;
+    border-radius: 0 0 12px 12px;
+}
+
+/* Dodajemo dugme za prikaz svih kategorija */
+.showAllCategoriesButton {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(79, 70, 229, 0.1);
+    border: 1px solid rgba(79, 70, 229, 0.3);
+    color: #4f46e5;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+}
+
+.showAllCategoriesButton:hover {
+    background: rgba(79, 70, 229, 0.2);
+    border-color: rgba(79, 70, 229, 0.5);
+} 
+
+/* Dodajemo animaciju za smooth prikaz */
+.detailsGrid,
+.ticketsGrid,
+.suppliersGrid {
+    transition: all 0.3s ease;
+}
+
+/* Dodajemo hover efekat za dugmad */
+.showAllCategoriesButton:active {
+    transform: scale(0.98);
+} 

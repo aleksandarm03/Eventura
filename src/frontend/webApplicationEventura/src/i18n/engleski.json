@@ -1,0 +1,1809 @@
+{
+  "legend": {
+    "title": "Legend",
+    "unknown": "Unknown pin",
+    "pinCount": {
+      "one": "pin",
+      "many": "pins"
+    },
+    "colors": "colors",
+    "marker": "marker",
+    "markers": "markers",
+    "in_this_category": "in this category",
+    "color": "Color",
+    "shape": "Shape",
+    "size": "Size",
+    "total": "Total",
+    "different_colors": "different colors"
+  },
+  "map": {
+    "button": "Save map",
+    "marker":"Remove",
+    "title": "Map Editor",
+    "controls": {
+      "Boja": {
+        "title": "Pin Color",
+        "options": {
+          "opt1": "Red",
+          "opt2": "Blue",
+          "opt3": "Green",
+          "opt4": "Orange",
+          "opt5": "Yellow"
+        }
+      },
+      "Oblik": {
+        "title": "Pin Shape",
+        "options": {
+          "opt1": "Default",
+          "opt2": "Circle",
+          "opt3": "Square",
+          "opt4": "Star",
+          "opt5": "Triangle"
+        }
+      },
+      "Veličina": {
+        "title": "Pin Size",
+        "options": {
+          "opt1": "Small",
+          "opt2": "Medium",
+          "opt3": "Large"
+        }
+      },
+      "Text pina": "Pin Text"
+    }
+  },
+  "custom_icons": {
+    "upload": {
+      "title": "Upload custom icon",
+      "button": "Upload"
+    },
+    "form": {
+      "name": "Icon name",
+      "description": "Description",
+      "category": "Category",
+      "choose_file": "Choose image",
+      "preview": "Preview",
+      "public": "Publicly available"
+    },
+    "categories": {
+      "food": "Food",
+      "entertainment": "Entertainment",
+      "transport": "Transport",
+      "custom": "Custom"
+    },
+    "errors": {
+      "invalid_file_type": "Invalid file type. Please select an image.",
+      "file_too_large": "File is too large. Maximum size is 2MB.",
+      "missing_fields": "Please fill in all required fields.",
+      "upload_failed": "Upload failed"
+    },
+    "library": {
+      "title": "Icon library",
+      "upload_new": "Upload new icon",
+      "filter_by_category": "Filter by category",
+      "all_categories": "All categories",
+      "no_icons_found": "No icons found",
+      "tabs": {
+        "all": "All icons",
+        "my_icons": "My icons"
+      },
+      "my_icons": "My icons",
+      "add_new_icon": "Add new icon",
+      "delete_confirm": "Are you sure you want to delete this icon?",
+      "login_required": "Login required to delete icons.",
+      "delete_error": "Error deleting icon:",
+      "categories": {
+        "all": "All categories",
+        "Audio": "Audio",
+        "Osvetljenje": "Lighting",
+        "Ketering": "Catering",
+        "Oprema": "Equipment",
+        "Foto/Video": "Photo/Video",
+        "Zabava": "Entertainment",
+        "Obezbeđenje": "Security",
+        "Smeštaj": "Accommodation",
+        "Drugo": "Other"
+      }
+    },
+    "usage": "usage",
+    "start_point": "Start Point",
+    "current_point": "Current Point",
+    "point_number": "Point {{number}}",
+    "right_click_undo": "Right click to undo",
+    "delete_boundary": "Delete Boundary"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "loading": "Loading...",
+    "uploading": "Uploading...",
+    "save": "Save"
+  },
+  "upcoming_events": {
+    "period_options": {
+      "7_days": "7 days",
+      "15_days": "15 days",
+      "month": "Month",
+      "select_all": "Select all"
+    },
+    "filters": {
+      "search_placeholder": "Search events...",
+      "events_found": "Events found: {count}",
+      "no_events": "No events for selected filters.",
+      "select_event_day": "Select event day:",
+      "select_event_day_placeholder": "Select event day",
+      "clear_all": "Clear all filters",
+      "title": "Filters",
+      "city": "City:",
+      "event_date": "Event date:",
+      "no_options": "No options"
+    },
+    "event_card": {
+      "no_title": "No title",
+      "location_na": "N/A",
+      "date_na": "N/A",
+      "apply": "Apply",
+      "applying": "Applying...",
+      "applied": "Applied"
+    },
+    "loading": "Loading...",
+    "resource_selection": {
+      "select_cities": "Select cities",
+      "resource_category": "Resource category:",
+      "select_resources": "Select resources",
+      "no_resource_types": "No resource types available",
+      "select_resources_title": "Select resources for reservation",
+      "select_at_least_one": "Select at least one resource!",
+      "no_available_resources": "No available resources.",
+      "already_applied": "(already applied)",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "reserving": "Reserving..."
+    },
+    "errors": {
+      "parse_filters": "Error parsing filters",
+      "load_filters": "Error loading filters",
+      "load_all_events": "Error loading all events",
+      "load_events": "Error loading events",
+      "fetch_user_resources": "Error in fetchUserResources",
+      "fetch_updated_event": "Error fetching updated event",
+      "fetch_user": "Error fetching user",
+      "update_resource": "Error updating resource",
+      "resource_reservation": "Error reserving resource",
+      "apply_event": "Error applying to event",
+      "apply_event_day": "Error applying to event day",
+      "apply_event_days": "Error applying to event days"
+    },
+    "success": {
+      "event_applied": "Successfully applied to event!"
+    }
+  },
+  "contact": {
+    "title": "Contact us",
+    "quote": "Every connection starts with a conversation. Reach out and let's create something amazing together.",
+    "info": {
+      "team": "Team information",
+      "pib": "PIB",
+      "phone": "Phone number",
+      "email": "Email",
+      "address": "Address"
+    },
+    "rating": {
+      "title": "Rate us",
+      "desc": "Your opinion is very important. What is your rating for our service?",
+      "not_satisfied": "Not satisfied",
+      "meh": "Meh",
+      "satisfied": "Satisfied",
+      "login_required": "Please login to rate our service",
+      "login_button": "Login",
+      "cancel_button": "Cancel",
+      "thanks": "Thank you for your rating!",
+      "reset_button": "Change my rating",
+      "resetting": "Changing...",
+      "loading": "Rating...",
+      
+      "ratings": "ratings",
+      "average": "Average rating"
+    },
+    "form": {
+      "title": "Send us message",
+      "desc": "Do you have any questions? Fill the form below and we will answer as soon as possible!",
+      "name": "Name",
+      "lastname": "Last name",
+      "email": "Email address",
+      "message": "Your message",
+      "submit": "Send message",
+      "sending": "Sending...",
+      "validation_error": "Please fill in all form fields.",
+      "email_validation_error": "Please enter a valid email address.",
+      "success_message": "Message sent successfully! We will respond to you as soon as possible.",
+      "error_message": "An error occurred while sending the message. Please try again.",
+      "placeholders": {
+        "name": "Type your name...",
+        "lastname": "Type your last name...",
+        "message": "Write your message here..."
+      }
+    }
+  },
+  "cta": {
+    "title": "Ready to Bring Your Event to Life?",
+    "subtitle": "Let’s make it happen — our team is here to support you every step of the way.",
+    "lets_talk": "Let’s Talk",
+    "call_now": "Call Now",
+    "features": {
+      "support": "24/7 Support",
+      "replies": "Fast & Friendly Replies",
+      "guidance": "Personalized Guidance"
+    }
+  },
+  "footer": {
+        "whats_next": "What’s Next?",
+        "invitation": "Let’s Create an Unforgettable Event Together!",
+        "create_event": "Create Event",
+        "contact_us": "Contact Us",
+        "rights": "All rights reserved."
+    },
+
+    "hero": {
+        "title": "Plan and Manage Events with Ease",
+        "subtitle": "Eventura gives you all the tools to create, organize, and promote your events—effortlessly.",
+        "create_event": "Create an Event",
+        "explore_features": "Explore Features",
+        "image_alt": "People enjoying an event"
+    },
+
+    "how_it_works": {
+        "title": "How Does Eventura Work?",
+        "subtitle": "Four simple steps to successful event management",
+        "steps": {
+            "1": {
+            "title": "Create Your Event",
+            "desc": "Easily set up your event by adding essential details in just a few steps."
+            },
+            "2": {
+            "title": "Find Reliable Vendors",
+            "desc": "Discover and connect with trusted suppliers tailored to your event needs."
+            },
+            "3": {
+            "title": "Promote",
+            "desc": "Reach your audience instantly through our built-in distribution."
+            },
+            "4": {
+            "title": "Sell Tickets",
+            "desc": "Manage ticket sales and guest access with our seamless system."
+            }
+        }
+    },
+
+    "navbar": {
+        "home": "Home",
+        "about": "About",
+        "create": "Create",
+        "event": "Event",
+        "resource": "Resource",
+        "contact": "Contact",
+        "sign_in": "Sign In",
+        "login_required": "Login to access",
+        "myProfile": "My Profile",
+        "logout": "Logout",
+        "logoutConfirm": {
+            "title": "Logout Confirmation",
+            "message": "Are you sure you want to logout?",
+            "cancel": "Cancel",
+            "confirm": "Logout"
+        }
+    },
+
+    "testimonials": {
+        "title": "What Our Users Are Saying",
+        "subtitle": "Experiences from our satisfied clients",
+        "entries": [
+            {
+            "id": 1,
+            "name": "Ana Petrović",
+            "role": "TechMeetup Organizer",
+            "content": "Eventura has saved me 10 hours a week on event planning! Now I manage everything directly on the platform.",
+            "rating": 5
+            },
+            {
+            "id": 2,
+            "name": "Marko Nikolić",
+            "role": "CEO, Startup Week",
+            "content": "The best event platform in the region. Ticket buyers love how simple and intuitive it is.",
+            "rating": 4.5
+            },
+            {
+            "id": 3,
+            "name": "Jovana Ilić",
+            "role": "Event Manager",
+            "content": "I rely on Eventura for all my conferences. The automation and vendor discovery features are amazing!",
+            "rating": 5
+            }
+        ]
+    },
+    "platform_highlights": {
+        "title": "Platform Highlights",
+        "stats": {
+            "attendees": "Attendees",
+            "events": "Events",
+            "cities": "Cities"
+        }
+    },
+    "email_verification": {
+        "loading": {
+            "title": "Verification in Progress",
+            "message": "Please wait while we verify your email address..."
+        },
+        "success": {
+            "title": "Email Verified",
+            "organizer_supplier_message": "Your email has been successfully verified. You can now log in to the system.",
+            "user_message": "Your email has been successfully verified. You can now log in through the mobile app.",
+            "default_message": "Your email has been successfully verified.",
+            "login_button": "Log In"
+        },
+        "error": {
+            "title": "Verification Error",
+            "no_token": "Verification token not found.",
+            "verification_error": "An error occurred while verifying your email address.",
+            "login_button": "Back to Login"
+        }
+    },
+    "forgot_password": {
+        "link_text": "Forgot password",
+        "title": "Password recovery",
+        "description": "Enter your email address so we can send you password recovery instructions.",
+        "email_label": "Email address",
+        "email_placeholder": "your@email.com",
+        "submit_button": "Send instructions",
+        "submitting": "Sending...",
+        "back_to_login": "Back to login",
+        "success_message": "Email with password recovery instructions has been sent to your email address. Please check your inbox and click the link in the email.",
+        "error_message": "Error sending email. Please try again.",
+        "email_required": "Please enter email address."
+    },
+    "reset_password": {
+        "title": "Set new password",
+        "description": "Enter your email address and new password.",
+        "email_label": "Email address",
+        "email_placeholder": "your@email.com",
+        "new_password_label": "New password",
+        "new_password_placeholder": "Enter new password",
+        "confirm_password_label": "Confirm new password",
+        "confirm_password_placeholder": "Confirm new password",
+        "submit_button": "Change password",
+        "submitting": "Changing password...",
+        "success_message": "Password successfully changed!",
+        "error": {
+            "title": "Error",
+            "no_token": "Missing password recovery token. Please request a new link.",
+            "email_required": "Please enter email address.",
+            "fields_required": "Please fill in all fields.",
+            "passwords_dont_match": "Passwords do not match.",
+            "password_too_short": "Password must be at least 6 characters long.",
+            "email_not_found": "Email address not found in the system.",
+            "invalid_token": "Password recovery link is invalid or expired. Please request a new link.",
+            "reset_failed": "Error changing password. Please try again."
+        },
+        "request_new_link": "Request new link",
+        "checking_token": "Checking your password recovery link..."
+    },
+    "change_email": {
+        "title": "Change email address",
+        "button_text": "Change email",
+        "warning": {
+            "title": "⚠️ Important notice",
+            "message": "After you confirm the email change, we will send you a warning to your current email address with a link to revert to the old address if you did not initiate this change."
+        },
+        "new_email_label": "New email address:",
+        "new_email_placeholder": "new@email.com",
+        "back_button": "Back",
+        "submit_button": "Send request",
+        "submitting": "Sending request...",
+        "success_message": "We have sent a confirmation to your CURRENT email address. Check your inbox and click the link to confirm the change.",
+        "error_message": "Error sending email change request.",
+        "next_steps": {
+            "title": "📧 What's next?",
+            "steps": [
+                "Check your current email address for the confirmation link",
+                "Click the link in the email to confirm the change",
+                "After confirmation, you will receive a warning on the old address with an option to revert"
+            ]
+        }
+    },
+
+
+        "login": {
+            "subtitle": "Platform for event organization",
+            "welcome": "Welcome",
+            "instructions": "Log in or create a new account",
+            "login": "Login",
+            "register": "Register",
+            "email": "Email",
+            "emailPlaceholder": "your@email.com",
+            "password": "Password",
+            "againPassword": "Confirm password",
+            "loginButton": "Log In",
+            "userType": "User Type",
+            "organizer": "Event Organizer",
+            "supplier": "Supplier",
+            "supplierType": "Supplier Type",
+            "individual": "Individual",
+            "organization": "Organization",
+            "fullName": "Full Name",
+            "companyName": "Company Name",
+            "companyNamePlaceholder": "Company name",
+            "createAccount": "Create Account",
+            "loggingIn": "Logging in...",
+            "creatingAccount": "Creating account...",
+            "organizerType": "Organizer Type",
+            "forgotPassword": "Forgot password",
+            "success": {
+                "verificationEmailSent": "Verification email has been sent to your email address. Please check your inbox and click the verification link."
+            },
+            "errors": {
+                "invalidCredentials": "Wrong email or password",
+                "serverError": "Server error",
+                "connectionError": "Connection error",
+                "emptyFields": "Please fill in all fields",
+                "passwordMismatch": "Passwords do not match",
+                "validationError": "Data validation error",
+                "jmbgRequired": "JMBG is required for individuals"
+            },
+            "passwordValidation": {
+                "enterPassword": "Enter password",
+                "minLength": "Password must be at least 8 characters long",
+                "uppercase": "Password must contain at least one uppercase letter",
+                "lowercase": "Password must contain at least one lowercase letter",
+                "number": "Password must contain at least one number",
+                "specialChar": "Password must contain at least one special character (!@#$%^&*)",
+                "jmbgRequired": "JMBG is required for individuals"
+            },
+            "phone": "Phone",
+            "passwordStrength": {
+                "title": "Password strength:",
+                "strength": {
+                    "none": "Undefined",
+                    "weak": "Weak",
+                    "medium": "Medium",
+                    "good": "Good",
+                    "excellent": "Excellent"
+                },
+                "score": "Score:",
+                "requirements": {
+                    "title": "Password requirements:",
+                    "minLength": "Minimum 8 characters",
+                    "uppercase": "Uppercase letter (A-Z)",
+                    "lowercase": "Lowercase letter (a-z)",
+                    "number": "Number (0-9)",
+                    "specialChar": "Special character (!@#$%^&*)",
+                    "noSpaces": "No spaces",
+                    "noConsecutive": "No repeating characters",
+                    "noCommonPatterns": "No common patterns"
+                },
+                "messages": {
+                    "addRequirements": "Add:",
+                    "excellentPassword": "Excellent password!",
+                    "requirements": {
+                        "minLength": "minimum 8 characters",
+                        "uppercase": "uppercase letter",
+                        "lowercase": "lowercase letter",
+                        "number": "number",
+                        "specialChar": "special character",
+                        "noSpaces": "no spaces",
+                        "noConsecutive": "no repeating characters",
+                        "noCommonPatterns": "no common patterns"
+                    }
+                }
+            },
+            "phoneValidation": {
+                "enterPhone": "Enter phone number",
+                "validInternational": "Valid international format",
+                "validSerbian": "Valid Serbian format",
+                "convertibleToInternational": "Can be converted to international format",
+                "invalidFormat": "Invalid phone number format"
+            },
+            "jmbgValidation": {
+                "enterJmbg": "Enter JMBG",
+                "mustBe13Digits": "JMBG must have exactly 13 digits",
+                "onlyDigits": "JMBG can only contain digits",
+                "validJmbg": "Valid JMBG"
+            }
+        },
+
+
+    "about": {
+    "title": "About Eventura",
+    "subtitle": "Your gateway to unforgettable events",
+    "what_is": {
+      "title": "What is Eventura?",
+      "desc": "Eventura is an all-in-one platform designed to streamline the organization of decentralized events by seamlessly bringing together organizers, suppliers, and attendees within a single, connected ecosystem."
+    },
+    "roles": {
+      "title": "User Roles",
+      "organizers": {
+        "title": "Organizers",
+        "items": [
+          "Plan events",
+          "Manage resources",
+          "Coordinate with suppliers"
+        ]
+      },
+      "suppliers": {
+        "title": "Suppliers",
+        "items": [
+          "Provide resources",
+          "Manage availability",
+          "Communicate with organizers"
+        ]
+      },
+      "attendees": {
+        "title": "Attendees",
+        "items": [
+          "Buy tickets",
+          "Check-in to events",
+          "Get real-time updates"
+        ]
+      }
+    },
+    "features": {
+      "title": "Our Features",
+      "web": {
+        "title": "Web Application",
+        "items": [
+          "Create event",
+          "Resource management",
+          "Interactive calendar view",
+          "Real-time communication tools"
+        ]
+      },
+      "mobile": {
+        "title": "Mobile Application",
+        "items": [
+          "Quick ticket purchasing",
+          "Check-in system",
+          "Personalized notifications",
+          "Event schedule viewer"
+        ]
+      }
+    },
+    "how_it_works": {
+      "title": "How does it work?",
+      "desc": "Organizers use the web application to create event listings, manage schedules, and assign resources. Suppliers can register and list their offerings - such as venues, equipment, or catering - while attendees use the mobile app to buy tickets, check in, and stay updated with real-time notifications."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "desc": "To eliminate chaos from event planning and empower users with simple, yet powerful tools. We believe that technology should enhance human connection - not complicate it."
+    },
+    "vision": {
+      "title": "Our Vision",
+      "desc": "We envision Eventura as the go-to ecosystem for any event - from local meetups to international festivals. By decentralizing resources and centralizing control, we aim to make event coordination more inclusive, flexible, and scalable for everyone involved."
+    },
+    "team": {
+      "title": "Meet the Team",
+      "desc": "Eventura is crafted by a small but passionate group of young developers and designers driven by innovation and real-world impact."
+    },
+    "cta": {
+      "title": "Ready to transform your events?",
+      "organizer_btn": "Join as Organizer",
+      "supplier_btn": "Become a Supplier",
+      "download_btn": "Download app"
+    }
+  },
+
+    "profile": {
+      "name": "Nikola Mitrović",
+      "company": "Audio/Video equipment",
+      "editProfile": "Edit profile",
+      "email": "Email",
+      "profile_image": "Profile image"
+    },
+    "sectionTitles": {
+      "upcomingEvents": "Upcoming Events",
+      "myResources": "My Resources"
+    },
+    "filter": {
+      "7days": "7 days",
+      "15days": "15 days",
+      "30days": "30 days",
+      "all": "All"
+    },
+    "event": {
+      "title": "Summer Music Festival",
+      "category": "Music",
+      "status": "Active",
+      "date": "21/06/2025 at 19:00",
+      "location": "Kalemegdan",
+      "organizer": "Organizer: Marko Jovanović",
+      "apply": "Apply"
+    },
+    "resources": {
+      "add": "Add resources",
+      "audio": {
+        "title": "Professional audio equipment",
+        "type": "Audio/Video",
+        "period": "Period: 15.06 - 30.07.",
+        "status": "Available"
+      },
+      "catering": {
+        "title": "Catering services",
+        "type": "Food and drinks",
+        "period": "Period: 20.06 - 22.06.",
+        "status": "Reserved"
+      },
+      "edit": "Edit"
+    },
+    "organizer_dashboard": {
+      "profile": {
+      "role": "Event Organizer",
+      "edit_button": "Edit profile"
+      },
+      "stats": {
+        "total_events": "Total events",
+        "total_attendees": "Total attendees",
+        "total_revenue": "Revenue"
+      },
+      "events": {
+        "title": "My events",
+        "add_button": "Add event",
+        "none": "No events.",
+        "edit_button": "Edit",
+        "attendees_label": "attendees",
+        "drafts": "Drafts",
+        "upcoming": "Upcoming events",
+        "active": "Active events",
+        "finished": "Finished events",
+        "status": {
+          "draft": "Draft",
+          "upcoming": "Upcoming",
+          "active": "Active",
+          "finished": "Finished"
+        },
+        "no_events_message": "Click on a Add Event button to create your first event!"
+      },
+      "login_error": "You are not singed in.",
+      "userId_error": "Cannot find user ID.",
+      "loading_data_error": "Error loading data.",
+      "loading": "Loading...",
+      "filters": {
+        "filter": "Filters",
+        "reset": "Reset",
+        "event-status": {
+          "status": "Event status",
+          "all": "All",
+          "draft": "Drafts",
+          "upcoming": "Upcoming",
+          "active": "Active",
+          "finished": "Finished"
+        },
+        "start-date": "Start date",
+        "end-date": "End date",
+        "city": "City",
+        "input-city": "Enter city...",
+        "date-error": "The start date cannot be before the end date",
+        "no-events-with-filters": "There are no events matching the specified filters. Try changing your search criteria."
+      }
+    },
+    "supplier-categories": {
+      "audio": "Audio",
+      "lighting": "Lighting",
+      "catering": "Catering",
+      "equipment": "Equipment",
+      "photo_video": "Photo/Video",
+      "entertainment": "Entertainment",
+      "security": "Security",
+      "accommodation": "Accommodation",
+      "other": "Other"
+    },
+    "event_category": {
+      "concert": "Concert",
+      "festival": "Festival",
+      "sports": "Sports",
+      "educational": "Educational",
+      "job": "Business",
+      "exhibition-or-artistic": "Exhibition and artistic performance",
+      "gaming": "Gaming and e-sport",
+      "other": "Other"
+    },
+    "create_event": {
+      "max-length-text": "You have reached the maximum number of characters for this field",
+      "form": {
+        "steps": {
+          "basic_info": "Basic information",
+          "details": "Details",
+          "tickets": "Tickets",
+          "overview": "Overview"
+        },
+        "exit-dialog": {
+          "header": "Unsaved Changes",
+          "message": "You have unsaved changes. Are you sure you want to leave this page?",
+          "no-revert":"Changes cannot be reverted.",
+          "stay": "Stay",
+          "leave": "Leave"
+        },
+        "create_event_txt": "Create a new event",
+        "back_btn": "Back",
+        "next_btn": "Next",
+        "success_title": "Event successfully created",
+        "ok_btn": "OK",
+        "basic_information": {
+          "event_name": "Event name",
+          "category": "Event category",
+          "description": "Event description",
+          "supplier_category": "Suppliers category",
+          "event_photos": "Event photos",
+          "select_photos_btn": "Select photos",
+          "event_category": {
+            "concert": "Concert",
+            "festival": "Festival",
+            "sports": "Sports",
+            "educational": "Educational",
+            "job": "Business",
+            "exhibition-or-artistic": "Exhibition and artistic performance",
+            "gaming": "Gaming and e-sport",
+            "other": "Other"
+          },
+          "suppliers": {
+            "audio": "Audio",
+            "lighting": "Lighting",
+            "catering": "Catering",
+            "equipment": "Equipment",
+            "photo_video": "Photo/Video",
+            "entertainment": "Entertainment/Music",
+            "security": "Security",
+            "accommodation": "Accommodation"
+          }
+        },
+        "details": {
+          "start_date": "Start date",
+          "end_date": "End date",
+          "select-start-date": "First select start date",
+          "start_time": "Start time",
+          "location": {
+          "select-city": "Enter city",
+          "helper-text": "Enter city and select from suggestions",
+          "input-address-or-location": "Enter address or location in",
+          "first-city": "First enter city",
+          "helper-text-input-address-or-map": "Enter address and select from recommendation or double-click on a map.",
+          "helper-text-disabled-input": "Input disabled until you enter city.",
+          "input-address-or-map": "Double-click on a map to set exact location for the event.",
+          "double-click-hint": "Double click on map to place pin",
+          "selected-address": "Selected address",
+          "searching-address": "Searching address..."
+        },
+        "max_attendees": "Maximum number of attendees",
+        "free-event": "Ticket will not be sold for this event"
+        },
+        "tickets": {
+          "active": "Active",
+          "inactive": "Inactive",
+          "ticket_types": {
+            "free": "FREE",
+            "regular": "REGULAR",
+            "vip": "VIP"
+          },
+          "types_of_tickets": "Ticket types",
+          "quantity": "Quantity",
+          "price": "Price (RSD)",
+          "single_day_ticket": "One day ticket",
+          "bundle-ticket": "BUNDLE ticket (all event days)",
+          "daily-tickets": "Daily tickets",
+          "apply-to-all": "This price and quantity will apply to all event days:",
+          "day": "Day",
+          "custom_ticket_type": "Custom Ticket Type",
+          "custom_type": "Custom Type",
+          "ticket_name": "Ticket Name",
+          "enter_ticket_name": "Enter ticket name...",
+          "custom_name_error": "Name cannot be BESPLATNA, FREE, REGULAR or VIP",
+          "custom_info_message": "If you want to create multiple different ticket types, you can do so through the event editing page",
+          "snackbar": {
+            "main-msg": "There are form errors. Click the icon above for details.",
+            "header": "Errors in form:",
+            "enter-data": "Enter valid data for",
+            "type": "type",
+            "free": "FREE",
+            "regular": "REGULAR",
+            "vip": "VIP"
+          }
+        },
+        "overview": {
+          "ticket_types": {
+            "free": "FREE",
+            "regular": "REGULAR",
+            "vip": "VIP"
+          },
+          "grouped_fields": {
+            "event_name": "Event name",
+            "event_desc": "Event description",
+            "event_category": "Event category",
+            "supplier_category": "Suppliers category"
+          },
+          "details": {
+            "start_date": "Start date",
+            "end_date": "End date",
+            "start_time": "Start time",
+            "location": {
+              "city": "City",
+              "address": "Address"
+            },
+            "max_attendees": "Max number of attendees"
+          },
+          "unlimited": "Unlimited",
+          "free-event": "Ticket will not be sold for this event",
+          "no-tickets": "No tickets",
+          "event_overview": "Event overview",
+          "basic_info": "Event basic information",
+          "event_details": "Event details",
+          "event_tickets": "Event tickets",
+          "event_photos": "Event photos",
+          "image_upload": {
+            "invalid_format": "The following files are not in supported image format",
+            "file_too_large": "The following files are too large (maximum 10MB)",
+            "supported_formats": "Supported formats",
+            "banner_warning": "Click on the star to select an image to be the banner",
+            "remove_banner": "Remove as banner image",
+            "set_banner": "Set as banner image",
+            "remove_image": "Remove image",
+            "max-size": "Maximum picture size"
+          },
+          "back_btn": "Back",
+          "create_event_btn": "Create an event",
+          "bundle-ticket": "BUNDLE ticket (all event days)",
+          "daily-tickets": "Daily tickets",
+          "day": "Day",
+          "qty": "qty"
+        },
+        "error_list": {
+          "name_required": "Event name is required.",
+          "category_required": "Event category is required.",
+          "desc_required": "Event description is required.",
+          "start_date_required": "Event start date is required",
+          "start_date_past_error": "Event start date cannot be in the past.",
+          "end_date_required": "Event end date is required.",
+          "end_date_before_start_date_error": "Event end date cannot be before the event start date.",
+          "time_required": "Event start time is required.",
+          "time_past_error": "Event start time cannot be in the past.",
+          "city_required": "City is required.",
+          "location_required": "Event location is required.",
+          "capacity_positive": "Event capacity must be positive number.",
+          "ticket_type_required": "You must create at least 1 ticket type.",
+          "event_succesfully_created": "Event successfully created."
+        }
+      }
+    },
+    "alert_error_msg":{
+      "navbar_access": {
+        "overall_denied_access": "Please log in to access this page.",
+        "organizer_denied_access": "This page is only available to organizers.",
+        "supplier_denied_access": "This page is only available to suppliers."
+      }
+    },
+    "auth": {
+      "login_required": "Please log in to access this page"
+    },
+    "notFound": {
+      "title": "Page Not Found",
+      "message": "The page you are looking for does not exist or is not available.",
+      "access_denied": "You don't have access to this page. Please log in with the appropriate role.",
+      "goHome": "Go to Home",
+      "goBack": "Go Back"
+    },
+    "basicForm": {
+    "title": "Edit Profile",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "phone": "Phone",
+    "city": "City",
+    "cityPlaceholder": "Enter city...",
+    "birthDate": "Birth Date (dd.mm.yyyy)",
+    "gender": "Gender",
+    "selectGender": "Select gender",
+    "male": "Male",
+    "female": "Female",
+    "other": "Other",
+    "changeProfileImage": "Change profile image",
+    "removeProfileImage": "Remove profile photo",
+    "removeLogo": "Remove company logo",
+    "save": "Save",
+    "nextStep": "Next Step",
+    "back": "Back",
+    "loading": "Loading...",
+    "success": "Data saved successfully!",
+    "error": "An error occurred while updating data.",
+    "loadingError": "An error occurred while loading data.",
+    "fetchError": "Error fetching user data",
+    "noUserId": "No user ID found.",
+    "updateError": "Error updating data",
+    "uploadError": "Error uploading image.",
+    "phoneError": "Phone number is not valid for the selected country!",
+    "removeImageConfirm": "Are you sure you want to remove the profile photo?",
+    "removeLogoConfirm": "Are you sure you want to remove the company logo?",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "close": "Close",
+    "submit": "Submit",
+    "update": "Update",
+    "remove": "Remove",
+    "add": "Add",
+    "create": "Create",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "download": "Download",
+    "upload": "Upload",
+    "view": "View",
+    "details": "Details",
+    "settings": "Settings",
+    "profile": "Profile",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register",
+    "sendingRequest": "Sending request...",
+    "requestDeactivation": "Request account deactivation",
+    "deactivationNote": "Email with deactivation link will be sent to your email address.",
+    "deactivationConfirm": "Are you sure you want to send a request for account deactivation? Email with deactivation link will be sent to your email address.",
+    "deactivationEmailSent": "Email for account deactivation has been sent to your email address. Check your inbox.",
+    "unknown": "Unknown",
+    "profileUpdatedSuccess": "Profile successfully updated! 🎉",
+    "imageUpdatedSuccess": "Profile image successfully updated! 📸",
+    "dateFormat": "dd.MM.yyyy",
+    "datePlaceholder": "dd.mm.yyyy",
+    "deactivationDialogTitle": "Account Deactivation",
+    "deactivationDialogMessage": "Are you sure you want to send a request for account deactivation? Email with deactivation link will be sent to your email address.",
+    "deactivationDialogWarning": "This action cannot be undone after email confirmation."
+  },
+  "supplierForm": {
+    "companyData": "Company Information",
+    "companyName": "Company Name",
+    "pib": "Tax ID",
+    "companyAddress": "Company Address",
+    "companyDescription": "Company Description",
+    "companyDescriptionPlaceholder": "Enter your company description...",
+    "selectCompanyLogo": "Select company logo"
+  },
+  "changePassword": {
+    "title": "Change Password",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm New Password",
+    "currentPasswordPlaceholder": "Enter current password",
+    "newPasswordPlaceholder": "Enter new password",
+    "confirmPasswordPlaceholder": "Confirm new password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "changePassword": "Change Password",
+    "changingPassword": "Changing password...",
+    "back": "Back",
+    "passwordRequirements": "Password requirements",
+    "minLength": "Minimum 8 characters",
+    "recommended": "Recommended: uppercase and lowercase letters, numbers and special characters",
+    "allFieldsRequired": "All fields are required",
+    "passwordsDontMatch": "New password and password confirmation do not match",
+    "passwordTooShort": "New password must have at least 8 characters",
+    "passwordChangedSuccess": "Password changed successfully!",
+    "passwordsDontMatchError": "Passwords do not match"
+  },
+  "deactivateAccount": {
+    "invalidLink": "Invalid deactivation link. Token is required.",
+    "invalidLinkTitle": "Invalid link",
+    "invalidLinkMessage": "The account deactivation link is invalid or has expired.",
+    "returnHome": "Return to home",
+    "deactivationError": "Error deactivating account.",
+    "deactivationErrorRetry": "Error deactivating account. Please try again.",
+    "accountDeactivated": "Account successfully deactivated",
+    "accountDeactivatedMessage": "Your account has been successfully deactivated. All your data has been deleted.",
+    "redirectingToLogin": "Redirecting to login page...",
+    "deactivateAccountTitle": "Account deactivation",
+    "deactivateConfirmMessage": "Are you sure you want to deactivate your account?",
+    "warning": "Warning:",
+    "warningMessage": "This action is permanent and cannot be undone. After deactivation, all your data will be deleted.",
+    "deactivateButton": "Yes, deactivate account",
+    "deactivating": "Deactivating...",
+    "cancel": "Cancel"
+  },
+  "edit-event": {
+    "disabled-ticket-promo-tab": "This tab is disabled because you have created a free event",
+    "free-event": "Free event",
+    "no-paying-tickets": "Tickets are not selling",
+    "publish": "Publish",
+     "publish-text": "Publish event",
+     "hide": "Hide",
+     "hide-text": "Hide event",
+     "event-finished-no-publish": "Event is finished and cannot be published/hidden",
+    "not-found": "Event not found",
+     "ticket-selling": {
+      "text": "Ticket sales",
+      "sold": "sold"
+    },
+     "capacity": {
+        "capacity": "Capacity",
+        "max_attendees": "Maximum attendees"
+     },
+     "suppliers": {
+        "suppliers": "Suppliers",
+        "active_partners": "Active partners"
+     },
+     "status": {
+        "active": "Active",
+        "draft": "Draft",
+        "incoming": "Incoming",
+        "finished": "Finished"
+     },
+     "navbar": {
+        "overview": "OVERVIEW",
+        "basic-info": "BASIC INFORMATION",
+        "suppliers": "SUPPLIERS",
+        "tickets/promo": "TICKETS/PROMO",
+        "notifications": "NOTIFICATIONS",
+        "analitics": "ANALITCS"
+     },
+     "overview": {
+        "loading": "Loading...",
+        "event-about": "Event description",
+        "event-pictures": {
+            "header": "Event photos",
+            "no-pictures": "Currently pictures are not available.",
+            "edit-picture-modal": {
+              "snackbar-messages": {
+                "big-files": "Files are too big (maximum 10MB)",
+                "existing-pictures": "Pictures already exist",
+                "succesfull-edit": "Pictures successfully updated",
+                "convert-error": "Error while converting file",
+                "edit-error": "Error while updating pictures",
+                "no-banner-selected": "You must select at least one image to be a banner",
+                "invalid-format": "The following files are not in supported image format (JPG, PNG, GIF, TIFF, PSD, SVG)"
+              },
+              "edit-button": "Manage pictures",
+              "handle-pictures": "Manage event pictures",
+              "save": "Save",
+              "saving": "Saving...",
+              "cancel": "Cancel",
+              "add_picture": "Add pictures",
+              "stars-max-size-text": "Click on a star to set picture as banner, Maximum file size: 10MB",
+              "remove-banner": "Remove as banner",
+              "set-banner": "Set as banner",
+              "remove-picture": "Remove picture",
+              "banner": "Banner",
+              "scaled": "Scaled",
+              "original": "Original",
+              "no-banner-warning": "You must select at least one image to be a banner image, at picture click on a star to make a banner",
+              "supported-formats": "Supported formats"
+            }
+        },
+        "event-location": {
+            "header": "Event location",
+            "edit-map": "Edit map",
+            "map-section": {
+              "map-loading": "Map loading...",
+              "no-map": "Currently map not available.",
+              "location": "Location",
+              "city": "City",
+              "address": "Address"
+            }
+        },
+        "event-details": {
+          "show-all": "Show all",
+          "show-all-types": "Show all types",
+          "show-less": "Show less",
+          "main-header": "Event details",
+          "event-categories": {
+              "header": "EVENT CATEGORY",
+              "categories": {
+                "concert": "Concert",
+                "festival": "Festival",
+                "sports": "Sports",
+                "educational": "Educational",
+                "job": "Business",
+                "exhibition-or-artistic": "Exhibition and artistic performance",
+                "gaming": "Gaming and e-sport",
+                "other": "Other"
+              }
+          },
+          "suppliers-categories": {
+              "header": "SUPPLIERS CATEGORY",
+              "categories": "TREBA DODATI SVE KATEGORIJE PA DA SE BIRA ODGOVARAJUCA"
+          },
+          "ticket-types": {
+            "loading-data": "Loading selling data...",
+             "header": "TICKET TYPES",
+             "types": {
+                "free": "FREE"
+             },
+             "sold": "Sold"
+          },
+          "free-event": {
+            "header": "Free event",
+            "text": "This event is free and does not require buying tickets"
+          }
+        }
+     },
+     "basic-information": {
+      "max-text-input": "You have reached the maximum number of characters for this field",
+      "attention-date-change": "Beware, any date change will remove suppliers from the event and you will have to add them again",
+      "changing-date": "Date change warning",
+      "warning-text-1": "You have changed event dates",
+      "warning-text-2": "which may delete existing data about individual days",
+      "warning-text-3": "(names, descriptions, times) because the day dates no longer match.",
+      "cancel-change": "Cancel change",
+      "confirm-change": "Confirm change",
+      "loading": "Loading...",
+        "snackbar-messages": {
+          "succesfull-save": "Data successfully saved!",
+          "update-error": "Error while updating event",
+          "no-update": "No updates made"
+        },
+        "main-header": "Basic information",
+        "header-desc": "Edit basic information about your event",
+        "edit-button": {
+            "edit": "Edit",
+            "save": "Save",
+            "saving": "Saving...",
+            "cancel": "Cancel"
+        },
+        "event-info": {
+          "no-input": "No input",
+          "main-header": "Event details",
+          "event-name": "EVENT NAME",
+          "event-name-placeholder": "Type event name",
+          "event-desc": "EVENT DESCRIPTION",
+          "event-desc-placeholder": "Type event description",
+          "event-start-date": "START DATE",
+          "event-end-date": "END DATE",
+          "event-start-time": "START TIME",
+          "event-days": {
+            "main-header": "Event days",
+            "days": "days",
+            "each-day": {
+                "day": "Day",
+                "day-name": "DAY NAME",
+                "day-name-placeholder": "Type day name",
+                "day-desc": "DAY DESCRIPTION",
+                "day-desc-placeholder": "Type day description",
+                "day-start-time": "START TIME",
+                "day-end-time": "END TIME"                  
+            }
+          },
+          "capacity": {
+            "capacity": "CAPACITY",
+            "attendees": "attendees",
+            "unlimited": "Unlimited"
+          },
+          "published-event-disabled": "This field cannot be modified because the event has been published",
+          "published-event-warning-title": "The event has been published",
+          "published-event-warning-message": "Some fields cannot be modified because the event has already been published.",
+          "event-finished-warning-message": "The event is finished and event information cannot be edited."
+        },
+        "location": {
+          "location": "Location",
+          "city": "City",
+          "address": "Address",
+          "select-city": "Select city",
+          "input-street-name": "Input street or street in",
+          "first-city": "First select city",
+          "recommended-street": "Input street and select from recommendation or click on a map.",
+          "disabled-input": "Field is disabled until you select city",
+          "exact-location": "Click on the map to set the exact location of the event. You can move the marker by clicking to another place.",
+          "selected-address": "Selected address",
+          "finding-address": "Finding address..."
+        },
+        "category": {
+          "category": "Event category",
+          "event-category": "Event category",
+          "pick-category": "Select category",
+          "suppliers-category": "Suppliers category",
+          "add-category": "Add category...",
+          "no-selected-category": "No selected categories",
+          "concert": "Concert",
+          "festival": "Festival",
+          "sports": "Sports",
+          "educational": "Educational",
+          "job": "Business",
+          "exhibition-or-artistic": "Exhibition and artistic performance",
+          "gaming": "Gaming and e-sport",
+          "other": "Other"
+        }
+     },
+      "event-suppliers": {
+        "header": "Suppliers",
+        "header-desc": "View and manage suppliers who have signed up for your event",
+        "active-suppliers-error": "Error while loading active suppliers",
+        "active-suppliers-update-error": "Error while updating active suppliers",
+        "removing-error": "Error while removing supplier",
+        "update-error": "Error while updating event",
+        "update-suppliers-list-error": "Error while updating suppliers list",
+        "get-resource-error": "Error while asking for a resource",
+        "loading": "Loading...",
+        "supplier-removing-succesfull": "Successfully supplier removed",
+        "search-supplier": "Search for a supplier",
+        "category":"Category",
+        "all-categories": "All categories",
+        "no-suppliers": "No registered suppliers for this event",
+        "no-suppliers-for-category": "No registered suppliers for this category",
+        "supplier-name": "NAME",
+        "supplier-phone": "PHONE",
+        "phone-copy": "Copy number",
+        "phone-copied": "Copied!",
+        "resources-list": "Resource list",
+        "edit-button":"Edit",
+        "no-resources": "No resources",
+        "call": "Call",
+        "click-to-call": "Click to call",
+        "add-resource": "Add resource",
+        "remove": "Remove",
+        "active-suppliers": "Active suppliers",
+        "active-suppliers-placeholder": "Search for a active suppliers",
+        "active-suppliers-desc": "Suppliers that can be invited to a event",
+        "no-active-suppliers-for-category": "No registered suppliers for this category",
+        "already-registered": "Already registered",
+        "available-resources": "Available resources",
+        "more": "more...",
+        "request-resource": "Request",
+        "suppliers-resources": "Suppliers resources",
+        "available": "Available",
+        "show-resources": "Show resources",
+        "no-resources-for-this-supplier": "No resources for this supplier.",
+        "no-created-resources": "No created resources.",
+        "no-available-resources": "No available resources.",
+        "close": "Close",
+        "snackbar-messages": {
+            "calling": {
+                "header": "Calling supplier",
+                "desc": "Do you want to open phone app and call",
+                "phone-number": "Phone number",
+                "call-btn": "Call",
+                "cancel-btn": "Cancel"
+            },
+            "deleting": {
+                "header": "Removing confirmation",
+                "desc": "Are you sure you want to remove supplier",
+                "no-revert": "This action cannot be undone.",
+                "cancel": "Cancel",
+                "remove": "Remove",
+                "removing": "Removing..."
+            },
+            "editing": {
+              "succesful": "Successfully updated!",
+              "negative-price": "Price cannot be negative",
+              "negative-quantity": "Quantity cannot be negative"
+            }
+        },
+        "request-resource-modal": {
+          "request-from": "Request resource from:",
+          "select-resources": "Select resources that you want to request from this supplier",
+          "no-available-resources": "This supplier do not have available resources",
+          "select-days": "Select on which days you want to register resource",
+          "day": "Day",
+          "no-day-name": "No name",
+          "cancel": "Cancel",
+          "send-request": "Send request",
+          "sending-request": "Sending request...",
+          "snackbar": {
+            "succesful-send": "Request sent Successfully!"
+          }
+        },
+        "edit-resource-modal": {
+          "missing-data": "Required data is missing",
+          "update-days-error": "Error while updating day",
+          "edit-days": "Edit days for a resource",
+          "supplier": "Supplier",
+          "select-days": "Select days",
+          "day": "Day",
+          "note": "Note: If you do not select any day, the resource will be removed from the event",
+          "cancel": "Cancel",
+          "saving": "Saving...",
+          "save": "Save",
+          "free-resource": "Free resource (price will be 0 rsd)",
+          "reservation": {
+            "header": "Resource reservation",
+            "available-for-reservation": "Available for reservation",
+            "currently-reserved": "Currently reserved",
+            "pieces": "pieces",
+            "price": "Price (RSD)",
+            "quantity-text": "Quantity"
+          }
+        },
+        "add-resource-modal": {
+          "select-resource-and-days": "Please select resources and days",
+          "add-error": "Error while adding resource",
+          "add-more-resources": "Add aditional resources",
+          "available-resources": "Available resources",
+          "no-available-resources": "No available resources to add. All resources are already registered for this event",
+          "select-days": "Select days",
+          "day": "Day",
+          "cancel": "Cancel",
+          "adding": "Adding...",
+          "add": "Add resource"
+        }
+     },
+      "tickets/promo": {
+        "free-event": "Free event",
+        "disabled-tickets": "Selling tickets is disabled",
+        "loading": "Loading...",
+        "no-input": "No input",
+        "add-promo": "Add promo code",
+        "add-ticket": "Add ticket",
+        "main-header": "Tickets and Discount",
+        "header-desc": "Manage tickets and promo codes for your event",
+        "tickets": {
+          "loading": "Loading selling data...",
+          "header": "Active tickets",
+          "free-ticket": "FREE",
+          "each-ticket": {
+            "sold": "Sold",
+            "sold-percent": "sold"
+          },
+          "total": "Total",
+          "qty": "qty",
+          "purchased": "purchased",
+          "event-ticket": "Event ticket",
+          "price": "Price",
+          "rsd": "RSD",
+          "quantity": "Quantity",
+          "Purchased": "Purchased",
+          "sold": "sold",
+          "add-ticket": "Add ticket for event",
+          "create-ticket": "Create a ticket for this type",
+          "bundle-ticket": "BUNDLE ticket",
+          "add-bundle-ticket": "Add BUNDLE ticket",
+          "create-bundle-ticket": "Create BUNDLE ticket for this type",
+          "daily-tickets":"Daily tickets",
+          "day": "Day",
+          "add-ticket-for-day": "Add ticket for Day",
+          "deactivate": "Deactivate",
+          "delete": "Delete",
+          "cannot-delete-sold": "Cannot delete - has sold tickets"
+        },
+        "promo-codes": {
+          "header": "Promo codes",
+          "each-promo": {
+            "active": "Active",
+            "inactive": "Inactive",
+            "valid-date": "Valid until",
+            "usage": "Usage",
+            "usage-percent": "usage"
+          }
+        },
+        "add": {
+          "header": "Add",
+          "desc": "Add new ticket or promo code for your event",
+          "promo-btn": "Promo code",
+          "ticket-btn": "Ticket",
+          "add-promo-btn": "Add promo code",
+          "add-ticket-btn": "Add ticket",
+          "create-new": "Create new",
+          "promo-code": "promo code",
+          "ticket": "ticket",
+          "adding-promo": {
+            "promo-name": "Promo code name",
+            "promo-name-example": "e.g. LETO2025",
+            "promo-discount": "Discount",
+            "promo-type": {
+              "label": "Discount type",
+              "percent": "Percentage (%)",
+              "cash": "Fixed cash (RSD)"
+            },
+            "promo-limit-usage": "Usage limit",
+            "promo-valid-date": "Valid until date",
+            "create-btn": "Create"
+          },
+          "adding-ticket": {
+            "header": "Create new ticket",
+            "ticket-type": {
+              "label": "Ticket category",
+              "free": "FREE"
+            },
+            "price": "Price (RSD)",
+            "quantity": "Qunatity",
+            "create-btn": "Create",
+            "ticket-type-text": "Ticket type",
+            "bundle-ticket": "BUNDLE ticket (all event days)",
+            "daily-tickets": "Daily tickets (each day individually)",
+            "total-quantity": "Total quantity",
+            "quantity-per-day": "Quantity per day",
+            "total-created": "Total will be created",
+            "days": "days",
+            "tickets": "tickets",
+            "total-qty": "Quantity for whole event",
+            "single-day-helper": "One day ticket",
+            "custom-ticket-type": "Custom Ticket Type",
+            "custom-name": "Custom Ticket Name",
+            "custom-name-placeholder": "Enter custom ticket name...",
+            "custom-name-error": "Name cannot be BESPLATNA, FREE, REGULAR, VIP or existing name",
+            "all-predefined-created": "All predefined ticket types have been created. You can create a custom type."
+          }
+        },
+        "edit": "Edit",
+        "promo-code": "promo code",
+        "ticket": "ticket",
+        "editing-ticket": {
+          "header": "Edit ticket",
+          "ticket-type": {
+            "label": "Ticket type",
+            "free": "FREE"
+          },
+          "price": "Price (RSD)",
+          "quantity": "Qunatity",
+          "save-btn": "Save"
+        },
+        "editing-promo": {
+          "header": "Edit promo code",
+          "promo-name": "Promo code name",
+          "promo-discount": "Discount",
+          "promo-type": {
+            "label": "Discount type",
+            "percent": "Percentage (%)",
+            "cash": "Fixed cash (RSD)"
+          },
+          "promo-limit-usage": "Usage limit",
+          "promo-valid-date": "Valid until date",
+          "active": "Active",
+          "save-btn": "Save"
+        },
+        "snackbar": {
+          "promo_exist": {
+            "promo": "Promo code",
+            "is": "is",
+            "active": "active",
+            "inactive": "inactive",
+            "promo-exist": "Promo code",
+            "promo-exist_v2": "already exist",
+            "update-status-error": "Error while updating promo code",
+            "past-date": "Until date cannot be in the past"
+          },
+          "promo-successful": "Promo code created successfully!",
+          "promo-create-error": "Error while creating promo code",
+          "promo-update-successful": "Promo code updated successfully!",
+          "promo-update-error": "Error while updating promo code",
+          "ticket-type": {
+            "ticket-type-exist": "Ticket type",
+            "ticket-type-exist_v2": "already exist. Edit existing ticket."
+          },
+          "ticket-successful": "Ticket created successfully!",
+          "ticket-create-error": "Error while creating ticket",
+          "ticket-update-successful": "Ticket successfully created!",
+          "ticket-update-error": "Error while updating ticket",
+          "ticket-edit": {
+            "ticket-edit-successful": "Update",
+            "ticket-edit-successful_v2": "successful"
+          },
+          "purchased-tickets-updated": "The number of purchased tickets has been successfully updated!",
+          "count-purchased-tickets-error": "Error when calculating purchased tickets:",
+          "ticket-type-not-found": "Error: Ticket type not found.",
+          "daily-ticket-created-v1": "Daily ticket for Day",
+          "daily-ticket-created-v2": "was successfully created!",
+          "daily-ticket-create-error": "Error creating DAILY ticket",
+          "daily-event-info": "The event became a one-day event. BUNDLE tickets have been reset.",
+          "auto-update-ticket-error": "Error when automatically updating maps.",
+          "bundle-ticket-created-v1": "BUNDLE ticket for type",
+          "bundle-ticket-created-v2": "was successfully created!",
+          "bundle-ticket-create-error": "Error creating BUNDLE ticket",
+          "ticket-activated": "Ticket successfully activated",
+          "ticket-deactivated": "Ticket successfully deactivated",
+          "ticket-deleted": "Ticket successfully deleted",
+          "action-error": "Error performing action",
+          "custom-name-required": "Custom ticket name is required",
+          "custom-name-invalid": "Name cannot be reserved or already existing"
+        },
+        "confirm": {
+          "activate-bundle":"Are you sure you want to activate the BUNDLE ticket of type \"{{type}}\"? The ticket will be available for purchase.",
+          "activate-daily":"Are you sure you want to activate the daily ticket of type \"{{type}}\"? The ticket will be available for purchase.",
+          "activate-title": "Confirm Activation",
+          "deactivate-title": "Confirm Deactivation",
+          "delete-title": "Confirm Deletion",
+          "deactivate-bundle": "Are you sure you want to deactivate the BUNDLE ticket of type \"{{type}}\"? The ticket will not be available for purchase.",
+          "deactivate-daily": "Are you sure you want to deactivate the daily ticket of type \"{{type}}\"? The ticket will not be available for purchase.",
+          "delete-bundle": "Are you sure you want to delete the BUNDLE ticket of type \"{{type}}\"? This action cannot be undone.",
+          "delete-daily": "Are you sure you want to delete the daily ticket of type \"{{type}}\"? This action cannot be undone.",
+          "cancel": "Cancel",
+          "activate-confirm": "Activate",
+          "deactivate-confirm": "Deactivate",
+          "delete-confirm": "Delete"
+        }
+      },
+    "notifications": {
+      "snackbar": {
+        "max-text-input": "You have reached the maximum number of characters for this field",
+        "error": "Error",
+        "loading-error": "Error while loading notifications",
+        "not-succesful-send": "Notification successfully sent!",
+        "not-succesful-update": "Notification successfully updated!",
+        "not-succesful-deleted": "Notification successfully deleted"
+      },
+      "main-header": "Notifications",
+      "header-desc": "Send a message to event attendees. You can also review the history of all previous messages and notifications",
+      "new-message": "New notification",
+      "edit-message": "Edit notification",
+      "new-msg": {
+        "header": "New notification",
+        "msg-name": {
+          "label": "Notification title",
+          "placeholder": "Input title..."
+        },
+        "msg-type": {
+          "label": "Notification type",
+          "message": "Message",
+          "important": "Important"
+        },
+        "msg-text": {
+          "label": "Notification",
+          "placeholder": "Input notification text..."
+        },
+        "edit-btn": "Update",
+        "cancel": "Cancel",
+        "send-btn": "Send"
+      },
+      "history": {
+        "header": "Notification history",
+        "loading": "Loading notifications...",
+        "no-notifications": "No notifications sent",
+        "edit-notification": "Edit notification",
+        "delete-notification": "Delete notification",
+        "read": "read",
+        "expand": "Expand",
+        "collapse": "Collapse"
+      },
+      "deleting": {
+        "confirm": "Delete confirmation",
+        "are-you-sure": "Are you sure you want to delete notification",
+        "no-revert":"This action cannot be undone.",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "deleting": "Deleting..."
+      }
+    },
+    "analytics": {
+      "header": {
+        "title": "Analytics and Reports",
+        "subtitle": "Track ticket sales, analyze trends and optimize strategy for your event",
+        "loading": "Loading event data..."
+      },
+      "metrics": {
+        "total-revenue": "Total Revenue",
+        "from-sold-tickets": "From {{count}} sold tickets",
+        "revenue-by-type": "{{type}} Revenue",
+        "tickets-sold-of-total": "{{sold}} of {{total}} tickets",
+        "achieved-goal": "Achieved Goal",
+        "sold-of-target": "{{sold}} of {{target}} target"
+      },
+      "charts": {
+        "sales-over-time": {
+          "title": "Sales Over Time",
+          "sold-tickets": "Sold Tickets",
+          "x-axis-label": "Date",
+          "y-axis-label": "Number of Tickets",
+          "previous-days": "Previous Days",
+          "next-days": "Next Days",
+          "showing-days": "Showing {{start}}-{{end}} of {{total}} days"
+        },
+        "sales-by-type": {
+          "title": "Sales by Ticket Type",
+          "sold": "Sold",
+          "total": "Total",
+          "x-axis-label": "Ticket Type",
+          "y-axis-label": "Number of Tickets"
+        },
+        "demographics": {
+          "title": "Customer Demographics",
+          "age-18-25": "18-25",
+          "age-26-35": "26-35",
+          "age-36-45": "36-45",
+          "age-46-55": "46-55",
+          "age-55-plus": "55+"
+        }
+      },
+      "errors": {
+        "demographics-fetch": "Error fetching demographics:",
+        "sales-timeline-fetch": "Error fetching sales timeline:"
+      }
+    }
+  },
+  "editMap": {
+    "title": "Map Editor",
+    "loading": "Map loading...",
+    "fetch_error": "Error loading event",
+    "error_prefix": "Error",
+    "no_event_data": "No event data.",
+    "back_to_event_edit": "Back to event editing",
+    "event_label": "Event",
+    "resources_count": "{{count}} resources",
+    "boundaries_count": "{{count}} boundaries",
+    "drawing_tools": "Drawing tools",
+    "resources_and_markers": "Resources and markers",
+    "interactive_map": "Interactive map",
+    "instructions": "Click on the map to add markers or use drawing tools to add boundaries",
+    "delete_boundary_title": "Delete boundary confirmation",
+    "delete_boundary_confirm": "Are you sure you want to delete the drawn boundary?",
+    "action_irreversible": "This action cannot be undone.",
+    "delete_button": "Delete",
+    "confirm_remove_resource_markers": "Are you sure you want to remove the resource \"{{name}}\" and all its markers from the map?",
+    "confirm_clear_all_boundaries": "Are you sure you want to delete all drawn boundaries? This action cannot be undone.",
+    "unsaved_changes_title": "Unsaved Changes",
+    "unsaved_changes_message": "You have unsaved changes on the map. Are you sure you want to leave this page?",
+    "unsaved_changes_warning": "All unsaved boundaries will be lost.",
+    "stay_and_save": "Stay and Save",
+    "exit_without_saving": "Exit Without Saving",
+    "unsaved_changes_browser_back": "You have unsaved changes on the map. Are you sure you want to leave this page? All unsaved boundaries will be lost.",
+    "unsaved_changes": "Unsaved Changes",
+    "delete_resource_title": "Delete Resource Confirmation",
+    "resource_deleted_success": "Resource successfully deleted",
+    "clear_all_boundaries_title": "Clear All Boundaries Confirmation",
+    "clear_all_button": "Clear All",
+    "all_boundaries_cleared": "All boundaries cleared",
+    "boundaries_saved_success": "Boundaries successfully saved",
+    "boundaries_save_error": "Error saving boundaries",
+    "boundary_deleted_success": "Boundary successfully deleted",
+    "add_new_resource": "Add new resource",
+    "no_resources": "No resources",
+    "add_first_resource": "Add your first resource to get started",
+    "resources_count_text": "resources",
+    "save_markers": "Save markers",
+    "save_boundaries": "Save boundaries",
+    "boundaries_count_chip": "boundaries",
+    "markers_saved_success": "Markers saved successfully",
+    "markers_save_error": "Error saving markers",
+    "invalid_file_type": "Please select an image (PNG, JPG, JPEG, GIF)",
+    "file_too_large": "File is too large. Maximum size is 2MB",
+    "image_processing_error": "Error processing image",
+    "resource_name": "Resource name",
+    "color": "Color",
+    "size": "Size",
+    "shape": "Shape",
+    "my_icons": "My icons",
+    "choose_icon_from_library": "Choose icon from library",
+    "add": "Add",
+    "cancel": "Cancel",
+    "edit_resource": "Edit resource",
+    "selected_icon": "Selected icon",
+    "add_to_map": "Add to map",
+    "delete_resource": "Delete resource",
+    "on_map": "On map",
+    "custom_icon": "Custom icon",
+    "marker": "Marker",
+    "edit_marker": "Edit marker",
+    "delete_marker": "Delete marker",
+    "color_options": {
+      "red": "Red",
+      "blue": "Blue", 
+      "green": "Green",
+      "orange": "Orange",
+      "yellow": "Yellow"
+    },
+    "size_options": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "shape_options": {
+      "default": "Default",
+      "circle": "Circle",
+      "square": "Square",
+      "star": "Star",
+      "triangle": "Triangle",
+      "custom": "Custom"
+    }
+  },
+  "drawingTool": {
+    "title": "Drawing Boundaries",
+    "start_drawing": "Start Drawing",
+    "finish_drawing": "Finish Drawing", 
+    "undo": "Undo",
+    "clear_all": "Clear All",
+    "undo_tooltip": "Remove last point (or right click on map)",
+    "clear_all_tooltip": "Delete all drawn boundaries",
+    "instructions": "Click on map to add points. Double click to finish.",
+    "points_added": "{{count}} point{{count === 1 ? '' : 's'}} added",
+    "shortcuts": "Right click = Undo | Double click = Finish",
+    "boundaries_drawn": "{{count}} boundary drawn",
+    "boundaries_drawn_one": "{{count}} boundary drawn",
+    "boundaries_drawn_other": "{{count}} boundaries drawn"
+  },
+  "supplier_dashboard": {
+    "categories": {
+      "audio": "Audio",
+      "lighting": "Lighting",
+      "catering": "Catering",
+      "equipment": "Equipment",
+      "photo_video": "Photo/Video",
+      "entertainment": "Entertainment",
+      "security": "Security",
+      "accommodation": "Accommodation",
+      "other": "Other"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female",
+      "unknown": "Unknown"
+    },
+    "tabs": {
+      "events": "Upcoming events",
+      "resources": "My resources",
+      "applied": "Applied events"
+    },
+    "applied": {
+      "search_placeholder": "Search events by name...",
+      "empty": "You are not applied to any event.",
+      "resources": "Resources",
+      "no_resources_selected_for_day": "You have not registered a resource for this day/event.",
+      "select_day": "Select day",
+      "cancel_application": "Cancel application"
+    },
+    "resources": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "empty_title": "No created resources.",
+      "empty_hint": "Click \"Add resource\" to create your first resource."
+    },
+    "modal": {
+      "add_resource": {
+        "title": "Add new resource"
+      },
+      "edit_resource": {
+        "title": "Edit resource"
+      },
+      "fields": {
+        "name": "Resource name",
+        "description": "Resource description",
+        "category": "Resource category"
+      },
+      "placeholders": {
+        "resource_name": "Enter resource name",
+        "resource_description": "Enter resource description",
+        "select_category": "Select category"
+      },
+      "add": "Add resource",
+      "adding": "Adding...",
+      "save": "Save",
+      "saving": "Saving..."
+    },
+    "common": {
+      "show": "Show",
+      "hide": "Hide"
+    },
+    "delete_dialog": {
+      "title": "Delete resource",
+      "confirm": "Are you sure you want to delete resource \"{{name}}\"?",
+      "warning": "This action is permanent and cannot be undone.",
+      "delete": "Delete"
+    },
+    "cancel_dialog": {
+      "day_title": "Cancel application for day",
+      "event_title": "Cancel application for event",
+      "day_message": "Are you sure you want to cancel your application for the selected day of event \"{{eventName}}\"?",
+      "event_message": "Are you sure you want to cancel your application for event \"{{eventName}}\"?",
+      "warning": "This action is permanent and cannot be undone.",
+      "confirm_day_button": "Cancel application",
+      "confirm_event_button": "Cancel application for event"
+    },
+    "errors": {
+      "required_fields": "All fields are required.",
+      "invalid_supplier_id": "Supplier ID is not valid MongoDB ObjectId!",
+      "create_resource": "Error creating resource",
+      "add_resource": "An error occurred while adding resource.",
+      "loading_data": "An error occurred while loading data.",
+      "no_user_id": "No user ID found.",
+      "fetch_user": "Error fetching user data",
+      "fetch_resource": "Error fetching resource data.",
+      "update_resource": "Error updating resource",
+      "delete_resource": "Error deleting resource",
+      "cancel_error": "Error canceling application",
+      "update_user": "Error updating user",
+      "update_event_delete_resource": "Error updating event (deleting resource)",
+      "patch_user": "Error in PATCH for user",
+      "update_event_user_delete_links": "Error updating event and user (deleting links)",
+      "cancel_application": "Error canceling application",
+      "fetch_resource_data": "Error fetching resource data"
+    },
+    "success": {
+      "resource_added": "Resource successfully added!",
+      "resource_deleted": "Resource successfully deleted!",
+      "resource_updated": "Resource successfully updated!",
+      "cancel_day": "Successfully canceled application for day!",
+      "cancel_event": "Successfully canceled application for event!"
+    },
+    "profile": {
+      "edit_success": "Profile successfully edited!"
+    }
+  }
+}
