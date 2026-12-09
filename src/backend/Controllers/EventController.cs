@@ -1,3 +1,4 @@
+using Eventura.API.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using Eventura.API.Models;
 using Eventura.API.DTOs;
@@ -5,6 +6,7 @@ using Eventura.API.Services;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 using MongoDB.Driver;
+using MongoDB.Bson;
 using System;
 
 namespace Eventura.API.Controllers
@@ -58,7 +60,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost]
-        [Authorize]
+        [Authorize(Roles = "ORGANIZATOR," + Access.Admin)]
         public async Task<ActionResult> Create([FromBody] EventDto newEvent)
         {
             if (!ModelState.IsValid)
@@ -78,6 +80,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPut("{id:length(24)}")]
+        [EventOwner("id")]
         public async Task<IActionResult> Update(string id, EventDto updatedEvent)
         {
             if (!ModelState.IsValid)
@@ -95,6 +98,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPatch("{id:length(24)}")]
+        [EventOwner("id")]
         public async Task<IActionResult> PartialUpdate(string id, [FromBody] Dictionary<string, object> updates)
         {
             var existing = await _eventService.GetByIdAsync(id);
@@ -106,6 +110,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpDelete("{id:length(24)}")]
+        [EventOwner("id")]
         public async Task<IActionResult> Delete(string id)
         {
             var success = await _eventService.DeleteAsync(id);
@@ -113,6 +118,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpDelete("clear-all")]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> ClearAllEvents()
         {
             await _eventService.ClearAllAsync();
@@ -129,6 +135,7 @@ namespace Eventura.API.Controllers
 
 
         [HttpGet("for-user/{userId}")]
+        [SelfOnly("userId")]
         public async Task<ActionResult<List<EventDto>>> GetEventsForUser(string userId)
         {
             // Pristup kolekciji korisnika
@@ -143,6 +150,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet("applied-for-user/{userId}")]
+        [SelfOnly("userId")]
         public async Task<ActionResult<List<EventDto>>> GetAppliedEventsForUser(string userId)
         {
             // Pristup kolekciji korisnika
@@ -165,7 +173,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet("demographics/{eventId}")]
-        [AllowAnonymous]
+        [EventOwner("eventId")]
         public async Task<IActionResult> GetEventDemographics(string eventId)
         {
             try
@@ -234,7 +242,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet("sales-timeline/{eventId}")]
-        [AllowAnonymous]
+        [EventOwner("eventId")]
         public async Task<IActionResult> GetEventSalesTimeline(string eventId)
         {
             try
@@ -316,6 +324,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("multiple")]
+        [AllowAnonymous]
         public async Task<IActionResult> GetMultipleByIds([FromBody] List<string> ids)
         {
             if (ids == null || ids.Count == 0)
@@ -325,6 +334,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet("recommended/{userId}")]
+        [SelfOnly("userId")]
         public async Task<ActionResult<List<EventDto>>> GetRecommendedEvents(string userId)
         {
             try
@@ -363,6 +373,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet("top-selling")]
+        [AllowAnonymous]
         public async Task<ActionResult<List<EventDto>>> GetTopSellingEvents()
         {
             try
@@ -377,6 +388,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet("similar/{eventId}")]
+        [AllowAnonymous]
         public async Task<ActionResult<List<EventDto>>> GetSimilarEvents(string eventId)
         {
             try
@@ -391,6 +403,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet("similar-to-cart/{userId}")]
+        [SelfOnly("userId")]
         public async Task<ActionResult<List<EventDto>>> GetSimilarEventsToCart(string userId)
         {
             try
@@ -405,6 +418,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("{eventId}/add-resources")]
+        [EventOwner("eventId")]
         public async Task<IActionResult> AddResourcesToEvent(string eventId, [FromBody] List<Resource> resources)
         {
             var ev = await _eventService.GetByIdRawAsync(eventId);
@@ -426,6 +440,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("{eventId}/request-resource")]
+        [EventOwner("eventId")]
         public async Task<IActionResult> RequestResourceFromSupplier(string eventId, [FromBody] RequestResourceRequest request)
         {
             var success = await _eventService.RequestResourceFromSupplierAsync(eventId, request.SupplierId, request.ResourceIds);
@@ -437,6 +452,13 @@ namespace Eventura.API.Controllers
         [HttpPost("{eventId}/apply-resource/{resourceId}")]
         public async Task<IActionResult> ApplyResourceToEvent(string eventId, string resourceId, [FromBody] ApplyResourceRequest request)
         {
+            // Dozvoljeno organizatoru događaja i dobavljaču koji prijavljuje sopstveni resurs
+            var db = HttpContext.RequestServices.GetRequiredService<IMongoDatabase>();
+            var ownsResource = ObjectId.TryParse(resourceId, out _) && await db.GetCollection<Resource>("Resources")
+                .Find(r => r.Id == resourceId && r.VlasnikId == User.UserId()).AnyAsync();
+            if (!ownsResource && !await Access.OwnsEventAsync(db, User, eventId))
+                return Access.Forbidden();
+
             var success = await _eventService.ApplyResourceToEventAsync(eventId, resourceId, request.DayIndexes);
             if (!success)
                 return BadRequest(new { message = "Greška pri primeni resursa" });
@@ -444,6 +466,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet("organizer-revenue/{organizerId}")]
+        [SelfOnly("organizerId")]
         public async Task<IActionResult> GetOrganizerRevenue(string organizerId)
         {
             try
@@ -546,6 +569,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPatch("{eventId}/location/{locationIndex}/markers")]
+        [EventOwner("eventId")]
         public async Task<IActionResult> UpdateLocationMarkers(string eventId, int locationIndex, [FromBody] List<Event.MarkerInfo> markers)
         {
             var ev = await _eventService.GetByIdRawAsync(eventId);
@@ -560,6 +584,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpDelete("{eventId}/remove-supplier/{supplierId}")]
+        [EventOwner("eventId")]
         public async Task<IActionResult> RemoveSupplierFromEventDays(string eventId, string supplierId)
         {
             var success = await _eventService.RemoveSupplierFromEventDaysAsync(eventId, supplierId);
@@ -569,6 +594,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPatch("{eventId}/supplier/{supplierId}/resource/{resourceId}/days")]
+        [EventOwner("eventId")]
         public async Task<IActionResult> UpdateResourceDays(string eventId, string supplierId, string resourceId, [FromBody] List<int> newDayIndexes)
         {
             var success = await _eventService.UpdateResourceDaysAsync(eventId, supplierId, resourceId, newDayIndexes);
@@ -578,6 +604,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("{eventId}/supplier/{supplierId}/add-resources")]
+        [EventOwner("eventId")]
         public async Task<IActionResult> AddAdditionalResourcesFromSupplier(string eventId, string supplierId, [FromBody] AddAdditionalResourcesRequest request)
         {
             var success = await _eventService.AddAdditionalResourcesFromSupplierAsync(eventId, supplierId, request.ResourceIds, request.DayIndexes);
@@ -587,6 +614,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPatch("{eventId}/images")]
+        [EventOwner("eventId")]
         public async Task<IActionResult> UpdateEventImages(string eventId, [FromBody] UpdateEventImagesRequest request)
         {
             if (request == null)
@@ -600,6 +628,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPatch("{eventId}/resource/{resourceId}/rezervacija")]
+        [EventOwner("eventId")]
         public async Task<IActionResult> UpdateResourceRezervacija(string eventId, string resourceId, [FromBody] Resource.RezervacijaInfo rezervacija)
         {
             var success = await _eventService.UpdateResourceRezervacijaAsync(eventId, resourceId, rezervacija);
@@ -610,6 +639,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPut("{id:length(24)}/ticket-types")]
+        [EventOwner("id")]
         public async Task<IActionResult> UpdateTicketTypes(string id, [FromBody] List<Event.TipUlaznice> ticketTypes)
         {
             var success = await _eventService.UpdateTicketTypesAsync(id, ticketTypes);
@@ -620,6 +650,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPut("{id:length(24)}/promo-codes")]
+        [EventOwner("id")]
         public async Task<IActionResult> UpdatePromoCodes(string id, [FromBody] List<Event.PromoKodInfo> promoCodes)
         {
             var success = await _eventService.UpdatePromoCodesAsync(id, promoCodes);
@@ -630,6 +661,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("{eventId}/calculate-purchased-tickets")]
+        [EventOwner("eventId")]
         public async Task<IActionResult> CalculatePurchasedTickets(string eventId)
         {
             try
@@ -647,7 +679,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPatch("{id:length(24)}/toggle-ticket")]
-        [Authorize]
+        [EventOwner("id")]
         public async Task<IActionResult> ToggleTicketStatus(string id, [FromBody] DeactivateTicketRequest request)
         {
             try
@@ -665,7 +697,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpDelete("{id:length(24)}/delete-ticket")]
-        [Authorize]
+        [EventOwner("id")]
         public async Task<IActionResult> DeleteTicket(string id, [FromQuery] string ticketTypeId, [FromQuery] string ticketSubType, [FromQuery] int? dayIndex = null)
         {
             try

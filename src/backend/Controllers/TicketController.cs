@@ -1,3 +1,4 @@
+using Eventura.API.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using Eventura.API.Models;
 using Eventura.API.DTOs;
@@ -24,16 +25,15 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet]
-        [AllowAnonymous]
+        [Authorize(Roles = Access.Admin)]
         public async Task<ActionResult<List<TicketDto>>> GetAll() =>
             await _ticketService.GetAllAsync();
 
         [HttpGet("{id}")]
-        [AllowAnonymous]
         public async Task<ActionResult<TicketDto>> Get(string id)
         {
             var ticket = await _ticketService.GetByIdAsync(id);
-            if (ticket is null)
+            if (ticket is null || !(User.IsSelf(ticket.KupacId) || ticket.OrganizatorId == User.UserId()))
                 return NotFound();
             return ticket;
         }
@@ -62,30 +62,9 @@ namespace Eventura.API.Controllers
             }
         }
 
-        [HttpPost("create-from-cart")]
-        [Authorize]
-        public async Task<ActionResult<List<string>>> CreateFromCart(CreateTicketsRequest request)
-        {
-            var userId = User.FindFirst("id")?.Value;
-            if (string.IsNullOrEmpty(userId))
-                return Unauthorized();
-
-            // Proveri da li korisnik pokušava da kreira karte za sebe
-            if (request.UserId != userId)
-                return Forbid();
-
-            try
-            {
-                var ticketIds = await _ticketService.CreateTicketsFromCartAsync(request);
-                return Ok(new { message = "Karte uspešno kreirane", ticketIds });
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(new { message = "Greška pri kreiranju karata", error = ex.Message });
-            }
-        }
 
         [HttpPost]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> Create(TicketDto newTicket)
         {
             await _ticketService.CreateAsync(newTicket);
@@ -93,6 +72,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> Update(string id, TicketDto updatedTicket)
         {
             var existing = await _ticketService.GetByIdAsync(id);
@@ -105,6 +85,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> Delete(string id)
         {
             var existing = await _ticketService.GetByIdAsync(id);
@@ -132,6 +113,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet("event-tickets/{eventId}")]
+        [EventOwner("eventId")]
         public async Task<ActionResult<List<TicketDto>>> GetByEventId(string eventId)
         {
             try
@@ -148,6 +130,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet("event-promo-usage/{eventId}")]
+        [EventOwner("eventId")]
         public async Task<ActionResult<Dictionary<string, int>>> GetPromoCodeUsage(string eventId)
         {
             try

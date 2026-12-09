@@ -1,3 +1,4 @@
+using Eventura.API.Infrastructure;
 using Eventura.API.DTOs;
 using Eventura.API.Models;
 using MongoDB.Bson;
@@ -263,33 +264,6 @@ namespace Eventura.API.Services
 
                 for (int i = 0; i < cartItem.Kolicina; i++)
                 {
-                    // Tip karte je već određen u validaciji iznad
-                    
-                    // Proveri da li se karta kupuje za isti dan - ako jeste, postavi kao aktivnu
-                    // Koristi lokalno vreme umesto UTC da izbegnemo timezone probleme
-                    var today = DateTime.Now.Date;
-                    var isTodayTicket = false;
-                    
-                    if (ticketType == "daily" && datum.HasValue)
-                    {
-                        // Za daily karte, proveri da li je datum isti kao danas
-                        // Konvertuj UTC datum nazad u lokalno vreme za poređenje
-                        var localDatum = datum.Value.ToLocalTime().Date;
-                        isTodayTicket = localDatum == today;
-                    }
-                    else if (ticketType == "bundle")
-                    {
-                        // Za bundle karte, proveri da li je danas posle početka događaja
-                        var localDatumOd = eventInfo.DatumOd.ToLocalTime().Date;
-                        isTodayTicket = today >= localDatumOd;
-                    }
-                    else
-                    {
-                        // Za legacy karte, proveri da li je danas isti kao datum događaja
-                        var localDatumOd = eventInfo.DatumOd.ToLocalTime().Date;
-                        isTodayTicket = today == localDatumOd;
-                    }
-
                     var ticket = new Ticket
                     {
                         Id = ObjectId.GenerateNewId().ToString(), // Dodaje ID pre generisanja QR koda
@@ -299,8 +273,8 @@ namespace Eventura.API.Services
                         KupacId = userObjId,
                         Cena = cartItem.Cena,
                         DatumKupovine = DateTime.UtcNow,
-                        // Ako se karta kupuje za isti dan, postavi kao aktivnu
-                        Aktivna = isTodayTicket,
+                        // Karta je važeća od kupovine do isteka; datum se proverava pri skeniranju
+                        Aktivna = true,
                         TipKarte = cartItem.TipKarte,
                         NazivEventa = eventInfo.Naziv,
                         // Postavi ispravan datum na osnovu tipa karte
@@ -575,8 +549,6 @@ namespace Eventura.API.Services
                         if (shouldExpire)
                         {
                             ticket.Aktivna = false;
-                            // Resetuj validaciju kada karta istekne
-                            ticket.Validirana = false;
                         }
                         
                         updatedTickets.Add(ticket);

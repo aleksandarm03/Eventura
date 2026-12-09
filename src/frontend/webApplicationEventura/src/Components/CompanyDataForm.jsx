@@ -106,7 +106,7 @@ export default function CompanyDataForm({
 
             {/* Dugme za promenu lozinke */}
       <div style={{ marginTop: '30px', borderTop: '2px solid #e0e0e0', paddingTop: '20px', textAlign: 'center' }}>
-        <h3 style={{ marginBottom: '20px', color: '#333' }}>Promena lozinke</h3>
+        <h3 style={{ marginBottom: '20px', color: '#333' }}>{t("changePassword.title")}</h3>
         <p style={{ marginBottom: '20px', color: '#666', fontSize: '14px' }}>
           Kliknite na dugme ispod da promenite svoju lozinku
         </p>
@@ -133,7 +133,7 @@ export default function CompanyDataForm({
             e.target.style.transform = 'translateY(0)';
           }}
         >
-          Promeni lozinku
+          {t("changePassword.title")}
         </button>
       </div>
 

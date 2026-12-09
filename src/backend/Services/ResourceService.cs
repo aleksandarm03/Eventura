@@ -136,6 +136,10 @@ namespace Eventura.API.Services
                 Dostupnost = updatedResource.Dostupnost
             };
 
+            // DTO nema podatke o rezervaciji (cena, količina), pa ih zadrži iz baze
+            var current = await _resourcesCollection.Find(r => r.Id == id).FirstOrDefaultAsync();
+            resource.Rezervacija = current?.Rezervacija;
+
             var result = await _resourcesCollection.ReplaceOneAsync(r => r.Id == id, resource);
 
             // Takođe ažuriraj resurs u KreiraniResursi korisnika

@@ -26,3 +26,6 @@ dist-ssr
 *.json
 !src/i18n/engleski.json
 !src/i18n/srpski.json
+!package.json
+!package-lock.json
+!public/manifest.json

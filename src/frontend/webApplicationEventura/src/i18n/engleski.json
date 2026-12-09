@@ -50,7 +50,11 @@
         }
       },
       "Text pina": "Pin Text"
-    }
+    },
+    "delete_boundary": "Delete boundary",
+    "start_point": "Start point",
+    "current_point": "Current point",
+    "right_click_undo": "Right click to undo"
   },
   "custom_icons": {
     "upload": {
@@ -117,7 +121,8 @@
     "close": "Close",
     "loading": "Loading...",
     "uploading": "Uploading...",
-    "save": "Save"
+    "save": "Save",
+    "delete": "Delete"
   },
   "upcoming_events": {
     "period_options": {
@@ -961,7 +966,9 @@
     "companyAddress": "Company Address",
     "companyDescription": "Company Description",
     "companyDescriptionPlaceholder": "Enter your company description...",
-    "selectCompanyLogo": "Select company logo"
+    "selectCompanyLogo": "Select company logo",
+    "companyLogo": "Company logo",
+    "removeCompanyLogo": "Remove logo"
   },
   "changePassword": {
     "title": "Change Password",
@@ -1037,7 +1044,7 @@
         "suppliers": "SUPPLIERS",
         "tickets/promo": "TICKETS/PROMO",
         "notifications": "NOTIFICATIONS",
-        "analitics": "ANALITCS"
+        "analitics": "ANALYTICS"
      },
      "overview": {
         "loading": "Loading...",
@@ -1132,7 +1139,8 @@
         "snackbar-messages": {
           "succesfull-save": "Data successfully saved!",
           "update-error": "Error while updating event",
-          "no-update": "No updates made"
+          "no-update": "No updates made",
+          "np-update": "No changes to save."
         },
         "main-header": "Basic information",
         "header-desc": "Edit basic information about your event",
@@ -1173,7 +1181,8 @@
           "published-event-disabled": "This field cannot be modified because the event has been published",
           "published-event-warning-title": "The event has been published",
           "published-event-warning-message": "Some fields cannot be modified because the event has already been published.",
-          "event-finished-warning-message": "The event is finished and event information cannot be edited."
+          "event-finished-warning-message": "The event is finished and event information cannot be edited.",
+          "select-start-date": "Select the start date first"
         },
         "location": {
           "location": "Location",

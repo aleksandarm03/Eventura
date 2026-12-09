@@ -59,27 +59,6 @@ class ApiService {
         }
     }
 
-    // Helper za FormData (upload slika)
-    async uploadImage(imageUri, fileName = 'image.jpg') {
-        const formData = new FormData();
-        formData.append('file', {
-            uri: imageUri,
-            name: fileName,
-            type: 'image/jpeg'
-        });
-
-        const response = await fetch(`${this.baseURL}/api/upload/image`, {
-            method: 'POST',
-            body: formData
-        });
-
-        if (!response.ok) {
-            throw new Error('Greška pri otpremanju slike');
-        }
-
-        return response.json();
-    }
-
     // User API calls
     async getUserById(userId) {
         return this.fetchWithAuth(`/api/user/${userId}`);
@@ -156,13 +135,6 @@ class ApiService {
             simpleCacheService.set(cacheKey, data);
             return data;
         }
-    }
-
-    async createEvent(eventData) {
-        return this.fetchWithAuth('/api/events', {
-            method: 'POST',
-            body: JSON.stringify(eventData)
-        });
     }
 
     // Auth API calls

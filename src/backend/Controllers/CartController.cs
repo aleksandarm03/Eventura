@@ -1,3 +1,4 @@
+using Eventura.API.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using Eventura.API.Services;
 using Eventura.API.DTOs;
@@ -24,6 +25,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet("{userId}")]
+        [SelfOnly("userId")]
         public async Task<IActionResult> GetCart(string userId)
         {
             var korpa = await _cartService.GetCartAsync(userId);
@@ -31,6 +33,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("{userId}/dodaj")]
+        [SelfOnly("userId")]
         public async Task<IActionResult> AddToCart(string userId, [FromBody] CartItemDto item)
         {
             var success = await _cartService.AddToCartAsync(userId, item);
@@ -40,6 +43,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpDelete("{userId}/obrisi")]
+        [SelfOnly("userId")]
         public async Task<IActionResult> RemoveItem(string userId, [FromQuery] string eventId, [FromQuery] string tipKarte, 
             [FromQuery] string? ticketCategory = null, [FromQuery] int? dan = null, [FromQuery] DateTime? datum = null)
         {
@@ -48,6 +52,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPut("{userId}/smanji")]
+        [SelfOnly("userId")]
         public async Task<IActionResult> DecreaseItem(string userId, [FromQuery] string eventId, [FromQuery] string tipKarte, 
             [FromQuery] int kolicina = 1, [FromQuery] string? ticketCategory = null, [FromQuery] int? dan = null, [FromQuery] DateTime? datum = null)
         {
@@ -58,12 +63,14 @@ namespace Eventura.API.Controllers
         [HttpPost("validate-promo-code")]
         public async Task<IActionResult> ValidatePromoCode([FromBody] PromoCodeValidationRequest request)
         {
+            request.UserId = User.UserId();
             var result = await _promoCodeService.ValidatePromoCodeAsync(request);
             
             return Ok(result);
         }
 
         [HttpPost("{userId}/dodaj-resurs")]
+        [SelfOnly("userId")]
         public async Task<IActionResult> DodajResurs(string userId, [FromBody] DodajResursRequest request)
         {
             try
@@ -158,8 +165,8 @@ namespace Eventura.API.Controllers
                     TipKarte = "resurs",
                     Kolicina = 1, // Uvek 1 za resurse
                     ResursId = request.ResursId,
-                    Cena = request.Cena,
-                    Naziv = request.Naziv,
+                    Cena = resource.Rezervacija.Cena, // cenu određuje server
+                    Naziv = resource.Naziv,
                     NazivDogadjaja = eventObj.Naziv, // Dodajemo naziv događaja
                     BannerSlika = eventObj.Slike != null && eventObj.Slike.Count > 0 ? eventObj.Slike[0].Base64 : "", // Dodajemo banner sliku događaja
                     DatumDodavanja = DateTime.UtcNow
@@ -187,6 +194,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpDelete("{userId}/obrisi-resurs")]
+        [SelfOnly("userId")]
         public async Task<IActionResult> ObrisiResurs(string userId, [FromQuery] string eventId, [FromQuery] string resursId)
         {
             try

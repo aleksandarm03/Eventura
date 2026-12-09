@@ -1,4 +1,6 @@
+using Eventura.API.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
+using MongoDB.Driver;
 using Eventura.API.Models;
 using Eventura.API.DTOs;
 using Eventura.API.Services;
@@ -15,6 +17,7 @@ namespace Eventura.API.Controllers
     {
         private readonly NotificationService _notificationService;
         private readonly SignalRNotificationService _signalRNotificationService;
+        private IMongoDatabase Db => HttpContext.RequestServices.GetRequiredService<IMongoDatabase>();
 
         public NotificationController(
             NotificationService notificationService, 
@@ -25,6 +28,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = Access.Admin)]
         public async Task<ActionResult<List<NotificationDto>>> GetAll() =>
             Ok(await _notificationService.GetAllAsync());
 
@@ -45,6 +49,7 @@ namespace Eventura.API.Controllers
         }
 
 [HttpGet("user-notifications/{userId}")]
+[SelfOnly("userId")]
 public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(string userId)
 {
     Console.WriteLine($"Stigao zahtev za user notifications za userId: {userId}");
@@ -67,6 +72,9 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
         [Authorize]
         public async Task<ActionResult> Create([FromBody] CreateNotificationRequest request)
         {
+            if (!await Access.OwnsEventAsync(Db, User, request.EventId))
+                return Access.Forbidden();
+
             if (string.IsNullOrEmpty(request.EventId) || 
                 string.IsNullOrEmpty(request.Naziv) || 
                 string.IsNullOrEmpty(request.Tekst))
@@ -95,6 +103,9 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
         [Authorize]
         public async Task<ActionResult> CreateFromForm([FromBody] CreateNotificationRequest request)
         {
+            if (!await Access.OwnsEventAsync(Db, User, request.EventId))
+                return Access.Forbidden();
+
             if (string.IsNullOrEmpty(request.EventId) || 
                 string.IsNullOrEmpty(request.Naziv) || 
                 string.IsNullOrEmpty(request.Tekst))
@@ -123,7 +134,7 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
 
         // Novi endpoint za SignalR notifikacije
         [HttpPost("send-signalr")]
-        [Authorize]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> SendSignalRNotification([FromBody] SendSignalRNotificationRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.UserId) || 
@@ -143,7 +154,7 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
 
         // Endpoint za slanje notifikacije više korisnika
         [HttpPost("send-signalr-multiple")]
-        [Authorize]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> SendSignalRNotificationToMultiple([FromBody] SendSignalRNotificationToMultipleRequest request)
         {
             if (request == null || request.UserIds == null || !request.UserIds.Any() || 
@@ -163,7 +174,7 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
 
         // Novi endpoint-i za različite tipove notifikacija
         [HttpPost("send-success")]
-        [Authorize]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> SendSuccessNotification([FromBody] SendSignalRNotificationRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.UserId) || 
@@ -182,7 +193,7 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
         }
 
         [HttpPost("send-error")]
-        [Authorize]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> SendErrorNotification([FromBody] SendSignalRNotificationRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.UserId) || 
@@ -201,7 +212,7 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
         }
 
         [HttpPost("send-warning")]
-        [Authorize]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> SendWarningNotification([FromBody] SendSignalRNotificationRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.UserId) || 
@@ -220,7 +231,7 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
         }
 
         [HttpPost("send-info")]
-        [Authorize]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> SendInfoNotification([FromBody] SendSignalRNotificationRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.UserId) || 
@@ -239,7 +250,7 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
         }
 
         [HttpPost("send-custom")]
-        [Authorize]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> SendCustomNotification([FromBody] SendCustomSignalRNotificationRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.UserId) || 
@@ -266,6 +277,8 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
             var existing = await _notificationService.GetByIdAsync(id);
             if (existing == null)
                 return NotFound();
+            if (!await Access.OwnsEventAsync(Db, User, existing.EventId))
+                return Access.Forbidden();
 
             if (string.IsNullOrEmpty(request.Naziv) || string.IsNullOrEmpty(request.Tekst))
             {
@@ -295,6 +308,8 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
             var existing = await _notificationService.GetByIdAsync(id);
             if (existing == null)
                 return NotFound();
+            if (!await Access.OwnsEventAsync(Db, User, existing.EventId))
+                return Access.Forbidden();
 
             var result = await _notificationService.PartialUpdateAsync(id, updates);
             return result ? NoContent() : StatusCode(500);
@@ -307,6 +322,8 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
             var existing = await _notificationService.GetByIdAsync(id);
             if (existing == null)
                 return NotFound();
+            if (!await Access.OwnsEventAsync(Db, User, existing.EventId))
+                return Access.Forbidden();
 
             if (!formData.ContainsKey("naziv") || !formData.ContainsKey("tekst") || !formData.ContainsKey("tip"))
             {
@@ -342,6 +359,12 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
         [Authorize]
         public async Task<IActionResult> Delete(string id)
         {
+            var existing = await _notificationService.GetByIdAsync(id);
+            if (existing == null)
+                return NotFound();
+            if (!await Access.OwnsEventAsync(Db, User, existing.EventId))
+                return Access.Forbidden();
+
             var success = await _notificationService.DeleteAsync(id);
             return success ? NoContent() : NotFound();
         }
@@ -351,6 +374,7 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
         [Authorize]
         public async Task<IActionResult> MarkAsRead(string id, [FromBody] MarkNotificationRequest request)
         {
+            request.UserId = User.UserId();
             if (string.IsNullOrEmpty(request.UserId))
             {
                 return BadRequest("UserId je obavezan.");
@@ -365,6 +389,7 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
         [Authorize]
         public async Task<IActionResult> MarkAsDeleted(string id, [FromBody] MarkNotificationRequest request)
         {
+            request.UserId = User.UserId();
             if (string.IsNullOrEmpty(request.UserId))
             {
                 return BadRequest("UserId je obavezan.");
@@ -379,6 +404,7 @@ public async Task<ActionResult<List<UserNotificationDto>>> GetUserNotifications(
         [Authorize]
         public async Task<IActionResult> MarkAsUnread(string id, [FromBody] MarkNotificationRequest request)
         {
+            request.UserId = User.UserId();
             if (string.IsNullOrEmpty(request.UserId))
             {
                 return BadRequest("UserId je obavezan.");

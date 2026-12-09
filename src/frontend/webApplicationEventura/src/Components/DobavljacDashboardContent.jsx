@@ -316,159 +316,6 @@ export default function DobavljaciDashboard(){
       }
     };
 
-    // Zameni deleteResourcesForEventOrDay sa updateEventRemoveSupplierResources
-    const updateEventRemoveSupplierResources = async (eventId, userId, dayIdx = null) => {
-      try {
-        // 1. Dohvati ceo event
-        const eventRes = await fetch(`${config.BACKEND_BASE_URL}/api/Event/${eventId}`);
-        if (!eventRes.ok) return;
-        const event = await eventRes.json();
-        if (!event || !event.resursi) return;
-        let newResursi = [];
-        if (dayIdx !== null && event.dani && event.dani[dayIdx]) {
-          // Ukloni resurse za taj dan
-          const dan = event.dani[dayIdx];
-          const danDatum = new Date(dan.datum || dan.Datum).toISOString().slice(0, 10);
-          newResursi = event.resursi.filter(r => {
-            if ((r.vlasnikId || r.VlasnikId) !== userId) return true;
-            // Ako je moj resurs, proveri da li je vezan za taj dan
-            if (r.datumOd && r.datumDo) {
-              return !(danDatum >= r.datumOd.slice(0, 10) && danDatum <= r.datumDo.slice(0, 10));
-            }
-            return true;
-          });
-        } else {
-          // Ukloni sve resurse za ceo event
-          newResursi = event.resursi.filter(r => (r.vlasnikId || r.VlasnikId) !== userId);
-        }
-        // 2. Pošalji PATCH sa ažuriranim resursima
-        await fetch(`${config.BACKEND_BASE_URL}/api/Event/${eventId}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ resursi: newResursi })
-        });
-      } catch (e) {
-                    console.error(t('supplier_dashboard.errors.update_event_delete_resource'), e);
-      }
-    };
-
-    const updateEventAndUserOnCancel = async (eventId, userId, dayIdx = null) => {
-      try {
-        // 1. Dohvati ceo event
-        const eventRes = await fetch(`${config.BACKEND_BASE_URL}/api/Event/${eventId}`);
-        if (!eventRes.ok) return;
-        const event = await eventRes.json();
-        if (!event) return;
-        // 2. Dohvati usera
-        const userRes = await fetch(`${config.BACKEND_BASE_URL}/api/User/${userId}`);
-        if (!userRes.ok) return;
-        const user = await userRes.json();
-        if (!user) return;
-        // --- EVENT PATCH ---
-        // a) Resursi
-        let newResursi = [];
-        if (event.resursi) {
-          if (dayIdx !== null && event.dani && event.dani[dayIdx]) {
-            // Otkazivanje za jedan dan - proveri da li resurs još uvek treba za druge dane
-            const dan = event.dani[dayIdx];
-            const danDatum = new Date(dan.datum || dan.Datum).toISOString().slice(0, 10);
-            
-            newResursi = event.resursi.filter(r => {
-              // Ako resurs nije od ovog korisnika, zadrži ga
-              if ((r.vlasnikId || r.VlasnikId) !== userId) return true;
-              
-              // Ako resurs nema datum, zadrži ga
-              if (!r.datumOd || !r.datumDo) return true;
-              
-              // Proveri da li se ovaj resurs poklapa sa datumom koji se otkazuje
-              const poklapaSeSaOtkazanimDanom = danDatum >= r.datumOd.slice(0, 10) && danDatum <= r.datumDo.slice(0, 10);
-              
-              if (!poklapaSeSaOtkazanimDanom) return true; // Resurs se ne poklapa sa otkazanim danom
-              
-              // Resurs se poklapa sa otkazanim danom - proveri da li je potreban za druge dane
-              const potrebanZaDrugeDane = event.dani.some((d, idx) => {
-                if (idx === dayIdx) return false; // Preskoči otkazani dan
-                
-                const drugiDanDatum = new Date(d.datum || d.Datum).toISOString().slice(0, 10);
-                const poklapaSeSaDrugimDanom = drugiDanDatum >= r.datumOd.slice(0, 10) && drugiDanDatum <= r.datumDo.slice(0, 10);
-                
-                // Proveri da li je korisnik prijavljen na ovaj drugi dan
-                const prijavljenNaDrugiDan = (d.PrijavljeniDobavljaci || d.prijavljeniDobavljaci) && 
-                  (d.PrijavljeniDobavljaci || d.prijavljeniDobavljaci).includes(userId);
-                
-                return poklapaSeSaDrugimDanom && prijavljenNaDrugiDan;
-              });
-              
-              return potrebanZaDrugeDane; // Zadrži resurs ako je potreban za druge dane
-            });
-          } else {
-            // Otkazivanje za sve dane - ukloni sve resurse korisnika
-            newResursi = event.resursi.filter(r => (r.vlasnikId || r.VlasnikId) !== userId);
-          }
-        }
-                    // b) PrijavljeniDobavljaci
-            let newPrijavljeniDobavljaci = (event.PrijavljeniDobavljaci || []).filter(id => id !== userId);
-        // c) Dani
-        let newDani = event.dani ? [...event.dani] : [];
-        if (dayIdx !== null && newDani[dayIdx]) {
-          // Samo za jedan dan
-          newDani[dayIdx] = {
-            ...newDani[dayIdx],
-              prijavljeniDobavljaci: (newDani[dayIdx].PrijavljeniDobavljaci || []).filter(id => id !== userId),
-              prijavljeniResursi: (newDani[dayIdx].PrijavljeniResursi || []).filter(r => r.SupplierId !== userId)
-          };
-        } else {
-          // Za sve dane
-          newDani = newDani.map(dan => ({
-            ...dan,
-              prijavljeniDobavljaci: (dan.PrijavljeniDobavljaci || []).filter(id => id !== userId),
-              prijavljeniResursi: (dan.PrijavljeniResursi || []).filter(r => r.SupplierId !== userId)
-          }));
-        }
-        // PATCH event
-        await fetch(`${config.BACKEND_BASE_URL}/api/Event/${eventId}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            resursi: newResursi,
-            prijavljeniDobavljaci: newPrijavljeniDobavljaci,
-            dani: newDani
-          })
-        });
-        
-        // --- USER PATCH ---
-        // Proveri da li korisnik još uvek ima prijavljene dane za ovaj događaj
-        // Koristi newDani jer je to već ažurirana lista dana bez otkazanog dana
-        const josPrijava = newDani.some(dan => 
-          (dan.PrijavljeniDobavljaci || dan.prijavljeniDobavljaci) && 
-          (dan.PrijavljeniDobavljaci || dan.prijavljeniDobavljaci).includes(userId)
-        );
-        
-        // Ukloni događaj iz PrijavljeniEventovi samo ako korisnik više nema prijavljene dane
-        if (!josPrijava) {
-          const newPrijavljeniEventovi = (user.prijavljeniEventovi || []).filter(eid => eid !== eventId);
-          
-          const userPatchResponse = await fetch(`${config.BACKEND_BASE_URL}/api/User/${userId}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prijavljeniEventovi: newPrijavljeniEventovi })
-          });
-          
-          if (userPatchResponse.ok) {
-          } else {
-            const errorData = await userPatchResponse.text();
-            console.error(t('supplier_dashboard.errors.patch_user'), userPatchResponse.status, errorData);
-          }
-        } else {
-        }
-        
-        // Ažuriraj podatke
-        fetchUserData();
-      } catch (e) {
-        console.error(t('supplier_dashboard.errors.update_event_user_delete_links'), e);
-      }
-    };
-
     // Izmeni handleCancelApplication:
     const handleCancelApplication = async (eventId) => {
       try {
@@ -486,9 +333,6 @@ export default function DobavljaciDashboard(){
           alert(data.message || t('supplier_dashboard.errors.cancel_error'));
           return;
         }
-        
-        // Obriši sve resurse za taj događaj
-        await updateEventRemoveSupplierResources(eventId, userId, null);
         
         fetchUserData();
         
@@ -631,7 +475,11 @@ export default function DobavljaciDashboard(){
         
         if (cancelEventDialog.isDaySpecific) {
           // Otkazivanje za određeni dan
-          await updateEventAndUserOnCancel(cancelEventDialog.event.Id || cancelEventDialog.event.id, userId, cancelEventDialog.dayIndex);
+          const dayResponse = await fetch(`${config.BACKEND_BASE_URL}/api/User/${userId}/otkazi-prijavu-na-dan/${cancelEventDialog.event.Id || cancelEventDialog.event.id}/${cancelEventDialog.dayIndex}`, {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${token}` }
+          });
+          if (!dayResponse.ok) throw new Error(t("supplier_dashboard.errors.cancel_error"));
           fetchUserData();
           setToast({ show: true, message: 'Uspešno ste otkazali prijavu za dan!', type: 'success' });
           setTimeout(() => setToast({ show: false, message: '', type: '' }), 2000);
@@ -648,9 +496,6 @@ export default function DobavljaciDashboard(){
             setTimeout(() => setToast({ show: false, message: '', type: '' }), 2000);
             return;
           }
-          
-          // Obriši sve resurse za taj događaj
-          await updateEventRemoveSupplierResources(cancelEventDialog.event.Id || cancelEventDialog.event.id, userId, null);
           
           fetchUserData();
           

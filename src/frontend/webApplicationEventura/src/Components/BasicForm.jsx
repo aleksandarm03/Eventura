@@ -913,6 +913,4 @@ export default function BasicForm({
       </Snackbar>
     </div>
   );
-  
-  console.log('BasicForm component about to return, form state:', form); // Debug log
 } 

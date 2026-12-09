@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authorization;
+using Eventura.API.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using Eventura.API.Services;
 using Eventura.API.DTOs;
@@ -18,6 +20,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = Access.Admin)]
         public async Task<ActionResult<List<TransactionDto>>> GetAll() =>
             await _transactionService.GetAllAsync();
 
@@ -25,12 +28,13 @@ namespace Eventura.API.Controllers
         public async Task<ActionResult<TransactionDto>> Get(string id)
         {
             var transaction = await _transactionService.GetByIdAsync(id);
-            if (transaction is null)
+            if (transaction is null || !User.IsSelf(transaction.UserId))
                 return NotFound();
             return transaction;
         }
 
         [HttpGet("user/{userId}")]
+        [SelfOnly("userId")]
         public async Task<ActionResult<List<TransactionDto>>> GetByUserId(string userId)
         {
             var transactions = await _transactionService.GetByUserIdAsync(userId);
@@ -38,6 +42,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> Create(TransactionDto newTransaction)
         {
             await _transactionService.CreateAsync(newTransaction);

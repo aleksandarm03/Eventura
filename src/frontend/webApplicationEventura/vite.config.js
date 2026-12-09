@@ -54,7 +54,7 @@ export default defineConfig({
     port: 3000,
     host: '0.0.0.0',
     proxy: {
-      '/api': 'http://softeng.pmf.kg.ac.rs:11022'
+      '/api': process.env.VITE_BACKEND_URL || 'http://softeng.pmf.kg.ac.rs:11022'
     }
   },
   

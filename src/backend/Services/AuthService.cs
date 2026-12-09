@@ -1,3 +1,4 @@
+using Eventura.API.Infrastructure;
 using MongoDB.Driver;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -30,9 +31,13 @@ namespace Eventura.API.Services
         {
             // Osnovna validacija emaila i lozinke
             if (string.IsNullOrWhiteSpace(request.Email) || !request.Email.Contains("@"))
-                throw new ArgumentException("Neispravan email.");
+                throw new InvalidOperationException("Neispravan email.");
             if (string.IsNullOrWhiteSpace(request.Lozinka) || request.Lozinka.Length < 6)
-                throw new ArgumentException("Lozinka mora imati najmanje 6 karaktera.");
+                throw new InvalidOperationException("Lozinka mora imati najmanje 6 karaktera.");
+
+            var dozvoljeneUloge = new[] { nameof(UserRole.KORISNIK), nameof(UserRole.ORGANIZATOR), nameof(UserRole.DOBAVLJAC) };
+            if (!dozvoljeneUloge.Contains(request.Role?.ToUpperInvariant()))
+                throw new InvalidOperationException("Neispravna uloga.");
 
             // Validacija JMBG-a ako je prosleđen
             if (!string.IsNullOrWhiteSpace(request.JMBG))
@@ -42,11 +47,11 @@ namespace Eventura.API.Services
                 
                 // Proveri da li je tačno 13 karaktera
                 if (cleanJMBG.Length != 13)
-                    throw new ArgumentException("JMBG mora imati tačno 13 cifara.");
+                    throw new InvalidOperationException("JMBG mora imati tačno 13 cifara.");
                 
                 // Proveri da li su svi karakteri cifre
                 if (!cleanJMBG.All(char.IsDigit))
-                    throw new ArgumentException("JMBG može sadržati samo cifre.");
+                    throw new InvalidOperationException("JMBG može sadržati samo cifre.");
             }
 
             // Proveri da li korisnik već postoji
@@ -291,15 +296,12 @@ namespace Eventura.API.Services
             if (user == null)
                 return false;
 
-            // Ako je prosleđen reset token, proveri ga
-            if (!string.IsNullOrEmpty(resetToken))
-            {
-                if (user.PasswordResetToken != resetToken)
-                    return false;
+            // Reset token iz email-a je obavezan
+            if (string.IsNullOrEmpty(resetToken) || user.PasswordResetToken != resetToken)
+                return false;
 
-                if (user.PasswordResetTokenExpires < DateTime.UtcNow)
-                    return false;
-            }
+            if (user.PasswordResetTokenExpires == null || user.PasswordResetTokenExpires < DateTime.UtcNow)
+                return false;
 
             // Hash-uj novu lozinku
             var hashedNewPassword = BCrypt.Net.BCrypt.HashPassword(newPassword);
@@ -313,6 +315,12 @@ namespace Eventura.API.Services
             var result = await _users.UpdateOneAsync(u => u.Id == user.Id, update);
 
             return result.ModifiedCount > 0;
+        }
+
+        public async Task<string?> GenerateTokenForUserAsync(string userId)
+        {
+            var user = await _users.Find(u => u.Id == userId).FirstOrDefaultAsync();
+            return user == null ? null : GenerateJwtToken(user);
         }
 
         private string GenerateJwtToken(User user)

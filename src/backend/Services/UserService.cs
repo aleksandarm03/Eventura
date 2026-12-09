@@ -1,3 +1,4 @@
+using Eventura.API.Infrastructure;
 using Eventura.API.DTOs;
 using Eventura.API.Models;
 using MongoDB.Driver;
@@ -26,6 +27,23 @@ namespace Eventura.API.Services
         {
             var user = await _usersCollection.Find(u => u.Id == userId).FirstOrDefaultAsync();
             return user?.RefreshToken;
+        }
+
+        public async Task<bool> IsRefreshTokenExpired(string userId)
+        {
+            var user = await _usersCollection.Find(u => u.Id == userId).FirstOrDefaultAsync();
+            return user == null || user.RefreshTokenExpiry < DateTime.UtcNow;
+        }
+
+        // Podaci koje sme da vidi drugi korisnik (bez balansa, karata i ličnih podataka)
+        public static UserDto PublicView(UserDto user)
+        {
+            user.Balans = 0;
+            user.KupljeneKarte = new();
+            user.RezervisaniResursi = new();
+            user.PreferencijeKorisnika = null;
+            user.DatumRodjenja = string.Empty;
+            return user;
         }
 
         // -------------------- UPDATE REFRESH TOKEN --------------------
@@ -298,9 +316,6 @@ namespace Eventura.API.Services
                         break;
                     case "prezime":
                         existingUser.Prezime = kvp.Value?.ToString() ?? existingUser.Prezime;
-                        break;
-                    case "email":
-                        existingUser.Email = kvp.Value?.ToString() ?? existingUser.Email;
                         break;
                     case "grad":
                         existingUser.Grad = kvp.Value?.ToString() ?? existingUser.Grad;
@@ -714,6 +729,9 @@ namespace Eventura.API.Services
                 ev.Dani[danIndex].PrijavljeniDobavljaci.Remove(userId);
             }
             
+            var otkazaniResursi = ev.Dani[danIndex].PrijavljeniResursi?
+                .Where(r => r.SupplierId == userId).Select(r => r.ResourceId).ToHashSet() ?? new HashSet<string>();
+
             // Ukloni registracije resursa za taj dan
             if (ev.Dani[danIndex].PrijavljeniResursi != null)
             {
@@ -721,11 +739,17 @@ namespace Eventura.API.Services
                     .Where(r => r.SupplierId != userId)
                     .ToList();
             }
-            
+
+            ev.Resursi?.RemoveAll(r => r.VlasnikId == userId && otkazaniResursi.Contains(r.Id) &&
+                !ev.Dani.Any(d => d.PrijavljeniResursi?.Any(p => p.ResourceId == r.Id) == true));
+
+            // Ako korisnik više nije prijavljen ni na jedan dan, ukloni i prijavu na ceo događaj
+            bool josPrijava = ev.Dani.Any(d => d.PrijavljeniDobavljaci != null && d.PrijavljeniDobavljaci.Contains(userId));
+            if (!josPrijava)
+                ev.PrijavljeniDobavljaci?.Remove(userId);
+
             await eventsCollection.ReplaceOneAsync(e => e.Id == eventId, ev);
 
-            // Ako korisnik više nije prijavljen ni na jedan dan, možeš (opciono) ukloniti eventId iz user.PrijavljeniEventovi
-            bool josPrijava = ev.Dani.Any(d => d.PrijavljeniDobavljaci != null && d.PrijavljeniDobavljaci.Contains(userId));
             if (!josPrijava && user.PrijavljeniEventovi != null && user.PrijavljeniEventovi.Contains(eventId))
             {
                 user.PrijavljeniEventovi.Remove(eventId);
@@ -998,7 +1022,6 @@ namespace Eventura.API.Services
             var token = Guid.NewGuid().ToString();
             var expires = DateTime.UtcNow.AddHours(24);
             
-            Console.WriteLine($"Generated token: {token}");
             Console.WriteLine($"Token expires: {expires}");
 
             var update = Builders<User>.Update
@@ -1030,7 +1053,6 @@ namespace Eventura.API.Services
                 
                 var fullName = ($"{user.Ime} {user.Prezime}").Trim();
                 Console.WriteLine($"Sending email to: {user.Email}");
-                Console.WriteLine($"Email URL will be: {baseUrl}/confirm-email-change?token={token}");
                 await _gmailService.SendEmailChangeConfirmationAsync(user.Email, fullName, token, baseUrl);
                 Console.WriteLine("Email sent successfully");
                 return true;
@@ -1046,7 +1068,6 @@ namespace Eventura.API.Services
         // -------------------- PROMENA EMAIL-A: POTVRDA --------------------
         public async Task<bool> ConfirmEmailChangeAsync(string token)
         {
-            Console.WriteLine($"=== ConfirmEmailChangeAsync called with token: {token} ===");
             
             if (string.IsNullOrWhiteSpace(token)) 
             {
@@ -1203,7 +1224,9 @@ namespace Eventura.API.Services
         // -------------------- REVERT EMAIL-A (vraćanje na stari) --------------------
         public async Task<bool> RevertEmailAsync(string token, string oldEmail, string userId)
         {
-            if (string.IsNullOrWhiteSpace(token) || string.IsNullOrWhiteSpace(oldEmail) || string.IsNullOrWhiteSpace(userId)) 
+            if (string.IsNullOrWhiteSpace(token) || string.IsNullOrWhiteSpace(oldEmail) || !MongoDB.Bson.ObjectId.TryParse(userId, out _)) 
+                return false;
+            if (await _usersCollection.Find(u => u.Email == oldEmail && u.Id != userId).AnyAsync())
                 return false;
 
             var user = await _usersCollection.Find(u => u.Id == userId).FirstOrDefaultAsync();

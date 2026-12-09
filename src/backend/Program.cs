@@ -1,4 +1,6 @@
+using Eventura.API.Infrastructure;
 using Eventura.API.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.OpenApi.Models;
 using MongoDB.Driver;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -29,7 +31,7 @@ builder.Configuration.AddEnvironmentVariables();
 builder.Services.AddSignalR();
 
 // Dodavanje servisa u DI container
-builder.Services.AddControllers()
+builder.Services.AddControllers(options => options.Filters.Add<HidePromoCodesFilter>())
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
@@ -63,7 +65,9 @@ builder.Services.AddCors(options =>
         policy =>
         {
             policy.WithOrigins(
-                      "http://softeng.pmf.kg.ac.rs:11023"
+                      "http://softeng.pmf.kg.ac.rs:11023",
+                      "http://localhost:3000",
+                      "http://localhost:8081" // Expo web (mobilna aplikacija u browseru)
                   )
                   .AllowAnyMethod()
                   .AllowAnyHeader()
@@ -115,6 +119,7 @@ builder.Services.AddScoped<TransactionService>();
 builder.Services.AddScoped<BraintreeService>();
 builder.Services.AddSingleton<ITimeService, TimeService>();
 builder.Services.AddScoped<CartService>();
+builder.Services.AddScoped<CheckoutService>();
 builder.Services.AddScoped<ResourceReservationService>();
 builder.Services.AddScoped<PromoCodeService>(provider =>
 {
@@ -166,6 +171,25 @@ builder.Services.AddAuthentication(options =>
         IssuerSigningKey = new SymmetricSecurityKey(key),
         ClockSkew = TimeSpan.Zero // odmah ističe bez dodatnog kašnjenja
     };
+    // SignalR preko WebSocket-a šalje token kroz query string
+    options.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            var accessToken = context.Request.Query["access_token"];
+            if (!string.IsNullOrEmpty(accessToken) && context.HttpContext.Request.Path.StartsWithSegments("/notificationHub"))
+                context.Token = accessToken;
+            return Task.CompletedTask;
+        }
+    };
+});
+
+// Sve rute traže prijavljenog korisnika, osim onih sa [AllowAnonymous]
+builder.Services.AddAuthorization(options =>
+{
+    var policy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().RequireClaim("id").Build();
+    options.DefaultPolicy = policy;
+    options.FallbackPolicy = policy;
 });
 
 

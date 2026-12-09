@@ -221,36 +221,6 @@ export const eventService = {
         }
     },
 
-    // Dobijanje događaja organizatora
-    async getOrganizerEvents() {
-        try {
-            const token = localStorage.getItem('authToken');
-            
-            if (!token) {
-                throw new Error('Niste ulogovani. Molimo prijavite se.');
-            }
-
-            const response = await fetch(`${API_BASE_URL}/Event/organizer`, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                }
-            });
-
-            if (!response.ok) {
-                const errorData = await response.text();
-                throw new Error(errorData || 'Greška pri učitavanju događaja');
-            }
-
-            const data = await response.json();
-            return data;
-        } catch (error) {
-            console.error('Get organizer events error:', error);
-            throw error;
-        }
-    },
-
     // Dobijanje svih gradova
     async getAllCities() {
         try {

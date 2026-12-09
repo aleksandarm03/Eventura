@@ -65,7 +65,6 @@ namespace Eventura.API.Controllers
         public async Task<ActionResult<CustomIconDto>> Create([FromBody] CustomIconDto newIcon)
         {
             Console.WriteLine("CustomIcon Create endpoint called");
-            Console.WriteLine($"Authorization header: {Request.Headers["Authorization"]}");
             
             var userId = User.FindFirstValue("id") ?? User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
             Console.WriteLine($"Extracted userId: {userId}");

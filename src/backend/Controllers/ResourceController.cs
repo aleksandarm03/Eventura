@@ -1,3 +1,4 @@
+using Eventura.API.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using Eventura.API.Models;
 using Eventura.API.DTOs;
@@ -32,6 +33,7 @@ namespace Eventura.API.Controllers
         [HttpPost]
         public async Task<ActionResult> Create(ResourceDto newResource)
         {
+            newResource.VlasnikId = User.UserId();
             var created = await _resourceService.CreateAndReturnAsync(newResource);
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
@@ -43,7 +45,11 @@ namespace Eventura.API.Controllers
             if (existing == null)
                 return NotFound();
 
+            if (!User.IsSelf(existing.VlasnikId))
+                return Access.Forbidden();
+
             updatedResource.Id = id;
+            updatedResource.VlasnikId = existing.VlasnikId;
             var result = await _resourceService.UpdateAsync(id, updatedResource);
             return result ? NoContent() : StatusCode(500);
         }
@@ -55,6 +61,11 @@ namespace Eventura.API.Controllers
             if (existing == null)
                 return NotFound();
 
+            if (!User.IsSelf(existing.VlasnikId))
+                return Access.Forbidden();
+            foreach (var key in updates.Keys.Where(k => k.Equals("vlasnikId", StringComparison.OrdinalIgnoreCase)).ToList())
+                updates.Remove(key);
+
             var result = await _resourceService.PatchAsync(id, updates);
             return result ? NoContent() : StatusCode(500);
         }
@@ -62,6 +73,9 @@ namespace Eventura.API.Controllers
         [HttpDelete("{id:length(24)}")]
         public async Task<IActionResult> Delete(string id)
         {
+            var existing = await _resourceService.GetByIdAsync(id);
+            if (existing != null && !User.IsSelf(existing.VlasnikId))
+                return Access.Forbidden();
             var success = await _resourceService.DeleteAsync(id);
             return success ? NoContent() : NotFound();
         }

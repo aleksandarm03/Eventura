@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authorization;
+using Eventura.API.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using MongoDB.Driver;
 using Eventura.API.Models;
@@ -27,6 +29,7 @@ namespace Eventura.API.Controllers
         [HttpPost("reserve")]
         public async Task<IActionResult> ReserveResources([FromBody] ReserveResourcesRequest request)
         {
+            request.UserId = User.UserId(); // rezervacija uvek za prijavljenog korisnika
             try
             {
                 // Proveri da li korisnik postoji
@@ -43,6 +46,9 @@ namespace Eventura.API.Controllers
                 var validationResult = await ValidateResourceAvailability(request.EventId, request.Resources);
                 if (!validationResult.IsValid)
                     return BadRequest(validationResult.ErrorMessage);
+
+                if (HasPaidResource(eventObj, request.Resources))
+                    return BadRequest("Plaćeni resursi se rezervišu kroz korpu i plaćanje");
 
                 // Dodaj rezervacije u korisnikov profil
                 var rezervisaniResursi = request.Resources.Select(r => new User.RezervisanResurs
@@ -74,6 +80,7 @@ namespace Eventura.API.Controllers
         /// Proverava dostupnost resursa za događaj
         /// </summary>
         [HttpGet("availability/{eventId}")]
+        [AllowAnonymous]
         public async Task<IActionResult> CheckResourceAvailability(string eventId)
         {
             try
@@ -109,6 +116,7 @@ namespace Eventura.API.Controllers
         /// Uklanja rezervaciju resursa
         /// </summary>
         [HttpDelete("cancel/{userId}/{eventId}/{resursId}")]
+        [EventOwner("eventId", OrSelf = "userId")]
         public async Task<IActionResult> CancelResourceReservation(string userId, string eventId, string resursId)
         {
             try
@@ -178,6 +186,7 @@ namespace Eventura.API.Controllers
         [HttpPost("bulk-reserve")]
         public async Task<IActionResult> BulkReserveResources([FromBody] BulkReserveResourcesRequest request)
         {
+            request.UserId = User.UserId(); // rezervacija uvek za prijavljenog korisnika
             try
             {
                 // Proveri da li korisnik postoji
@@ -191,6 +200,10 @@ namespace Eventura.API.Controllers
                     var validationResult = await ValidateResourceAvailability(eventResources.EventId, eventResources.Resources);
                     if (!validationResult.IsValid)
                         return BadRequest(validationResult.ErrorMessage);
+
+                    var ev = await _eventsCollection.Find(e => e.Id == eventResources.EventId).FirstOrDefaultAsync();
+                    if (HasPaidResource(ev, eventResources.Resources))
+                        return BadRequest("Plaćeni resursi se rezervišu kroz korpu i plaćanje");
                 }
 
                 // Dodaj sve rezervacije u korisnikov profil
@@ -228,6 +241,9 @@ namespace Eventura.API.Controllers
             }
         }
 
+        private static bool HasPaidResource(Event? ev, List<ResourceReservationRequest> resources) =>
+            resources.Any(r => (ev?.Resursi?.FirstOrDefault(x => x.Id == r.ResursId)?.Rezervacija?.Cena ?? 0) > 0);
+
         private async Task<ValidationResult> ValidateResourceAvailability(string eventId, List<ResourceReservationRequest> resources)
         {
             var eventObj = await _eventsCollection.Find(e => e.Id == eventId).FirstOrDefaultAsync();
@@ -245,6 +261,9 @@ namespace Eventura.API.Controllers
                 var rezervacija = eventResource.Rezervacija;
                 if (rezervacija == null || !rezervacija.ZaRezervaciju)
                     return new ValidationResult { IsValid = false, ErrorMessage = $"Resurs {eventResource.Naziv} nije dostupan za rezervaciju" };
+
+                if (resource.Kolicina <= 0)
+                    return new ValidationResult { IsValid = false, ErrorMessage = "Količina mora biti veća od nule" };
 
                 var dostupno = Math.Max(0, rezervacija.Kolicina - rezervacija.Rezervisano);
                 if (resource.Kolicina > dostupno)

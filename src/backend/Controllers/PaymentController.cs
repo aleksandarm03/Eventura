@@ -28,7 +28,6 @@ namespace Eventura.API.Controllers
             try
             {
                 var token = await _braintreeService.GenerateClientTokenAsync();
-                Console.WriteLine("Braintree client token: " + token);
                 return Ok(new { clientToken = token });
             }
             catch (Exception ex)

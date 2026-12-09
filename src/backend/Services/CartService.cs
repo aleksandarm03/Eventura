@@ -1,3 +1,4 @@
+using Eventura.API.Infrastructure;
 using Eventura.API.Models;
 using Eventura.API.DTOs;
 using MongoDB.Driver;
@@ -22,7 +23,7 @@ public class CartService
         public async Task<bool> AddToCartAsync(string userId, CartItemDto item)
         {
             var user = await _usersCollection.Find(u => u.Id == userId).FirstOrDefaultAsync();
-            if (user == null)
+            if (user == null || item.Kolicina <= 0)
                 return false;
 
             // Validacija događaja
@@ -127,7 +128,7 @@ public class CartService
                 // Za legacy karte, ne možemo da validiramo dostupnost jer nemamo informacije o količini
                 // Stoga ćemo dozvoliti dodavanje u korpu bez validacije
                 ukupnaKolicina = int.MaxValue; // Dozvoli bilo koju količinu
-                ukupnaCena = item.Cena; // Koristi cenu iz DTO-a
+                ukupnaCena = 0; // cena iz zahteva se ne prihvata
                 ukupnoKupljenih = 0;
             }
             else

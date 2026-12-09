@@ -981,16 +981,6 @@ export default function CartScreen({ navigation }) {
       setPaying(false);
       if (result.message === 'Plaćanje uspešno.') {
         
-        // Rezerviši resurse nakon uspešnog plaćanja
-        if (Object.keys(cartResources).length > 0) {
-          try {
-            await reserveResourcesAfterPayment();
-          } catch (error) {
-            console.error('Greška pri rezervaciji resursa:', error);
-            // Ne prekidamo proces ako rezervacija resursa ne uspe
-          }
-        }
-        
         setShowSuccess(true);
         setModalVisible(true);
         fetchCart(); // Očisti korpu
@@ -1006,41 +996,6 @@ export default function CartScreen({ navigation }) {
     } catch (error) {
       setPaying(false);
       Alert.alert(t('cart.ticket-card.error'), error.message || t('cart.payment.paymentErrorLog'));
-    }
-  };
-
-  // Rezervacija resursa nakon uspešnog plaćanja
-  const reserveResourcesAfterPayment = async () => {
-    try {
-      if (!userData?.id) {
-        throw new Error('Korisnik nije prijavljen');
-      }
-
-      // Pripremi podatke za rezervaciju
-      for (const [eventId, eventResources] of Object.entries(cartResources)) {
-        const resourcesToReserve = eventResources.map(resource => ({
-          ResursId: resource.resursId || resource.ResursId || resource.id,
-          Kolicina: 1, // Uvek je 1 jer ne podržavamo povećanje količine
-          Cena: resource.cena || resource.Cena || 0
-        }));
-
-        if (resourcesToReserve.length > 0) {
-          const reservationRequest = {
-            UserId: userData.id,
-            EventId: eventId,
-            Resources: resourcesToReserve
-          };
-
-          // Pozovi API za rezervaciju resursa
-          const response = await apiService.fetchWithAuth('/api/resourcereservation/reserve', {
-            method: 'POST',
-            body: JSON.stringify(reservationRequest)
-          });
-        }
-      }
-    } catch (error) {
-      console.error('Greška pri rezervaciji resursa:', error);
-      throw error;
     }
   };
 

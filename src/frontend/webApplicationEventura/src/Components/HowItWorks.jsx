@@ -40,7 +40,7 @@ export default function HowItWorks() {
         
         <div className="steps-container">
           {steps.map((step) => (
-            <div className="step-card">
+            <div className="step-card" key={step.id}>
               <div className="icon-container">
                 {step.icon}
               </div>

@@ -271,59 +271,6 @@ const EventDetails = () => {
     });
   };
 
-  // Funkcija za rezervaciju resursa direktno iz EventDetails
-  const handleReserveResource = async (resource) => {
-    if (!userData?.id) {
-      Alert.alert(t('eventDetails.error-text'), t('eventDetails.sign-in-resources-reservation'));
-      return;
-    }
-
-    try {
-      setReservingResource(true);
-      
-      const reservationRequest = {
-        UserId: userData.id,
-        EventId: eventIdRef.current,
-        Resources: [{
-          ResursId: resource.resursId || resource.ResursId || resource.id,
-          Kolicina: 1, // Uvek 1 za resurse
-          Cena: resource.cena || resource.Cena || 0
-        }]
-      };
-
-      const response = await apiService.fetchWithAuth('/api/resourcereservation/reserve', {
-        method: 'POST',
-        body: JSON.stringify(reservationRequest)
-      });
-
-      if (response) {
-        // Dodaj u listu rezervisanih resursa
-        setReservedResources(prev => [...prev, resource]);
-        
-        // Osveži listu resursa da se prikaže ažurirana dostupnost
-        const eventId = eventIdRef.current;
-        const url = `/api/resourcereservation/availability/${eventId}`;
-        const updatedResources = await apiService.fetchWithAuth(url);
-        
-        if (updatedResources && Array.isArray(updatedResources)) {
-          setEventResources(updatedResources);
-        }
-
-        Alert.alert(
-            t('eventDetails.succesfull-reservation-v1'), 
-          `${t('eventDetails.succesfull-reservation-v2')} "${resource.naziv || resource.Naziv}" ${t('eventDetails.succesfull-reservation-v3')}`
-        );
-      }
-    } catch (error) {
-      Alert.alert(
-        t('eventDetails.error-text'), 
-        t('eventDetails.reservation-resource-error')
-      );
-    } finally {
-      setReservingResource(false);
-    }
-  };
-
   // Dohvati resurse za event
   useEffect(() => {
     const fetchEventResources = async () => {

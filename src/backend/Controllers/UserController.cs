@@ -1,3 +1,4 @@
+using Eventura.API.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using Eventura.API.Services;
 using Eventura.API.DTOs;
@@ -86,6 +87,7 @@ namespace Eventura.API.Controllers
 //====================================================================================================================
 
         [HttpGet]
+        [Authorize(Roles = Access.Admin)]
         public async Task<ActionResult<List<UserDto>>> GetAll() =>
             await _userService.GetAllAsync();
 
@@ -95,7 +97,7 @@ namespace Eventura.API.Controllers
             var user = await _userService.GetByIdAsync(id);
             if (user is null)
                 return NotFound();
-            return user;
+            return User.IsSelf(id) ? user : UserService.PublicView(user);
         }
 
         // [HttpPost]
@@ -139,6 +141,7 @@ namespace Eventura.API.Controllers
             return Ok(updatedUser);
         }
         [HttpPut("{id}")]
+        [SelfOnly("id")]
         public async Task<IActionResult> Update(string id, UserDto updatedUser)
         {
             var existing = await _userService.GetByIdAsync(id);
@@ -230,6 +233,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPatch("{id}")]
+        [SelfOnly("id")]
         public async Task<IActionResult> Patch(string id, [FromBody] Dictionary<string, object> updates)
         {
             var result = await _userService.PatchAsync(id, updates);
@@ -239,6 +243,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpDelete("{id}")]
+        [SelfOnly("id")]
         public async Task<IActionResult> Delete(string id)
         {
             var existing = await _userService.GetByIdAsync(id);
@@ -250,6 +255,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("{userId}/prijavi-na-dogadjaj/{eventId}")]
+        [EventOwner("eventId", OrSelf = "userId")]
         public async Task<IActionResult> PrijaviNaDogadjaj(string userId, string eventId, [FromBody] SelectedResourcesRequest? request = null)
         {
             var success = await _userService.PrijaviDobavljacaNaDogadjaj(userId, eventId, request?.SelectedResources);
@@ -259,6 +265,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("{userId}/prijavi-na-dan/{eventId}/{danIndex}")]
+        [EventOwner("eventId", OrSelf = "userId")]
         public async Task<IActionResult> PrijaviNaDan(string userId, string eventId, int danIndex, [FromBody] SelectedResourcesRequest? request = null)
         {
             var success = await _userService.PrijaviDobavljacaNaDan(userId, eventId, danIndex, request?.SelectedResources);
@@ -268,6 +275,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("{userId}/otkazi-prijavu/{eventId}")]
+        [EventOwner("eventId", OrSelf = "userId")]
         public async Task<IActionResult> OtkaziPrijavu(string userId, string eventId)
         {
             var success = await _userService.OtkaziPrijavuNaDogadjaj(userId, eventId);
@@ -277,6 +285,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("{userId}/otkazi-prijavu-na-dan/{eventId}/{danIndex}")]
+        [EventOwner("eventId", OrSelf = "userId")]
         public async Task<IActionResult> OtkaziPrijavuNaDan(string userId, string eventId, int danIndex)
         {
             var success = await _userService.OtkaziPrijavuNaDan(userId, eventId, danIndex);
@@ -289,14 +298,14 @@ namespace Eventura.API.Controllers
         public async Task<IActionResult> GetActiveSuppliers()
         {
             var activeSuppliers = await _userService.GetActiveSuppliersAsync();
-            return Ok(activeSuppliers);
+            return Ok(activeSuppliers.Select(UserService.PublicView));
         }
 
         [HttpGet("active-suppliers/{eventId}")]
         public async Task<IActionResult> GetActiveSuppliersForEvent(string eventId)
         {
             var activeSuppliers = await _userService.GetActiveSuppliersForEventAsync(eventId);
-            return Ok(activeSuppliers);
+            return Ok(activeSuppliers.Select(UserService.PublicView));
         }
 
         [HttpGet("{userId}/resource-types")]
@@ -335,83 +344,18 @@ namespace Eventura.API.Controllers
             if (request == null)
                 return BadRequest(new { message = "Request body je null." });
                 
-            var success = await _userService.PayWithBalanceAsync(userId, request.Amount);
-            if (!success) return BadRequest(new { message = "Nedovoljno sredstava ili neispravan iznos." });
-            
-            // Nakon uspešnog plaćanja, kreiraj karte iz korpe i rezervacije resursa
-            try
-            {
-                var ticketIds = new List<string>();
-                var resourceReservationIds = new List<string>();
-                
-                // Uzmi sadržaj korpe
-                var cartItems = await _cartService.GetCartItemsAsync(userId);
-                
-                if (cartItems != null && cartItems.Count > 0)
-                {
-                    // Kreiraj request za kreiranje karata
-                    var createTicketsRequest = new CreateTicketsRequest
-                    {
-                        UserId = userId,
-                        TotalAmount = request.Amount,
-                        AppliedPromoCodes = request.AppliedPromoCodes,
-                        CartItems = cartItems.Select(item => new CartItemDto
-                        {
-                            EventId = item.EventId,
-                            TipKarte = item.TipKarte,
-                            Kolicina = item.Kolicina,
-                            Cena = item.Cena,
-                            // Dodaj nova polja za tip karte
-                            TicketCategory = item.TicketCategory,
-                            Dan = item.Dan,
-                            Datum = item.Datum
-                        }).ToList()
-                    };
+            var checkout = HttpContext.RequestServices.GetRequiredService<CheckoutService>();
+            var result = await checkout.PayAsync(userId, request);
+            if (!result.Success) return BadRequest(new { message = result.Message });
 
-                    // Kreiraj karte
-                    ticketIds = await _ticketService.CreateTicketsFromCartAsync(createTicketsRequest);
-                    
-                    // Očisti korpu
-                    var clearResult = await _cartService.ClearCartAsync(userId);
-                }
-
-                // Kreiraj rezervacije resursa
-                if (request.ResourceReservations != null && request.ResourceReservations.Count > 0)
-                {
-                    var resourceReservationService = HttpContext.RequestServices.GetService(typeof(ResourceReservationService)) as ResourceReservationService;
-                    if (resourceReservationService != null)
-                    {
-                        foreach (var reservationRequest in request.ResourceReservations)
-                        {
-                            var createReservationRequest = new CreateResourceReservationRequest
-                            {
-                                EventId = reservationRequest.EventId,
-                                ResourceId = reservationRequest.ResourceId,
-                                DayIndex = reservationRequest.DayIndex,
-                                Quantity = reservationRequest.Quantity
-                            };
-
-                            var reservationResult = await resourceReservationService.CreateReservationAsync(userId, createReservationRequest);
-                            if (reservationResult.Success && reservationResult.Reservation != null)
-                            {
-                                resourceReservationIds.Add(reservationResult.Reservation.Id);
-                            }
-                        }
-                    }
-                }
-                
-                return Ok(new { 
-                    message = "Plaćanje uspešno.", 
-                    ticketIds = ticketIds,
-                    ticketsCreated = ticketIds?.Count ?? 0,
-                    resourceReservationIds = resourceReservationIds,
-                    resourceReservationsCreated = resourceReservationIds?.Count ?? 0
-                });
-            }
-            catch (Exception ex)
-            {
-                return Ok(new { message = "Plaćanje uspešno, ali greška pri kreiranju karata ili rezervacija." });
-            }
+            return Ok(new {
+                message = result.Message,
+                total = result.Total,
+                ticketIds = result.TicketIds,
+                ticketsCreated = result.TicketIds?.Count ?? 0,
+                resourceReservationIds = result.ReservationIds,
+                resourceReservationsCreated = (result.ReservationIds?.Count ?? 0) + result.ResourcesReserved
+            });
         }
 
         [HttpGet("transactions")]
@@ -426,6 +370,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpDelete("{userId}/resource/{resourceId}")]
+        [SelfOnly("userId")]
         public async Task<IActionResult> DeleteResourceFromUser(string userId, string resourceId)
         {
             var user = await _userService.GetByIdAsync(userId);
@@ -439,6 +384,7 @@ namespace Eventura.API.Controllers
 
 
         [HttpDelete("{supplierId}/remove-event/{eventId}")]
+        [EventOwner("eventId", OrSelf = "supplierId")]
         public async Task<IActionResult> RemoveEventFromSupplier(string supplierId, string eventId)
         {
             var success = await _userService.RemoveEventFromSupplierAsync(supplierId, eventId);
@@ -466,6 +412,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("confirm-email-change")]
+        [AllowAnonymous]
         public async Task<IActionResult> ConfirmEmailChange([FromBody] ConfirmEmailChangeRequest request)
         {
             if (request == null || string.IsNullOrWhiteSpace(request.Token))
@@ -537,6 +484,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("deactivate-account")]
+        [AllowAnonymous]
         public async Task<IActionResult> DeactivateAccount([FromBody] DeactivationRequest request)
         {
             if (string.IsNullOrEmpty(request.Token))
@@ -610,6 +558,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("revert-email")]
+        [AllowAnonymous]
         public async Task<IActionResult> RevertEmail([FromQuery] string token, [FromQuery] string oldEmail, [FromQuery] string userId)
         {
             if (string.IsNullOrEmpty(token) || string.IsNullOrEmpty(oldEmail) || string.IsNullOrEmpty(userId))

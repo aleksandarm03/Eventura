@@ -213,7 +213,7 @@ const Map = ({
         if (!eventId) return;
         const fetchBoundaries = async () => {
             try {
-                const response = await apiFetch(`${config.API_BASE_URL}/event/${eventId}/boundaries`);
+                const response = await fetch(`${config.API_BASE_URL}/event/${eventId}/boundaries`);
                 if (response && Array.isArray(response)) {
                     setBoundaries(response);
                 }

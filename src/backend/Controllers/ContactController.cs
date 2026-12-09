@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authorization;
+using Eventura.API.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using Eventura.API.Services;
 using System.Threading.Tasks;
@@ -24,6 +26,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("send")]
+        [AllowAnonymous]
         public async Task<IActionResult> Send([FromBody] ContactRequest request)
         {
             if (string.IsNullOrWhiteSpace(request.Name) || string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Message))
@@ -58,6 +61,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("welcome")]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> SendWelcomeEmail([FromBody] WelcomeEmailRequest request)
         {
             if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.UserName))
@@ -94,6 +98,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("event-confirmation")]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> SendEventConfirmation([FromBody] EventConfirmationRequest request)
         {
             if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.UserName) || 
@@ -132,6 +137,7 @@ namespace Eventura.API.Controllers
         }
 
         [HttpPost("new-event-notification")]
+        [Authorize(Roles = Access.Admin)]
         public async Task<IActionResult> SendNewEventNotification([FromBody] NewEventNotificationRequest request)
         {
             if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.UserName) || 

@@ -1,26 +1,11 @@
 // Service Worker za Eventura aplikaciju
-const CACHE_NAME = 'eventura-v1';
-const STATIC_CACHE = 'eventura-static-v1';
-const DYNAMIC_CACHE = 'eventura-dynamic-v1';
+// Verzija je podignuta da bi se obrisao stari keš u kom su bili i privatni API odgovori
+const STATIC_CACHE = 'eventura-static-v2';
+const DYNAMIC_CACHE = 'eventura-dynamic-v2';
 
 // Resursi za offline funkcionalnost
 const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/src/main.jsx',
-  '/src/App.css',
-  '/src/index.css',
-  '/images/logo.webp',
-  '/images/hero-banner.webp',
-  '/images/profile-avatar.webp',
-  '/images/placeholder.jpg'
-];
-
-// API rute za keširanje
-const API_ROUTES = [
-  '/api/auth/login',
-  '/api/user/',
-  '/api/event/'
+  '/logoEventura.png'
 ];
 
 // Install event - keširaj statičke resurse
@@ -71,60 +56,8 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Strategija za statičke resurse
-  if (STATIC_ASSETS.includes(url.pathname)) {
-    event.respondWith(
-      caches.match(request)
-        .then(response => {
-          if (response) {
-            return response; // Vrati iz keša
-          }
-          return fetch(request)
-            .then(response => {
-              // Keširaj novi odgovor
-              if (response.status === 200) {
-                const responseClone = response.clone();
-                caches.open(STATIC_CACHE)
-                  .then(cache => cache.put(request, responseClone));
-              }
-              return response;
-            });
-        })
-    );
-    return;
-  }
-
-  // Strategija za API pozive
-  if (url.pathname.startsWith('/api/')) {
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          // Keširaj API odgovore
-          if (response.status === 200) {
-            const responseClone = response.clone();
-            caches.open(DYNAMIC_CACHE)
-              .then(cache => cache.put(request, responseClone));
-          }
-          return response;
-        })
-        .catch(() => {
-          // Fallback na keš ako je offline
-          return caches.match(request)
-            .then(response => {
-              if (response) {
-                return response;
-              }
-              // Vrati offline response
-              return new Response(
-                JSON.stringify({ error: 'Offline mode - no cached data' }),
-                { 
-                  status: 503,
-                  headers: { 'Content-Type': 'application/json' }
-                }
-              );
-            });
-        })
-    );
+  // API odgovori (privatni podaci), izmene i tuđi domeni se ne keširaju
+  if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) {
     return;
   }
 
@@ -188,8 +121,8 @@ self.addEventListener('push', (event) => {
   
   const options = {
     body: event.data ? event.data.text() : 'Nova notifikacija',
-    icon: '/images/logo.webp',
-    badge: '/images/logo.webp',
+    icon: '/logoEventura.png',
+    badge: '/logoEventura.png',
     vibrate: [100, 50, 100],
     data: {
       dateOfArrival: Date.now(),

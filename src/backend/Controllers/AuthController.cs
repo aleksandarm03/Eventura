@@ -1,3 +1,4 @@
+using Eventura.API.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using Eventura.API.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -26,6 +27,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("register")]
+    [AllowAnonymous]
     public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     {
         try
@@ -53,6 +55,7 @@ public class AuthController : ControllerBase
 
 
     [HttpGet("verify-email")]
+    [AllowAnonymous]
     public async Task<IActionResult> VerifyEmail([FromQuery] string token)
     {
         if (string.IsNullOrEmpty(token))
@@ -81,6 +84,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("login")]
+    [AllowAnonymous]
     public async Task<IActionResult> Login(LoginRequest request)
     {
         var token = await _authService.LoginAsync(request);
@@ -102,37 +106,7 @@ public class AuthController : ControllerBase
         return Ok(new { token, refreshToken });
     }
 
-    [HttpGet("debug/pending-registrations")]
-    public async Task<IActionResult> GetPendingRegistrations()
-    {
-        try
-        {
-            var pendingRegistrations = await _authService.GetPendingRegistrationsAsync();
-            return Ok(pendingRegistrations);
-        }
-        catch (Exception ex)
-        {
-            return StatusCode(500, new { message = ex.Message });
-        }
-    }
 
-    [HttpDelete("debug/delete-user/{email}")]
-    public async Task<IActionResult> DeleteUser(string email)
-    {
-        try
-        {
-            var success = await _authService.DeleteUserAsync(email);
-            if (success)
-            {
-                return Ok(new { message = "Korisnik je uspešno obrisan." });
-            }
-            return NotFound(new { message = "Korisnik nije pronađen." });
-        }
-        catch (Exception ex)
-        {
-            return StatusCode(500, new { message = ex.Message });
-        }
-    }
 
     [HttpPost("change-password")]
     [Authorize]
@@ -162,6 +136,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("forgot-password")]
+    [AllowAnonymous]
     public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequest request)
     {
         if (!ModelState.IsValid)
@@ -182,6 +157,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("reset-password")]
+    [AllowAnonymous]
     public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordRequest request)
     {
         if (!ModelState.IsValid)
@@ -196,12 +172,13 @@ public class AuthController : ControllerBase
         var success = await _authService.ResetPasswordAsync(request.Email, request.NewPassword, request.Token);
 
         if (!success)
-            return BadRequest(new { message = "Email adresa nije pronađena u sistemu." });
+            return BadRequest(new { message = "Nevažeći ili istekli token za reset lozinke." });
 
         return Ok(new { message = "Lozinka je uspešno promenjena." });
     }
 
     [HttpPost("refresh-token")]
+    [AllowAnonymous]
     public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenRequest request)
     {
         // Dobij ClaimsPrincipal iz istekao tokena
@@ -214,26 +191,12 @@ public class AuthController : ControllerBase
 
         // Dohvati sačuvani refresh token iz baze
         var savedRefreshToken = await _userService.GetRefreshToken(userId);
-        if (savedRefreshToken != request.RefreshToken) return Unauthorized();
+        if (string.IsNullOrEmpty(savedRefreshToken) || savedRefreshToken != request.RefreshToken) return Unauthorized();
+        if (await _userService.IsRefreshTokenExpired(userId)) return Unauthorized();
 
-        // Generiši novi access token korišćenjem istih JWT postavki kao i ostatak aplikacije
-        var jwtKey = _configuration["Jwt:Key"];
-        var jwtIssuer = _configuration["Jwt:Issuer"];
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey!));
-        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
-        var tokenDescriptor = new SecurityTokenDescriptor
-        {
-            Subject = new ClaimsIdentity(principal.Claims),
-            Expires = DateTime.UtcNow.AddHours(2),
-            Issuer = jwtIssuer,
-            Audience = jwtIssuer,
-            SigningCredentials = creds
-        };
-
-        var tokenHandler = new JwtSecurityTokenHandler();
-        var createdToken = tokenHandler.CreateToken(tokenDescriptor);
-        var newAccessToken = tokenHandler.WriteToken(createdToken);
+        // Novi access token pravimo iz aktuelnih podataka korisnika (uloga, email)
+        var newAccessToken = await _authService.GenerateTokenForUserAsync(userId);
+        if (newAccessToken == null) return Unauthorized();
 
         // Generiši novi refresh token
         var newRefreshToken = TokenService.GenerateRefreshToken();

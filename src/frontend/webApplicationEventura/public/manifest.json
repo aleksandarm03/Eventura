@@ -1,0 +1,15 @@
+{
+  "name": "Eventura",
+  "short_name": "Eventura",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1976d2",
+  "icons": [
+    {
+      "src": "/logoEventura.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}

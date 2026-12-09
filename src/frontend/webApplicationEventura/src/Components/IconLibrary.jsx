@@ -64,7 +64,7 @@ const IconLibrary = ({ open, onClose, onSelectIcon }) => {
       }
 
       // Učitavamo samo ikonice trenutnog korisnika
-      const response = await fetch(`${config.API_BASE_URL}/CustomIcon/my`, {
+      const response = await fetch(`${config.API_BASE_URL}/CustomIcon/my-icons`, {
         headers
       });
       if (response.ok) {

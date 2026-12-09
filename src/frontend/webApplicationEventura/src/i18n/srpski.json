@@ -50,7 +50,11 @@
         }
       },
       "Text pina": "Tekst pina"
-    }
+    },
+    "delete_boundary": "Obriši granicu",
+    "start_point": "Početna tačka",
+    "current_point": "Trenutna tačka",
+    "right_click_undo": "Desni klik za poništavanje"
   },
   "custom_icons": {
     "upload": {
@@ -117,7 +121,8 @@
     "close": "Zatvori",
     "loading": "Učitavanje...",
     "uploading": "Upload-ujem...",
-    "save": "Sačuvaj"
+    "save": "Sačuvaj",
+    "delete": "Obriši"
   },
   "upcoming_events": {
     "period_options": {
@@ -668,7 +673,10 @@
       "input-city": "Unesite grad...",
       "date-error": "Datum početka ne može biti pre datuma završetka",
       "no-events-with-filters": "Nema događaja koji odgovaraju zadatim filterima. Pokušajte da promenite kriterijume pretrage."
-    }
+    },
+    "login_error": "Niste prijavljeni.",
+    "userId_error": "ID korisnika nije pronađen.",
+    "loading_data_error": "Greška pri učitavanju podataka."
   },
   "supplier-categories": {
     "audio": "Audio",
@@ -954,7 +962,9 @@
     "companyAddress": "Adresa firme",
     "companyDescription": "Opis firme",
     "companyDescriptionPlaceholder": "Unesite opis vaše firme...",
-    "selectCompanyLogo": "Izaberi logo firme"
+    "selectCompanyLogo": "Izaberi logo firme",
+    "companyLogo": "Logo kompanije",
+    "removeCompanyLogo": "Ukloni logo"
   },
   "changePassword": {
     "title": "Promena lozinke",
@@ -1125,7 +1135,8 @@
         "snackbar-messages": {
           "succesfull-save": "Podaci uspešno sačuvani!",
           "update-error": "Greška pri ažuriranju događaja",
-          "no-update": "Nema promena za čuvanje"
+          "no-update": "Nema promena za čuvanje",
+          "np-update": "Nema izmena za čuvanje."
         },
         "main-header": "Osnovne informacije",
         "header-desc": "Uredite osnovne podatke o događaju",
@@ -1167,7 +1178,8 @@
           "published-event-disabled": "Ovo polje ne može biti izmenjeno jer je događaj objavljen",
           "published-event-warning-title": "Događaj je objavljen",
           "published-event-warning-message": "Neka polja ne mogu biti izmenjena jer je događaj već objavljen.",
-          "event-finished-warning-message": "Događaj je završen i ne mogu se uredjivati informacije o dogadjaju."
+          "event-finished-warning-message": "Događaj je završen i ne mogu se uredjivati informacije o dogadjaju.",
+          "select-start-date": "Prvo izaberite datum početka"
         },
         "location": {
           "location": "Lokacija",

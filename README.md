@@ -50,99 +50,59 @@ git clone <repository-url>
 cd eventura
 ```
 
-### 2. Backend Setup
+### 2. Baza i test podaci
 
-#### 2.1 Instalacija Dependencies
+Potreban je MongoDB na `localhost:27017`, na primer preko Docker-a:
+
+```bash
+docker run -d --name eventura-mongo -p 127.0.0.1:27017:27017 -v eventura-mongo-data:/data/db mongo:7
+```
+
+Test podaci (nalozi za sve četiri uloge, događaji, promo kod i resurs). **Skripta briše postojeće podatke u bazi `EventuraDb`.**
+
+```bash
+docker exec -i eventura-mongo mongosh --quiet EventuraDb < src/backend/DataBase_input/seed.js
+```
+
+Nalozi i lozinka su navedeni na vrhu skripte. Stariji `dummy_*.json` fajlovi ne odgovaraju trenutnim modelima.
+
+### 3. Backend
+
+Podešavanja su u `appsettings.json`; svako može da se prepiše promenljivom okruženja (`Sekcija__Kljuc`):
+
 ```bash
 cd src/backend
-dotnet restore
-dotnet add package ime_paketa
-```
-
-#### 2.2 Konfiguracija Baze Podataka
-1. Instalirajte MongoDB na vašem sistemu
-2. Pokrenite MongoDB servis
-3. Kreirajte `.env` fajl u `src/backend/` direktorijumu:
-
-```env
-MONGODB_CONNECTION_STRING=mongodb://localhost:27017/
-MONGODB_DATABASE_NAME=EventuraDb
-JWT_KEY=super_tajni_kljuc_za_jwt_1234567890
-JWT_ISSUER=Eventura
-BRAINTREE_MERCHANT_ID=c33wpcjngsnr8h8d
-BRAINTREE_PUBLIC_KEY=786zs2fkxng7dp9y
-BRAINTREE_PRIVATE_KEY=121a1bdc526a9de940a10aa0d7f1d089
-EMAIL_FROM=eventura.kg@gmail.com
-EMAIL_SMTP_SERVER=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_USERNAME=eventura.kg@gmail.com
-EMAIL_PASSWORD=zybm rmaa fxls erec
-```
-
-#### 2.3 Pokretanje Backend-a
-```bash
+export MongoDB__ConnectionString="mongodb://localhost:27017/"
+export AppSettings__BaseUrl="http://localhost:11022"
+export AppSettings__BaseUrlFrontend="http://localhost:3000"
 dotnet run
 ```
 
-Backend će biti dostupan na: `http://localhost:5176`
-Swagger dokumentacija: `http://localhost:5176/swagger`
+Backend: `http://localhost:11022`
 
-### 3. Frontend Setup
+Sve rute zahtevaju JWT token, osim javnih (prijava i registracija, pregled događaja, prosečna ocena, kontakt forma, linkovi iz email poruka).
 
-#### 3.1 Instalacija Dependencies
+### 4. Web aplikacija
+
 ```bash
 cd src/frontend/webApplicationEventura
 npm install
-```
-
-#### 3.2 Konfiguracija
-Proverite `vite.config.js` fajl i prilagodite proxy URL prema vašoj backend IP adresi:
-
-```javascript
-proxy: {
-  '/api': 'http://localhost:5176'  // Promenite na vašu backend IP adresu
-}
-```
-
-#### 3.3 Pokretanje Frontend-a
-```bash
+echo "VITE_BACKEND_URL=http://localhost:11022" > .env.local
 npm run dev
 ```
 
-Frontend će biti dostupan na: `http://localhost:3000`
+Web aplikacija: `http://localhost:3000`. Bez `VITE_BACKEND_URL` koristi se server na `softeng.pmf.kg.ac.rs`.
 
-### 4. Mobilna Aplikacija Setup
+### 5. Mobilna aplikacija
 
-#### 4.1 Instalacija Dependencies
 ```bash
 cd src/mobileApp
 npm install
-```
-
-#### 4.2 Konfiguracija
-Proverite `config.js` fajl i prilagodite API URL prema vašoj backend IP adresi.
-
-#### 4.3 Pokretanje Mobilne Aplikacije
-
-**Za Android:**
-```bash
-npm run android
-```
-
-**Za iOS:**
-```bash
-npm run ios
-```
-
-**Za Web:**
-```bash
-npm run web
-```
-
-**Expo Development Server:**
-```bash
+cp setup.example.js setup.js
 npm start
 ```
+
+Adresa backend-a se upisuje u `setup.js` (ili `EXPO_PUBLIC_API_URL`). Na telefonu to mora biti IP adresa računara, a na Android emulatoru `http://10.0.2.2:11022`.
 
 ## 🔧 Detaljna Konfiguracija
 
@@ -169,28 +129,21 @@ npm start
    ```
 
 #### Environment Variables
-Backend koristi `DotNetEnv` za učitavanje environment varijabli. Kreirajte `.env` fajl sa sledećim varijablama:
+Svaka vrednost iz `appsettings.json` može da se prepiše promenljivom okruženja ili u `src/backend/.env` fajlu (učitava ga `DotNetEnv`), u obliku `Sekcija__Kljuc`:
 
 ```env
-# MongoDB
-MONGODB_CONNECTION_STRING=mongodb://localhost:27017/
-MONGODB_DATABASE_NAME=EventuraDb
-
-# JWT
-JWT_KEY=vaš_jwt_ključ_ovde
-JWT_ISSUER=Eventura
-
-# Braintree (Platni sistem)
-BRAINTREE_MERCHANT_ID=vaš_merchant_id
-BRAINTREE_PUBLIC_KEY=vaš_public_key
-BRAINTREE_PRIVATE_KEY=vaš_private_key
-
-# Email
-EMAIL_FROM=vaš_email@example.com
-EMAIL_SMTP_SERVER=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_USERNAME=vaš_email@example.com
-EMAIL_PASSWORD=vaš_app_password
+MongoDB__ConnectionString=mongodb://localhost:27017/
+MongoDB__DatabaseName=EventuraDb
+Jwt__Key=vaš_jwt_ključ_ovde
+Jwt__Issuer=Eventura
+Braintree__MerchantId=vaš_merchant_id
+Braintree__PublicKey=vaš_public_key
+Braintree__PrivateKey=vaš_private_key
+EmailSettings__FromEmail=vaš_email@example.com
+EmailSettings__SmtpServer=smtp.gmail.com
+EmailSettings__Port=587
+EmailSettings__Username=vaš_email@example.com
+EmailSettings__Password=vaš_app_password
 ```
 
 #### JWT Konfiguracija
@@ -214,7 +167,7 @@ Vite je konfigurisan za optimalne performanse sa:
 Kreirajte `.env` fajl u `src/frontend/webApplicationEventura/`:
 
 ```env
-VITE_API_BASE_URL=http://localhost:5176
+VITE_BACKEND_URL=http://localhost:11022
 VITE_APP_NAME=Eventura
 ```
 
@@ -335,7 +288,7 @@ expo doctor
 - Proverite da li su svi dependencies instalirani
 
 **Port konflikti:**
-- Backend: 5176
+- Backend: 11022
 - Frontend: 3000
 - MongoDB: 27017
 
